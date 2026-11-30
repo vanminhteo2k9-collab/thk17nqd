@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
     <title>Chuyên Tin - NQD</title>
-    <link rel="icon" type="image/png" href="1.png">
-    <link rel="shortcut icon" type="image/png" href="1.png">
-    <link rel="apple-touch-icon" href="1.png">
+    <link id="site-favicon" rel="icon" type="image/png" href="1.png">
+    <link id="site-shortcut-icon" rel="shortcut icon" type="image/png" href="1.png">
+    <link id="site-apple-icon" rel="apple-touch-icon" href="1.png">
     <meta name="description" content="Trang thông tin chính thức Khối Chuyên Tin - Trường THPT Chuyên Nguyễn Quang Diêu, Phường Mỹ Trà, Tỉnh Đồng Tháp. Nơi đam mê lập trình, Thuật toán C++, KHKT & Robotics tỏa sáng.">
     
     <!-- Tailwind CSS CDN & GSAP 3 (for elastic clipPath pill & reveal motion) -->
@@ -90,10 +90,7 @@
         }
 
         body {
-            background:
-                radial-gradient(ellipse 85% 48% at 50% 0%, rgba(37, 99, 235, 0.14) 0%, transparent 65%),
-                radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.06) 0%, transparent 50%),
-                #05070B;
+            background-color: #05070B;
             overflow-x: hidden;
             min-height: 100dvh;
             padding-bottom: env(safe-area-inset-bottom);
@@ -122,7 +119,7 @@
         }
 
         /* ==========================================================================
-           3. BLUE-BLACK GLASS SURFACE SYSTEM + MOUSE SPOTLIGHT INTERACTION
+           3. SOLID MONOCHROME SURFACE SYSTEM (ZERO GRADIENT / ZERO BLUR)
            ========================================================================== */
         .bg-cyber-grid {
             background-image: none;
@@ -130,101 +127,79 @@
 
         .bg-cyber-gradient-deep { background-color: #05070B; }
         .bg-cyber-gradient-card {
-            background-color: rgba(10, 15, 27, 0.88);
-            border: 1px solid rgba(59, 130, 246, 0.20);
+            background-color: #0B101C;
+            border: 1px solid #1E293B;
             border-radius: 12px;
         }
         .bg-cyber-gradient-header {
-            background-color: rgba(7, 10, 18, 0.92);
-            border-bottom: 1px solid rgba(59, 130, 246, 0.20);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
+            background-color: #070B14;
+            border-bottom: 1px solid #1E293B;
         }
 
-        /* Primary Dashboard Card Container with Cursor-Tracking Cobalt Spotlight */
+        /* Primary Dashboard Card Container (Flat Solid Blue-Black Surface) */
         .tech-box {
             position: relative;
-            border: 1px solid rgba(59, 130, 246, 0.20);
-            background-color: rgba(9, 14, 26, 0.86);
+            border: 1px solid #1E293B;
+            background-color: #0B101C;
             border-radius: 14px;
-            transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.25s ease;
-            --mx: 50%;
-            --my: 50%;
-        }
-
-        .tech-box::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            background: radial-gradient(340px circle at var(--mx) var(--my), rgba(59, 130, 246, 0.14), rgba(56, 189, 248, 0.04) 40%, transparent 72%);
-            opacity: 0;
-            transition: opacity 0.22s ease;
-            pointer-events: none;
-            z-index: 2;
-        }
-
-        .tech-box:hover::after {
-            opacity: 1;
+            transition: border-color 0.22s ease, background-color 0.22s ease;
         }
 
         .tech-box:hover {
-            border-color: rgba(96, 165, 250, 0.45);
-            box-shadow: 0 12px 30px -12px rgba(2, 6, 23, 0.85), 0 0 20px -6px rgba(59, 130, 246, 0.22);
+            border-color: #3B82F6;
         }
 
-        /* Semantic Tinted KPI Cards (Blue-Black Harmonized + Lightweight Translucent Glass) */
+        /* Semantic Tinted KPI Cards (Flat Solid Single-Tone Colors) */
         .levra-kpi-amber {
             position: relative;
-            background: linear-gradient(180deg, rgba(37, 99, 235, 0.16) 0%, rgba(37, 99, 235, 0.04) 100%), rgba(10, 15, 27, 0.88) !important;
-            border: 1px solid rgba(59, 130, 246, 0.30) !important;
+            background-color: #0E172E !important;
+            border: 1px solid #2563EB !important;
             border-radius: 14px;
-            transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+            transition: border-color 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .levra-kpi-amber:hover {
-            border-color: rgba(96, 165, 250, 0.55) !important;
-            box-shadow: 0 10px 28px -10px rgba(37, 99, 235, 0.30);
+            border-color: #60A5FA !important;
             transform: translateY(-2px);
         }
         .levra-kpi-green {
             position: relative;
-            background: linear-gradient(180deg, rgba(16, 185, 129, 0.12) 0%, rgba(16, 185, 129, 0.03) 100%), rgba(10, 15, 27, 0.88) !important;
-            border: 1px solid rgba(16, 185, 129, 0.26) !important;
+            background-color: #0A1818 !important;
+            border: 1px solid #059669 !important;
             border-radius: 14px;
-            transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+            transition: border-color 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .levra-kpi-green:hover {
-            border-color: rgba(52, 211, 153, 0.50) !important;
+            border-color: #34D399 !important;
             transform: translateY(-2px);
         }
         .levra-kpi-blue {
             position: relative;
-            background: linear-gradient(180deg, rgba(14, 165, 233, 0.14) 0%, rgba(14, 165, 233, 0.04) 100%), rgba(10, 15, 27, 0.88) !important;
-            border: 1px solid rgba(56, 189, 248, 0.28) !important;
+            background-color: #0B182D !important;
+            border: 1px solid #0284C7 !important;
             border-radius: 14px;
-            transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+            transition: border-color 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .levra-kpi-blue:hover {
-            border-color: rgba(56, 189, 248, 0.52) !important;
+            border-color: #38BDF8 !important;
             transform: translateY(-2px);
         }
         .levra-kpi-brown {
             position: relative;
-            background: linear-gradient(180deg, rgba(99, 102, 241, 0.14) 0%, rgba(99, 102, 241, 0.04) 100%), rgba(10, 15, 27, 0.88) !important;
-            border: 1px solid rgba(129, 140, 248, 0.28) !important;
+            background-color: #111630 !important;
+            border: 1px solid #4F46E5 !important;
             border-radius: 14px;
-            transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+            transition: border-color 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .levra-kpi-brown:hover {
-            border-color: rgba(129, 140, 248, 0.52) !important;
+            border-color: #818CF8 !important;
             transform: translateY(-2px);
         }
 
-        /* Tactile Magnetic Pill Buttons */
+        /* Tactile Pill Buttons */
         .btn-cyber {
             position: relative;
             overflow: hidden;
-            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
             transform: translate3d(0, 0, 0);
             border-radius: 9999px;
         }
@@ -232,7 +207,7 @@
             transform: translateY(-1px);
         }
         .btn-cyber:active {
-            transform: scale(0.96);
+            transform: scale(0.97);
         }
 
         /* ==========================================================================
@@ -254,9 +229,9 @@
                 border-color: #3B82F6;
             }
             50% {
-                box-shadow: 0 0 28px 6px rgba(59, 130, 246, 0.42);
+                box-shadow: 0 0 24px 4px rgba(59, 130, 246, 0.38);
                 border-color: #60A5FA;
-                background-color: rgba(37, 99, 235, 0.14);
+                background-color: #0F1B36;
             }
             100% {
                 box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
@@ -265,51 +240,7 @@
         .search-target-highlight {
             animation: cyberTargetPulse 1.2s ease-in-out 3;
             border-color: #3B82F6 !important;
-            outline: 2px solid rgba(59, 130, 246, 0.75) !important;
-        }
-
-        /* High-clarity Interactive Blue Binary Stream */
-        #binary-rain-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            pointer-events: none;
-            z-index: 0;
-            opacity: 0.90;
-        }
-
-        /* Ambient Mouse Cursor Aura (Revealed strictly on non-touch pointer moves) */
-        #mouse-cursor-aura {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 360px;
-            height: 360px;
-            margin-left: -180px;
-            margin-top: -180px;
-            border-radius: 9999px;
-            background: radial-gradient(circle, rgba(37, 99, 235, 0.18) 0%, rgba(56, 189, 248, 0.08) 38%, transparent 72%);
-            pointer-events: none;
-            z-index: 1;
-            opacity: 0;
-            transform: translate3d(-999px, -999px, 0);
-            transition: opacity 0.25s ease;
-            will-change: transform, opacity;
-        }
-
-        /* GPU-Only iOS Spatial Origin-Expanding Morph Layer (No Layout / Blur Repaint) */
-        .ios-morph-ghost {
-            position: fixed;
-            pointer-events: none;
-            z-index: 9990;
-            background: radial-gradient(circle at 35% 30%, rgba(59, 130, 246, 0.24), rgba(8, 13, 28, 0.65));
-            border: 1.5px solid rgba(96, 165, 250, 0.55);
-            box-shadow: 0 0 22px rgba(37, 99, 235, 0.35);
-            will-change: transform, opacity;
-            contain: layout style paint;
-            transform-origin: center center;
+            outline: 2px solid #3B82F6 !important;
         }
 
         /* Search scrollable container custom scrollbar */
@@ -326,9 +257,21 @@
             background: #1E293B;
             border-radius: 9999px;
         }
+
+        /* Ambient Blue Binary Stream Background (Zero Mouse Interaction) */
+        #binary-rain-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.85;
+        }
     
         /* ==========================================================================
-           TAB PANEL DISPLAY & HIGH CONTRAST TYPOGRAPHY (GPU-ONLY iOS SPATIAL POPUP)
+           TAB PANEL DISPLAY & HIGH CONTRAST TYPOGRAPHY (GPU POWERPOINT MORPH)
            ========================================================================== */
         .main-tab-panel {
             display: none !important;
@@ -344,15 +287,15 @@
             line-height: 1.7;
         }
         
-        /* Clean elevated cards (Hardware-light translucent surface, no expensive blur pass) */
+        /* Clean elevated cards (Flat Solid Monochrome Surface) */
         .clean-card {
-            background-color: rgba(10, 15, 27, 0.88);
-            border: 1px solid rgba(59, 130, 246, 0.20);
+            background-color: #0B101C;
+            border: 1px solid #1E293B;
             border-radius: 14px;
-            transition: border-color 0.2s ease, transform 0.2s ease;
+            transition: border-color 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .clean-card:hover {
-            border-color: rgba(96, 165, 250, 0.45);
+            border-color: #3B82F6;
             transform: translateY(-2px);
         }
 
@@ -393,33 +336,26 @@
 </head>
 <body class="bg-[#05070B] text-[#F1F5F9] font-sans selection:bg-[#2563EB] selection:text-white relative">
 
-    <!-- ==========================================================================
-         PROMINENT INTERACTIVE BLUE BINARY STREAM + CURSOR AURA
-         ========================================================================== -->
     <canvas id="binary-rain-canvas" class="fixed inset-0 pointer-events-none z-0" aria-hidden="true"></canvas>
-    <div id="mouse-cursor-aura" aria-hidden="true"></div>
 
     <!-- ==========================================================================
-         FIXED PERSISTENT NAVIGATION (BLACK-BLUE GLASS DASHBOARD + SLIDING BLUE PILL)
+         FIXED PERSISTENT NAVIGATION (SOLID MONOCHROME HEADER + MORPHING PILL)
          ========================================================================== -->
-    <div id="fixed-navbar-wrapper" class="fixed top-0 left-0 right-0 z-50 bg-[#070B14]/92 backdrop-blur-sm border-b border-[#3B82F6]/20 shadow-[0_8px_28px_rgba(0,0,0,0.65)]">
+    <div id="fixed-navbar-wrapper" class="fixed top-0 left-0 right-0 z-50 bg-[#070B14] border-b border-[#1E293B] shadow-[0_8px_24px_rgba(0,0,0,0.65)]">
 
         <!-- Main Navigation Header -->
         <header class="px-4 sm:px-6 lg:px-8 border-b border-white/[0.06]">
             <div class="max-w-[1440px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 py-2.5">
                 
-                <!-- Left: Cobalt Blue Brand Emblem + CHUYÊN TIN NQD + Dino Icon -->
+                <!-- Left: Rounded 1.png Brand Logo + CHUYÊN TIN NQD + Dino Icon -->
                 <div class="flex items-center justify-between gap-2 shrink-0">
                     <div class="flex items-center gap-2.5">
                         <a href="javascript:void(0)" onclick="switchMainTab('trang-chu')" class="flex items-center gap-2.5 group">
-                            <div class="w-9 h-9 rounded-lg bg-[#2563EB] text-white flex items-center justify-center shrink-0 shadow-[0_0_16px_rgba(37,99,235,0.45)] transition-transform duration-200 group-hover:scale-105">
-                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                    <polygon points="12 2 20.66 7 20.66 17 12 22 3.34 17 3.34 7"/>
-                                    <path d="M10.5 9.5a3 3 0 1 0 0 5"/>
-                                    <path d="M14 12h3"/>
-                                    <path d="M15.5 10.5v3"/>
-                                </svg>
-                            </div>
+                            <img 
+                                src="1.png" 
+                                alt="Logo Chuyên Tin NQD" 
+                                class="w-9 h-9 rounded-xl object-cover shrink-0 border border-[#3B82F6]/40 transition-transform duration-200 group-hover:scale-105"
+                            >
                             <div>
                                 <span class="font-display font-bold tracking-tight text-sm sm:text-[15px] text-[#F1F5F9] leading-none block">CHUYÊN TIN NQD</span>
                                 <p class="font-sans text-[11px] text-[#94A3B8] leading-tight mt-0.5 whitespace-nowrap">
@@ -441,9 +377,9 @@
                     </div>
                 </div>
 
-                <!-- Center: Pill Track Navigation Tabs with GSAP clipPath Sliding Pill (src/motion.ts) -->
+                <!-- Center: Pill Track Navigation Tabs with Morphing Sliding Pill -->
                 <nav id="desktop-nav" class="hidden lg:flex items-center gap-0.5 p-1 rounded-full bg-[#0B101C] border border-[#3B82F6]/20 relative">
-                    <div id="nav-slide-pill" class="absolute inset-0 bg-[#2563EB] shadow-[0_0_18px_rgba(37,99,235,0.45)] pointer-events-none z-0" style="clip-path: inset(4px 100% 4px 4px round 999px);" aria-hidden="true"></div>
+                    <div id="nav-slide-pill" class="absolute inset-0 bg-[#2563EB] shadow-[0_0_16px_rgba(37,99,235,0.40)] pointer-events-none z-0" style="clip-path: inset(4px 100% 4px 4px round 999px);" aria-hidden="true"></div>
                     <button type="button" onclick="switchMainTab('trang-chu')" data-tab="trang-chu" class="nav-tab-btn active relative z-10 flex items-center gap-1 px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-full font-sans text-[11px] xl:text-xs font-semibold text-white transition-colors duration-200 whitespace-nowrap shrink-0">
                         <span>Trang chủ</span>
                     </button>
@@ -470,10 +406,10 @@
                     </button>
                 </nav>
 
-                <!-- Right: Search Pill + Primary "+ Đăng ảnh" Cobalt Blue Pill (NQD avatar removed) -->
+                <!-- Right: Pill Search Input (Clean Standalone Search) -->
                 <div class="flex items-center gap-1.5 xl:gap-2 w-full lg:w-auto justify-end min-w-0">
-                    <div class="relative flex items-center w-full lg:w-32 xl:w-44 2xl:w-52 shrink" id="site-search-container">
-                        <div class="w-full flex items-center h-9 bg-[#0B101C] border border-[#3B82F6]/25 focus-within:border-[#3B82F6] rounded-full px-3 gap-2 transition-all">
+                    <div class="relative flex items-center w-full lg:w-36 xl:w-48 2xl:w-56 shrink" id="site-search-container">
+                        <div class="w-full flex items-center h-9 bg-[#0B101C] border border-[#3B82F6]/30 focus-within:border-[#3B82F6] rounded-full px-3 gap-2 transition-colors">
                             <svg class="w-3.5 h-3.5 text-[#94A3B8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                             <input 
                                 type="text" 
@@ -483,11 +419,11 @@
                                 class="w-full bg-transparent font-sans text-xs text-[#F1F5F9] focus:outline-none placeholder-[#94A3B8] py-1 min-w-0"
                             >
                             <button id="site-search-clear" onclick="clearSearch()" class="hidden text-[#94A3B8] hover:text-white font-mono text-xs shrink-0">✕</button>
-                            <kbd class="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded bg-[#121A2B] border border-[#3B82F6]/20 font-mono text-[10px] text-[#94A3B8] shrink-0">⌘K</kbd>
+                            <kbd class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full bg-[#121A2B] border border-[#3B82F6]/25 font-mono text-[10px] text-[#94A3B8] shrink-0">⌘K</kbd>
                         </div>
 
-                        <!-- Dropdown Search Results Panel -->
-                        <div id="search-results-panel" class="hidden absolute top-full right-0 mt-2 w-80 sm:w-96 md:w-[420px] rounded-xl bg-[#090F1D]/[0.97] border border-[#3B82F6]/30 shadow-[0_18px_42px_rgba(0,0,0,0.85)] z-50 overflow-hidden">
+                        <!-- Dropdown Search Results Panel (Solid Monochrome Surface) -->
+                        <div id="search-results-panel" class="hidden absolute top-full right-0 mt-2 w-80 sm:w-96 md:w-[420px] rounded-xl bg-[#0B101C] border border-[#3B82F6]/30 shadow-[0_18px_40px_rgba(0,0,0,0.85)] z-50 overflow-hidden">
                             <div class="bg-[#080C15] px-4 py-2.5 border-b border-[#3B82F6]/15 flex items-center justify-between font-sans text-xs">
                                 <span class="text-[#60A5FA] font-semibold flex items-center gap-2">
                                     <span class="w-2 h-2 rounded-full bg-[#3B82F6] inline-block"></span>
@@ -500,15 +436,11 @@
                             </div>
                         </div>
                     </div>
-
-                    <button type="button" onclick="switchMainTab('kho-luu-tru'); setTimeout(() => { const p = document.getElementById('archive-upload-panel'); if (p && p.classList.contains('hidden')) toggleUploadPanel(); }, 140);" class="btn-cyber hidden sm:inline-flex items-center gap-1 h-9 px-3.5 xl:px-4 rounded-full bg-[#2563EB] hover:bg-[#3B82F6] text-white font-sans text-[11px] xl:text-xs font-semibold whitespace-nowrap shrink-0 shadow-[0_0_16px_rgba(37,99,235,0.4)] transition-all cursor-pointer">
-                        <span>+ Đăng ảnh</span>
-                    </button>
                 </div>
             </div>
 
-            <!-- Mobile Drawer Navigation -->
-            <div id="mobile-menu" class="hidden lg:hidden py-3 border-t border-[#3B82F6]/15 bg-[#080C15]/[0.98] px-1 space-y-2 rounded-b-2xl">
+            <!-- Mobile Drawer Navigation (Solid Monochrome Surface) -->
+            <div id="mobile-menu" class="hidden lg:hidden py-3 border-t border-[#1E293B] bg-[#080C15] px-1 space-y-2 rounded-b-2xl">
                 <div class="grid grid-cols-2 gap-1.5 font-sans text-xs">
                     <button type="button" onclick="switchMainTab('trang-chu'); toggleMobileMenu();" data-tab="trang-chu" class="mobile-nav-link active p-2.5 rounded-xl bg-[#2563EB] text-white font-semibold flex items-center justify-between text-left shadow-[0_0_14px_rgba(37,99,235,0.35)]">
                         <span><strong class="mr-1">01</strong> Trang chủ</span>
@@ -546,8 +478,8 @@
             </div>
         </header>
 
-        <!-- Blue-Black Context Sub-Bar -->
-        <div id="tab-status-strip" class="bg-[#05070B]/88 px-4 sm:px-6 lg:px-8 py-2">
+        <!-- Solid Blue-Black Context Sub-Bar -->
+        <div id="tab-status-strip" class="bg-[#05070B] px-4 sm:px-6 lg:px-8 py-2">
             <div class="max-w-[1440px] mx-auto flex items-center justify-between text-xs gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
                     <svg class="w-3.5 h-3.5 text-[#60A5FA] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -627,14 +559,14 @@
                 <div class="tech-box p-5 sm:p-7">
                     <div class="flex items-center justify-between gap-2 text-xs text-[#8B9098] mb-3 pb-3 border-b border-white/[0.07]">
                         <span class="font-mono text-[#60A5FA] font-medium truncate">KERNEL_MANIFEST // CHUYENTIN_NQD.SYS</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/25 text-emerald-400 font-mono text-[11px] font-medium whitespace-nowrap shrink-0">K1 – K18 (2K11)</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/25 text-emerald-400 font-mono text-[11px] font-medium whitespace-nowrap shrink-0">K1 – K18</span>
                     </div>
                     <p class="text-[#D4D4D8] text-base sm:text-[17px] leading-relaxed font-normal">
-                        Bạn nghĩ học Tin là chỉ biết cài Win, sửa mạng hay gõ văn bản? <strong class="text-[#60A5FA] font-semibold">Nhưng không chỉ có thế đâu nhé!</strong> Bước vào thế giới của <strong class="text-white">Chuyên Tin trường THPT Chuyên Nguyễn Quang Diêu</strong> tụi mình, bạn sẽ được khai phá một vũ trụ hoàn toàn khác – nơi những dòng code khô khan biến thành những sản phẩm công nghệ <span class="px-2 py-0.5 rounded-md bg-[#3B82F6]/15 text-[#60A5FA] border border-[#3B82F6]/30 font-mono text-xs font-semibold">"biết tuốt"</span>!
+                        Bạn nghĩ học Tin là chỉ biết cài Win, sửa mạng hay gõ văn bản? <strong class="text-[#60A5FA] font-semibold">Nhưng không chỉ có thế đâu nhé!</strong> Bước vào thế giới của <strong class="text-white">Chuyên Tin trường THPT Chuyên Nguyễn Quang Diêu</strong> tụi mình, bạn sẽ được khai phá một vũ trụ hoàn toàn khác – nơi những dòng code khô khan biến thành những sản phẩm công nghệ <span class="px-2 py-0.5 rounded-md bg-[#3B82F6]/15 text-[#60A5FA] border border-[#3B82F6]/30 font-mono text-xs font-semibold whitespace-nowrap">"biết tuốt"</span>!
                     </p>
                 </div>
 
-                <!-- 2 KPI Cards (Levra Tinted KPI Cards: Forest Green & Warm Amber-Gold) -->
+                <!-- 2 KPI Cards (Solid Monochrome KPI Cards) -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                     <div class="levra-kpi-green p-5 flex items-center justify-between gap-4 transition-all">
                         <div class="min-w-0 space-y-1.5">
@@ -645,7 +577,7 @@
                             <div class="text-xs text-[#8B9098] leading-snug">Đồng bộ thời gian thực trên Database</div>
                         </div>
                         <div class="flex items-center gap-3 shrink-0 ml-auto">
-                            <div id="box-online-visitors" class="font-display font-bold text-2xl sm:text-3xl text-[#F4F4F5] tabular-nums bg-[#05070B]/70 px-4 py-2 rounded-xl border border-emerald-500/25 flex items-center justify-center gap-2 min-h-[52px] whitespace-nowrap">
+                            <div id="box-online-visitors" class="font-display font-bold text-2xl sm:text-3xl text-[#F4F4F5] tabular-nums bg-[#05070B] px-4 py-2 rounded-xl border border-emerald-500/35 flex items-center justify-center gap-2 min-h-[52px] whitespace-nowrap">
                                 <span class="w-4 h-4 border-2 border-emerald-400/30 border-t-emerald-400 rounded-full animate-spin shrink-0"></span>
                                 <span class="text-xs sm:text-sm font-normal text-[#9CA3AF] whitespace-nowrap">Đang tải...</span>
                             </div>
@@ -664,7 +596,7 @@
                             <div class="text-xs text-[#8B9098] leading-snug">Lưu trữ toàn hệ thống Cloud Firestore</div>
                         </div>
                         <div class="flex items-center gap-3 shrink-0 ml-auto">
-                            <div id="box-total-visits" class="font-display font-bold text-2xl sm:text-3xl text-[#60A5FA] tabular-nums bg-[#05070B]/70 px-4 py-2 rounded-xl border border-[#3B82F6]/25 flex items-center justify-center gap-2 min-h-[52px] whitespace-nowrap">
+                            <div id="box-total-visits" class="font-display font-bold text-2xl sm:text-3xl text-[#60A5FA] tabular-nums bg-[#05070B] px-4 py-2 rounded-xl border border-[#3B82F6]/35 flex items-center justify-center gap-2 min-h-[52px] whitespace-nowrap">
                                 <span class="w-4 h-4 border-2 border-[#3B82F6]/30 border-t-[#3B82F6] rounded-full animate-spin shrink-0"></span>
                                 <span class="text-xs sm:text-sm font-normal text-[#9CA3AF] whitespace-nowrap">Đang tải...</span>
                             </div>
@@ -864,7 +796,7 @@
                     Được thành lập từ những ngày đầu khai mở Trường THPT Chuyên Nguyễn Quang Diêu (2011), <strong class="text-white">Khối Chuyên Tin</strong> đã trải qua hơn một thập kỷ tôi rèn, phát triển và khẳng định vị thế mũi nhọn của trường tại Đồng Tháp và khu vực.
                 </p>
                 <p class="text-[#9CA3AF] text-base leading-relaxed">
-                    Từ những thế hệ học sinh tiên phong làm quen với thuật toán trên nền màn hình đen chữ xanh thời kỳ đầu, đến những lứa học trò chinh phục các kỳ thi <strong class="text-[#60A5FA]">Học sinh Giỏi Quốc gia</strong>, <strong class="text-white">Olympic 30/4</strong>, và ngày nay là thế hệ <strong class="text-emerald-400">Khóa 18 (2K11)</strong> tiếp cận AI, Robotics và Cloud Systems — ngọn lửa đam mê lập trình vẫn luôn được truyền nối trọn vẹn qua từng niên khóa với tinh thần <em class="text-white font-semibold">"Một ngày Chuyên Tin, trọn đời Chuyên Tin"</em>.
+                    Từ những thế hệ học sinh tiên phong làm quen với thuật toán trên nền màn hình đen chữ xanh thời kỳ đầu, đến những lứa học trò chinh phục các kỳ thi <strong class="text-[#60A5FA]">Học sinh Giỏi Quốc gia</strong>, <strong class="text-white">Olympic 30/4</strong>, và ngày nay là thế hệ <strong class="text-emerald-400">Khóa 18</strong> tiếp cận AI, Robotics và Cloud Systems — ngọn lửa đam mê lập trình vẫn luôn được truyền nối trọn vẹn qua từng niên khóa với tinh thần <em class="text-white font-semibold">"Một ngày Chuyên Tin, trọn đời Chuyên Tin"</em>.
                 </p>
             </div>
 
@@ -946,7 +878,7 @@
                                 Hội Nhập Kỷ Nguyên AI &amp; Mạng Lưới Cựu HS
                             </h3>
                             <p class="text-xs text-[#9CA3AF] leading-relaxed">
-                                Thế hệ Khóa 18 (2K11) tự tin làm chủ AI, Web hiện đại và Cloud Computing. Mạng lưới 500+ Cựu học sinh Chuyên Tin NQD trên khắp cả nước và quốc tế luôn đồng hành, kết nối và hỗ trợ các lứa đàn em vững bước.
+                                Thế hệ Khóa 18 tự tin làm chủ AI, Web hiện đại và Cloud Computing. Mạng lưới 500+ Cựu học sinh Chuyên Tin NQD trên khắp cả nước và quốc tế luôn đồng hành, kết nối và hỗ trợ các lứa đàn em vững bước.
                             </p>
                             <div class="p-2.5 rounded-lg bg-[#05070B] border border-white/[0.06] font-mono text-[10px] space-y-1.5 text-[#D4D4D8]">
                                 <div><strong class="text-[#60A5FA]">[K18]:</strong> “Thuật toán định tương lai, Tư duy vượt biển lớn”</div>
@@ -970,7 +902,7 @@
                         <span class="w-7 h-7 rounded-lg bg-[#3B82F6]/15 text-[#60A5FA] flex items-center justify-center font-mono text-xs font-bold">#</span>
                     </div>
                     <div class="font-display font-bold text-3xl text-[#F4F4F5] tabular-nums" data-countup="18">18</div>
-                    <div class="text-[11px] text-[#60A5FA] mt-1 font-medium">Khóa K1 – K18 (2K11)</div>
+                    <div class="text-[11px] text-[#60A5FA] mt-1 font-medium">Khóa K1 – K18</div>
                 </div>
                 <div class="levra-kpi-green p-5">
                     <div class="flex items-center justify-between mb-2">
@@ -1261,7 +1193,7 @@
                             </div>
                             <div class="space-y-2.5 text-xs sm:text-sm text-[#D4D4D8] mt-3">
                                 <p><strong class="text-white">Linh vật chính thức:</strong> Biểu tượng <strong class="text-[#60A5FA]">Chrome Dino C++</strong> <span class="thk17-dino-slot inline-block align-middle w-4 h-4 ml-0.5" data-dino-size="w-4 h-4"></span> — kiên cường vượt chướng ngại vật, dù mất mạng Internet vẫn chạy tiếp bền bỉ!</p>
-                                <p><strong class="text-white">Phương châm học tập:</strong> <span class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-300 font-mono text-xs font-semibold border border-rose-500/25">“Học là 9, quậy là 10!”</span></p>
+                                <p class="flex flex-wrap items-center gap-1.5"><strong class="text-white">Phương châm học tập:</strong> <span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-300 font-mono text-xs font-semibold border border-rose-500/25">“Học là 9, quậy là 10!”</span></p>
                             </div>
                         </div>
                         <div class="pt-2.5 border-t border-white/[0.06] font-mono text-[10px] text-[#60A5FA]">SPIRIT: UNBREAKABLE</div>
@@ -1530,7 +1462,7 @@
                         </div>
                     </div>
 
-                    <!-- Right 7 Cols: Metadata Fields (Updated Cohort up to K18 - 2K11) -->
+                    <!-- Right 7 Cols: Metadata Fields (Updated Cohort up to K18) -->
                     <div class="lg:col-span-7 flex flex-col justify-between space-y-4">
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div>
@@ -1540,10 +1472,10 @@
                             <div>
                                 <label for="archive-cohort" class="block font-mono text-xs text-[#D4D4D8] font-semibold mb-1.5">3. KHÓA CHUYÊN TIN *</label>
                                 <select id="archive-cohort" class="w-full px-3.5 py-2.5 rounded-lg bg-[#05070B] border border-white/[0.1] focus:border-[#3B82F6] focus:outline-none text-[#F4F4F5] font-sans">
-                                    <option value="Khóa 18 (2K11)">Khóa 18 (2K11)</option>
-                                    <option value="Khóa 17 (2K10)">Khóa 17 (2K10)</option>
-                                    <option value="Khóa 16 (2K9)">Khóa 16 (2K9)</option>
-                                    <option value="Khóa 15 (2K8)">Khóa 15 (2K8)</option>
+                                    <option value="Khóa 18">Khóa 18</option>
+                                    <option value="Khóa 17">Khóa 17</option>
+                                    <option value="Khóa 16">Khóa 16</option>
+                                    <option value="Khóa 15">Khóa 15</option>
                                     <option value="Cựu học sinh (K1 - K14)">Cựu học sinh (K1 - K14)</option>
                                     <option value="Chung các khóa">Chung các khóa</option>
                                 </select>
@@ -1670,7 +1602,7 @@
 
                             <div class="border-l-2 border-emerald-400 pl-3">
                                 <div class="font-mono text-[11px] text-[#8B9098]">CÁC KHÓA CHUYÊN TIN</div>
-                                <div class="font-mono font-semibold text-emerald-400 mt-0.5">Từ Khóa 1 đến Khóa 18 (2K11)</div>
+                                <div class="font-mono font-semibold text-emerald-400 mt-0.5">Từ Khóa 1 đến Khóa 18</div>
                             </div>
 
                             <div class="border-l-2 border-white/[0.2] pl-3">
@@ -1711,7 +1643,7 @@
                                     >
                                     <div class="min-w-0 flex-1">
                                         <div class="flex items-center justify-between gap-1">
-                                            <span class="font-mono text-[10px] text-blue-400 font-semibold tracking-wider whitespace-nowrap shrink-0">[KHÓA 16 // 2K9]</span>
+                                            <span class="font-mono text-[10px] text-blue-400 font-semibold tracking-wider whitespace-nowrap shrink-0">[KHÓA 16]</span>
                                             <span class="text-[#60A5FA] text-xs group-hover:translate-x-0.5 transition-transform shrink-0">↗</span>
                                         </div>
                                         <div class="font-semibold text-[#F4F4F5] text-xs sm:text-sm truncate group-hover:text-blue-400 transition-colors mt-0.5">
@@ -1735,7 +1667,7 @@
                                     >
                                     <div class="min-w-0 flex-1">
                                         <div class="flex items-center justify-between gap-1">
-                                            <span class="font-mono text-[10px] text-emerald-400 font-semibold tracking-wider whitespace-nowrap shrink-0">[KHÓA 17 // 2K10]</span>
+                                            <span class="font-mono text-[10px] text-emerald-400 font-semibold tracking-wider whitespace-nowrap shrink-0">[KHÓA 17]</span>
                                             <span class="text-[#60A5FA] text-xs group-hover:translate-x-0.5 transition-transform shrink-0">↗</span>
                                         </div>
                                         <div class="font-semibold text-[#F4F4F5] text-xs sm:text-sm truncate group-hover:text-emerald-400 transition-colors mt-0.5">
@@ -1759,7 +1691,7 @@
                                     >
                                     <div class="min-w-0 flex-1">
                                         <div class="flex items-center justify-between gap-1">
-                                            <span class="font-mono text-[10px] text-[#60A5FA] font-semibold tracking-wider whitespace-nowrap shrink-0">[KHÓA 18 // 2K11]</span>
+                                            <span class="font-mono text-[10px] text-[#60A5FA] font-semibold tracking-wider whitespace-nowrap shrink-0">[KHÓA 18]</span>
                                             <span class="text-[#60A5FA] text-xs group-hover:translate-x-0.5 transition-transform shrink-0">↗</span>
                                         </div>
                                         <div class="font-semibold text-[#F4F4F5] text-xs sm:text-sm truncate group-hover:text-[#60A5FA] transition-colors mt-0.5">
@@ -1786,14 +1718,14 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label for="sender-name" class="block font-mono text-xs text-[#D4D4D8] mb-1.5">HỌ VÀ TÊN / NICKNAME CODER *</label>
-                                <input type="text" id="sender-name" name="name" required placeholder="VD: Nguyễn Văn A - K18 (2K11)" class="w-full px-3.5 py-2.5 rounded-lg bg-[#05070B] border border-white/[0.1] focus:border-[#3B82F6] focus:outline-none text-[#F4F4F5] font-sans text-sm">
+                                <input type="text" id="sender-name" name="name" required placeholder="VD: Nguyễn Văn A - K18" class="w-full px-3.5 py-2.5 rounded-lg bg-[#05070B] border border-white/[0.1] focus:border-[#3B82F6] focus:outline-none text-[#F4F4F5] font-sans text-sm">
                             </div>
                             <div>
                                 <label for="sender-role" class="block font-mono text-xs text-[#D4D4D8] mb-1.5">BẠN THUỘC KHÓA NÀO? *</label>
                                 <select id="sender-role" name="role" class="w-full px-3.5 py-2.5 rounded-lg bg-[#05070B] border border-white/[0.1] focus:border-[#3B82F6] focus:outline-none text-[#F4F4F5] font-sans text-sm">
-                                    <option value="Học sinh Chuyên Tin Khóa 18 (2K11)">Học sinh Chuyên Tin Khóa 18 (2K11)</option>
-                                    <option value="Học sinh Chuyên Tin Khóa 17 (2K10)">Học sinh Chuyên Tin Khóa 17 (2K10)</option>
-                                    <option value="Học sinh Chuyên Tin Khóa 16 (2K9)">Học sinh Chuyên Tin Khóa 16 (2K9)</option>
+                                    <option value="Học sinh Chuyên Tin Khóa 18">Học sinh Chuyên Tin Khóa 18</option>
+                                    <option value="Học sinh Chuyên Tin Khóa 17">Học sinh Chuyên Tin Khóa 17</option>
+                                    <option value="Học sinh Chuyên Tin Khóa 16">Học sinh Chuyên Tin Khóa 16</option>
                                     <option value="Cựu học sinh Chuyên Tin (K1 - K15)">Cựu học sinh Chuyên Tin (K1 - K15)</option>
                                     <option value="Học sinh THCS đam mê thi vào Chuyên Tin NQD">Học sinh THCS đam mê thi vào Chuyên Tin NQD</option>
                                     <option value="Học sinh từ trường khác">Học sinh từ trường khác</option>
@@ -1907,7 +1839,7 @@
     <!-- ==========================================================================
          MODAL 1: LIGHTBOX XEM ẢNH PHÓNG TO + NÚT TẢI ẢNH & XÓA ẢNH
          ========================================================================== -->
-    <div id="archive-lightbox" class="fixed inset-0 z-50 hidden bg-[#03050A]/86 flex items-center justify-center p-4">
+    <div id="archive-lightbox" class="fixed inset-0 z-50 hidden bg-[#03050A]/90 flex items-center justify-center p-4">
         <div id="lightbox-card" class="tech-box rounded-2xl max-w-4xl w-full bg-[#0B101C] border border-white/[0.12] overflow-hidden shadow-2xl">
             <div class="bg-[#080C15] border-b border-white/[0.08] px-4 py-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
                 <span id="lightbox-meta" class="text-[#60A5FA] font-semibold">ARCHIVE_VIEWER // CHUYÊN TIN NQD</span>
@@ -1940,7 +1872,7 @@
     <!-- ==========================================================================
          MODAL 2: XÁC NHẬN XÓA ẢNH KHỎI DATABASE
          ========================================================================== -->
-    <div id="delete-confirm-modal" class="fixed inset-0 z-50 hidden bg-[#03050A]/84 flex items-center justify-center p-4">
+    <div id="delete-confirm-modal" class="fixed inset-0 z-50 hidden bg-[#03050A]/90 flex items-center justify-center p-4">
         <div id="delete-modal-card" class="tech-box rounded-2xl max-w-md w-full bg-[#0B101C] border border-rose-500/40 overflow-hidden shadow-2xl">
             <div class="bg-rose-500/15 border-b border-rose-500/25 px-4 py-3 flex items-center justify-between font-mono text-xs">
                 <span class="text-rose-400 font-semibold flex items-center gap-1.5">
@@ -1966,7 +1898,7 @@
     </div>
 
     <!-- ==========================================================================
-         FOOTER (LEVRA MATTE FOOTER)
+         FOOTER (SOLID MONOCHROME FOOTER)
          ========================================================================== -->
     <footer class="bg-[#04060A] border-t border-white/[0.07] py-10 font-sans text-xs text-[#8B9098] relative z-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1979,7 +1911,7 @@
                         <span class="thk17-dino-slot inline-block align-middle w-6 h-6 ml-1.5" data-dino-size="w-6 h-6"></span>
                     </div>
                     <p class="text-[#8B9098] leading-relaxed max-w-lg">
-                        Nơi đam mê lập trình tỏa sáng! Cái nôi rèn luyện Thuật toán &amp; C++, Sáng tạo KHKT, Robotics và là gia đình của những tâm hồn "Mọt nhưng không chán" từ Khóa 1 đến Khóa 18 (2K11).
+                        Nơi đam mê lập trình tỏa sáng! Cái nôi rèn luyện Thuật toán &amp; C++, Sáng tạo KHKT, Robotics và là gia đình của những tâm hồn "Mọt nhưng không chán" từ Khóa 1 đến Khóa 18.
                     </p>
                     <div class="text-[#60A5FA] pt-1 font-mono">
                         Địa chỉ: Số 458 Lê Đại Hành, Phường Mỹ Trà, Tỉnh Đồng Tháp.
@@ -2002,7 +1934,7 @@
                     <div class="text-[#F4F4F5] font-semibold mb-2">THỐNG KÊ DATABASE</div>
                     <div>ĐANG TRUY CẬP: <span id="footer-online-count" class="text-emerald-400 font-bold inline-flex items-center gap-1.5 tabular-nums"><span class="w-3 h-3 border-2 border-emerald-400/30 border-t-emerald-400 rounded-full animate-spin inline-block"></span><span class="text-xs font-normal text-[#8B9098]">Đang tải...</span></span></div>
                     <div>TỔNG TRUY CẬP: <span id="footer-total-count" class="text-[#60A5FA] font-bold inline-flex items-center gap-1.5 tabular-nums"><span class="w-3 h-3 border-2 border-[#3B82F6]/30 border-t-[#3B82F6] rounded-full animate-spin inline-block"></span><span class="text-xs font-normal text-[#8B9098]">Đang tải...</span></span></div>
-                    <div>KHÓA MỚI NHẤT: <span class="text-[#F4F4F5]">KHÓA 18 (2K11)</span></div>
+                    <div>KHÓA MỚI NHẤT: <span class="text-[#F4F4F5]">KHÓA 18</span></div>
                     <div>DATABASE: <span class="text-[#60A5FA]">CHUYENTINNQD CLOUD</span></div>
                 </div>
 
@@ -2020,9 +1952,9 @@
     </footer>
 
     <!-- ==========================================================================
-         NOTIFICATION TOAST (LEVRA FLOATING PILL TOAST)
+         NOTIFICATION TOAST (SOLID PILL TOAST)
          ========================================================================== -->
-    <div id="cyber-toast" class="fixed bottom-5 right-5 z-50 hidden rounded-xl bg-[#0B101C]/95 backdrop-blur-md border border-[#3B82F6]/40 px-4 py-3 shadow-2xl font-sans text-xs text-[#F4F4F5] max-w-xs">
+    <div id="cyber-toast" class="fixed bottom-5 right-5 z-50 hidden rounded-xl bg-[#0B101C] border border-[#3B82F6]/40 px-4 py-3 shadow-2xl font-sans text-xs text-[#F4F4F5] max-w-xs">
         <div class="flex items-center space-x-2.5">
             <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
             <span id="cyber-toast-text">Hệ thống sẵn sàng!</span>
@@ -2034,90 +1966,63 @@
          ========================================================================== -->
     <script>
         /* --------------------------------------------------------------------------
-           0. DINO PIXEL C++ LINH VẬT & HIỆU ỨNG NHẢY
+           0. ROUNDED TAB FAVICON (1.png) & CROSS-BROWSER UNBREAKABLE DINO SVG
            -------------------------------------------------------------------------- */
+        function applyRoundedFavicon() {
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = () => {
+                try {
+                    const size = 64;
+                    const radius = 15;
+                    const canvas = document.createElement('canvas');
+                    canvas.width = size;
+                    canvas.height = size;
+                    const ctx = canvas.getContext('2d');
+                    if (!ctx) return;
+
+                    ctx.beginPath();
+                    ctx.moveTo(radius, 0);
+                    ctx.lineTo(size - radius, 0);
+                    ctx.quadraticCurveTo(size, 0, size, radius);
+                    ctx.lineTo(size, size - radius);
+                    ctx.quadraticCurveTo(size, size, size - radius, size);
+                    ctx.lineTo(radius, size);
+                    ctx.quadraticCurveTo(0, size, 0, size - radius);
+                    ctx.lineTo(0, radius);
+                    ctx.quadraticCurveTo(0, 0, radius, 0);
+                    ctx.closePath();
+                    ctx.clip();
+
+                    ctx.drawImage(img, 0, 0, size, size);
+                    const roundedDataUrl = canvas.toDataURL('image/png');
+                    ['site-favicon', 'site-shortcut-icon', 'site-apple-icon'].forEach(id => {
+                        const linkEl = document.getElementById(id);
+                        if (linkEl) linkEl.href = roundedDataUrl;
+                    });
+                } catch (e) {}
+            };
+            img.src = '1.png';
+        }
+
         const DINO_PIXEL_SVG_TEMPLATE = `
-            <svg class="thk17-dino-svg w-full h-full" viewBox="0 0 28 30" xmlns="http://www.w3.org/2000/svg">
-                <g shape-rendering="crispEdges">
-                    <rect x="11" y="5" width="11" height="1" fill="#FFFFFF"/>
-                    <rect x="22" y="6" width="1" height="1" fill="#FFFFFF"/>
-                    <rect x="23" y="7" width="1" height="5" fill="#FFFFFF"/>
-                    <rect x="10" y="6" width="1" height="7" fill="#FFFFFF"/>
-                    <rect x="16" y="12" width="7" height="1" fill="#FFFFFF"/>
-                    <rect x="21" y="13" width="1" height="1" fill="#FFFFFF"/>
-                    <rect x="15" y="14" width="6" height="1" fill="#FFFFFF"/>
-
-                    <rect x="9" y="12" width="1" height="1" fill="#FFFFFF"/>
-                    <rect x="8" y="13" width="1" height="1" fill="#FFFFFF"/>
-                    <rect x="7" y="14" width="1" height="1" fill="#FFFFFF"/>
-                    <rect x="6" y="15" width="1" height="1" fill="#FFFFFF"/>
-
-                    <g class="dino-tail">
-                        <rect x="5" y="16" width="1" height="1" fill="#FFFFFF"/>
-                        <rect x="4" y="15" width="1" height="1" fill="#FFFFFF"/>
-                        <rect x="3" y="13" width="1" height="2" fill="#FFFFFF"/>
-                        <rect x="2" y="12" width="1" height="1" fill="#FFFFFF"/>
-                        <rect x="1" y="12" width="1" height="8" fill="#FFFFFF"/>
-                        <rect x="2" y="20" width="1" height="1" fill="#FFFFFF"/>
-                        <rect x="3" y="21" width="1" height="1" fill="#FFFFFF"/>
-                        <rect x="4" y="22" width="1" height="1" fill="#FFFFFF"/>
-                        <rect x="5" y="23" width="1" height="1" fill="#FFFFFF"/>
-                        <rect x="2" y="13" width="1" height="7" fill="#062663"/>
-                        <rect x="3" y="15" width="1" height="6" fill="#062663"/>
-                        <rect x="4" y="16" width="1" height="6" fill="#062663"/>
-                        <rect x="5" y="17" width="1" height="6" fill="#062663"/>
-                    </g>
-
-                    <rect x="11" y="6" width="11" height="6" fill="#062663"/>
-                    <rect x="22" y="7" width="1" height="5" fill="#062663"/>
-                    <rect x="11" y="12" width="5" height="2" fill="#062663"/>
-                    <rect x="16" y="13" width="5" height="1" fill="#062663"/>
-                    <rect x="16" y="12" width="6" height="1" fill="#FFFFFF"/>
-
-                    <rect x="9" y="13" width="6" height="2" fill="#062663"/>
-                    <rect x="8" y="14" width="7" height="2" fill="#062663"/>
-                    <rect x="7" y="15" width="8" height="2" fill="#062663"/>
-                    <rect x="6" y="16" width="10" height="5" fill="#062663"/>
-                    <rect x="6" y="21" width="9" height="1" fill="#062663"/>
-                    <rect x="6" y="22" width="8" height="1" fill="#062663"/>
-                    <rect x="6" y="23" width="7" height="1" fill="#062663"/>
-
-                    <rect x="15" y="14" width="1" height="2" fill="#FFFFFF"/>
-                    <rect x="16" y="18" width="1" height="3" fill="#FFFFFF"/>
-                    <rect x="15" y="21" width="1" height="1" fill="#FFFFFF"/>
-                    <rect x="14" y="22" width="1" height="1" fill="#FFFFFF"/>
-                    <rect x="13" y="23" width="1" height="1" fill="#FFFFFF"/>
-                    <rect x="9" y="24" width="2" height="1" fill="#FFFFFF"/>
-
-                    <g class="dino-arm">
-                        <rect x="16" y="15" width="3" height="1" fill="#FFFFFF"/>
-                        <rect x="19" y="15" width="1" height="3" fill="#FFFFFF"/>
-                        <rect x="17" y="18" width="2" height="1" fill="#FFFFFF"/>
-                        <rect x="16" y="17" width="1" height="1" fill="#FFFFFF"/>
-                        <rect x="16" y="16" width="3" height="1" fill="#062663"/>
-                        <rect x="17" y="17" width="2" height="1" fill="#062663"/>
-                    </g>
-
-                    <rect class="dino-eye" x="13" y="7" width="2" height="2" fill="#FFFFFF"/>
-
-                    <g class="dino-leg-left">
-                        <rect x="5" y="24" width="1" height="5" fill="#FFFFFF"/>
-                        <rect x="6" y="28" width="4" height="1" fill="#FFFFFF"/>
-                        <rect x="9" y="27" width="1" height="1" fill="#FFFFFF"/>
-                        <rect x="8" y="24" width="1" height="3" fill="#FFFFFF"/>
-                        <rect x="6" y="24" width="2" height="4" fill="#062663"/>
-                        <rect x="8" y="27" width="1" height="1" fill="#062663"/>
-                    </g>
-
-                    <g class="dino-leg-right">
-                        <rect x="10" y="24" width="1" height="5" fill="#FFFFFF"/>
-                        <rect x="11" y="28" width="4" height="1" fill="#FFFFFF"/>
-                        <rect x="14" y="27" width="1" height="1" fill="#FFFFFF"/>
-                        <rect x="13" y="24" width="1" height="3" fill="#FFFFFF"/>
-                        <rect x="11" y="24" width="2" height="4" fill="#062663"/>
-                        <rect x="13" y="27" width="1" height="1" fill="#062663"/>
-                    </g>
+            <svg class="thk17-dino-svg w-full h-full block" viewBox="0 0 28 30" style="color-scheme: dark; forced-color-adjust: none;" xmlns="http://www.w3.org/2000/svg">
+                <g class="dino-outline">
+                    <path fill="#FFFFFF" d="M10 6 H11 V5 H22 V6 H23 V7 H24 V12 H23 V13 H22 V14 H21 V15 H10 Z"/>
+                    <path fill="#FFFFFF" d="M1 12 H3 V13 H4 V15 H5 V16 H6 V15 H7 V14 H8 V13 H9 V12 H16 V15 H20 V18 H19 V19 H17 V21 H16 V22 H15 V23 H14 V25 H5 V23 H4 V22 H3 V21 H2 V20 H1 Z"/>
+                    <path fill="#FFFFFF" d="M5 24 H9 V27 H10 V29 H5 Z"/>
+                    <path fill="#FFFFFF" d="M10 24 H14 V27 H15 V29 H10 Z"/>
                 </g>
+
+                <g class="dino-body">
+                    <path fill="#1E3A8A" d="M11 6 H22 V7 H23 V12 H16 V13 H21 V14 H11 Z"/>
+                    <path fill="#1E3A8A" d="M2 13 H3 V15 H4 V16 H5 V17 H6 V16 H7 V15 H8 V14 H9 V13 H15 V16 H16 V21 H15 V22 H14 V23 H13 V24 H6 V23 H5 V22 H4 V21 H3 V20 H2 Z"/>
+                    <path fill="#1E3A8A" d="M16 16 H19 V18 H17 V17 H16 Z"/>
+                    <path fill="#1E3A8A" d="M6 24 H8 V27 H9 V28 H6 Z"/>
+                    <path fill="#1E3A8A" d="M11 24 H13 V27 H14 V28 H11 Z"/>
+                </g>
+
+                <rect class="dino-eye" x="13" y="7" width="2" height="2" fill="#FFFFFF"/>
 
                 <g class="dino-crown">
                     <polygon 
@@ -2302,10 +2207,10 @@
             });
             st._tl = tl;
 
-            // Elastic staggered lead/trail edge easing from src/motion.ts (single paint per tick)
-            tl.to(st, { [lead]: to[lead], duration: 0.30, ease: 'power3.out' }, 0);
-            tl.to(st, { [trail]: to[trail], duration: 0.44, ease: 'power3.inOut' }, 0);
-            tl.to(st, { t: to.t, b: to.b, duration: 0.30, ease: 'power3.out' }, 0);
+            // Smooth PowerPoint-style Morph pill transition (single paint per tick)
+            tl.to(st, { [lead]: to[lead], duration: 0.28, ease: 'power3.out' }, 0);
+            tl.to(st, { [trail]: to[trail], duration: 0.38, ease: 'power3.inOut' }, 0);
+            tl.to(st, { t: to.t, b: to.b, duration: 0.28, ease: 'power3.out' }, 0);
         }
         window.slidePill = slidePill;
 
@@ -2324,25 +2229,17 @@
         }
         window.snapAllPills = snapAllPills;
 
-        // Track last clicked trigger element & shape so popups launch directly from it
+        // Track clicked element & tab index for directional PowerPoint Morph transitions
         window._lastClickOrigin = null;
-        window._motionBusyUntil = 0;
-
-        function markMotionBusy(ms = 340) {
-            const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
-            window._motionBusyUntil = Math.max(window._motionBusyUntil || 0, now + ms);
-        }
+        window._lastMorphTabIndex = 0;
 
         function buildOriginSnapshot(el) {
             if (!el || typeof el.getBoundingClientRect !== 'function') return null;
             const r = el.getBoundingClientRect();
             if (r.width <= 0 && r.height <= 0) return null;
-            const cs = window.getComputedStyle ? window.getComputedStyle(el) : null;
-            const rad = cs && cs.borderRadius && cs.borderRadius !== '0px' ? cs.borderRadius : '16px';
             return {
                 el,
                 rect: { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height },
-                radius: rad,
                 ts: performance.now()
             };
         }
@@ -2353,16 +2250,6 @@
                 : null;
             const snap = buildOriginSnapshot(trigger || e.target);
             if (snap) window._lastClickOrigin = snap;
-        }, true);
-
-        document.addEventListener('click', (e) => {
-            if (!window._lastClickOrigin || (performance.now() - window._lastClickOrigin.ts) > 250) {
-                const trigger = e.target && e.target.closest
-                    ? e.target.closest('button, a, [onclick], input[type="button"], input[type="submit"], [role="button"], .cursor-pointer')
-                    : null;
-                const snap = buildOriginSnapshot(trigger || e.target);
-                if (snap) window._lastClickOrigin = snap;
-            }
         }, true);
 
         function getRecentOrigin(explicitEl = null, maxAgeMs = 1500) {
@@ -2384,128 +2271,42 @@
             return Math.max(min, Math.min(max, v));
         }
 
-        // Pure GPU morph pulse capsule (transform + opacity only — zero layout/blur repaint)
-        function spawnMorphGhost(fromRect, fromRadius, toRect, toRadius = '16px', duration = 0.30) {
-            if (!fromRect || !toRect || typeof window.gsap === 'undefined') return;
-            document.querySelectorAll('.ios-morph-ghost').forEach(node => {
-                window.gsap.killTweensOf(node);
-                node.remove();
-            });
-
-            const visW = Math.max(48, toRect.width);
-            const visH = Math.max(48, toRect.height);
-            const dx = (fromRect.left + fromRect.width / 2) - (toRect.left + visW / 2);
-            const dy = (fromRect.top + fromRect.height / 2) - (toRect.top + visH / 2);
-            const sx = clampNum(Math.max(18, fromRect.width) / visW, 0.08, 0.96);
-            const sy = clampNum(Math.max(18, fromRect.height) / visH, 0.08, 0.96);
-
-            const ghost = document.createElement('div');
-            ghost.className = 'ios-morph-ghost';
-            ghost.style.left = toRect.left + 'px';
-            ghost.style.top = toRect.top + 'px';
-            ghost.style.width = visW + 'px';
-            ghost.style.height = visH + 'px';
-            ghost.style.borderRadius = toRadius || '16px';
-            document.body.appendChild(ghost);
-
-            window.gsap.fromTo(
-                ghost,
-                { x: dx, y: dy, scaleX: sx, scaleY: sy, opacity: 0.65, force3D: true },
-                {
-                    x: 0,
-                    y: 0,
-                    scaleX: 1,
-                    scaleY: 1,
-                    opacity: 0,
-                    duration: Math.min(duration, 0.32),
-                    ease: 'expo.out',
-                    force3D: true,
-                    onComplete: () => ghost.remove()
-                }
-            );
-        }
-
         /**
-         * Pure GPU iOS-style origin-expanding reveal:
-         * Expands cleanly outward from the clicked button using only transform + opacity (60fps).
+         * PowerPoint Morph Element Transition:
+         * Smoothly morphs any drawer/panel/card into place using GPU transform + opacity only.
          */
         function revealFromOrigin(panel, triggerEl = null, opts = {}) {
             if (!panel || typeof window.gsap === 'undefined') return;
-            markMotionBusy(360);
             const origin = opts.origin || getRecentOrigin(triggerEl, opts.maxAgeMs || 1500);
             const pRect = panel.getBoundingClientRect();
             if (pRect.width <= 0 || pRect.height <= 0) return;
 
-            const vw = window.innerWidth;
             const vh = window.innerHeight;
-            const duration = Math.min(opts.duration || 0.30, 0.34);
-            const ease = opts.ease || 'power3.out';
-            const targetRadius = opts.targetRadius || '14px';
+            const duration = clampNum(opts.duration || 0.30, 0.22, 0.36);
+            const ease = 'power3.out';
 
             window.gsap.killTweensOf(panel);
             panel.style.willChange = 'transform, opacity';
 
-            if (!origin || !origin.rect) {
-                window.gsap.fromTo(
-                    panel,
-                    { opacity: 0, scale: 0.95, force3D: true },
-                    {
-                        opacity: 1,
-                        scale: 1,
-                        duration: 0.24,
-                        ease: 'power3.out',
-                        force3D: true,
-                        clearProps: 'transform,opacity,transformOrigin,willChange'
-                    }
-                );
-                return;
+            let shiftX = 0;
+            let shiftY = 12;
+            if (origin && origin.rect) {
+                const cx = origin.rect.left + origin.rect.width / 2;
+                const cy = origin.rect.top + origin.rect.height / 2;
+                const visH = Math.min(pRect.height, vh * 0.85);
+                const centerX = pRect.left + pRect.width / 2;
+                const centerY = pRect.top + visH / 2;
+                shiftX = clampNum((cx - centerX) * 0.14, -44, 44);
+                shiftY = clampNum((cy - centerY) * 0.12, -28, 28);
             }
-
-            const oRect = origin.rect;
-            const cx = oRect.left + oRect.width / 2;
-            const cy = oRect.top + oRect.height / 2;
-
-            // Lightweight GPU morph capsule expanding from clicked trigger toward viewport region
-            if (opts.ghost !== false) {
-                const visTop = clampNum(pRect.top, 8, vh - 100);
-                const visLeft = clampNum(pRect.left, 8, vw - 100);
-                const visW = Math.min(vw - 16, pRect.width);
-                const visH = Math.min(vh - visTop - 12, pRect.height);
-                spawnMorphGhost(
-                    oRect,
-                    origin.radius,
-                    { left: visLeft, top: visTop, width: Math.max(48, visW), height: Math.max(48, visH) },
-                    targetRadius,
-                    duration * 0.9
-                );
-            }
-
-            const isTallPanel = pRect.height >= vh * 0.85;
-            const visPanelH = Math.min(pRect.height, vh * 0.85);
-            const ox = clampNum(cx - pRect.left, 16, Math.max(16, pRect.width - 16));
-            const oy = clampNum(cy - pRect.top, 16, Math.max(16, visPanelH - 16));
-
-            const targetCenterX = pRect.left + pRect.width / 2;
-            const targetCenterY = pRect.top + visPanelH / 2;
-            const shiftX = isTallPanel
-                ? clampNum((cx - targetCenterX) * 0.16, -90, 90)
-                : clampNum((cx - targetCenterX) * 0.26, -120, 120);
-            const shiftY = isTallPanel
-                ? clampNum((cy - targetCenterY) * 0.14, -55, 55)
-                : clampNum((cy - targetCenterY) * 0.24, -100, 100);
-
-            const startScale = isTallPanel
-                ? Math.max(opts.startScale || 0.93, 0.91)
-                : (opts.startScale || 0.82);
 
             window.gsap.fromTo(
                 panel,
                 {
                     x: shiftX,
                     y: shiftY,
-                    scale: startScale,
-                    opacity: opts.startOpacity !== undefined ? opts.startOpacity : 0.16,
-                    transformOrigin: `${Math.round(ox)}px ${Math.round(oy)}px`,
+                    scale: Math.max(opts.startScale || 0.94, 0.92),
+                    opacity: opts.startOpacity !== undefined ? opts.startOpacity : 0,
                     force3D: true
                 },
                 {
@@ -2516,41 +2317,43 @@
                     duration,
                     ease,
                     force3D: true,
-                    clearProps: 'transform,opacity,transformOrigin,willChange,clipPath,webkitClipPath'
+                    clearProps: 'transform,opacity,transformOrigin,willChange'
                 }
             );
         }
         window.revealFromOrigin = revealFromOrigin;
 
+        /**
+         * PowerPoint Modal Morph (FLIP):
+         * Card morphs cleanly from clicked item's screen geometry to modal stage & back.
+         */
         function openModalFromOrigin(overlay, card, triggerEl = null) {
             if (!overlay) return;
-            markMotionBusy(360);
             const origin = getRecentOrigin(triggerEl, 1500);
             overlay._lastOrigin = origin;
             overlay.classList.remove('hidden');
 
             if (typeof window.gsap === 'undefined' || !card) return;
             window.gsap.killTweensOf([overlay, card]);
-            window.gsap.fromTo(overlay, { opacity: 0, force3D: true }, { opacity: 1, duration: 0.20, ease: 'power2.out', force3D: true, clearProps: 'opacity' });
+            window.gsap.fromTo(overlay, { opacity: 0, force3D: true }, { opacity: 1, duration: 0.22, ease: 'power2.out', force3D: true, clearProps: 'opacity' });
 
             const cardRect = card.getBoundingClientRect();
             card.style.willChange = 'transform, opacity';
             if (origin && origin.rect && cardRect.width > 0 && cardRect.height > 0) {
-                spawnMorphGhost(origin.rect, origin.radius, cardRect, '16px', 0.30);
-                const dx = (origin.rect.left + origin.rect.width / 2) - (cardRect.left + cardRect.width / 2);
-                const dy = (origin.rect.top + origin.rect.height / 2) - (cardRect.top + cardRect.height / 2);
-                const sUniform = clampNum(Math.max(origin.rect.width / cardRect.width, origin.rect.height / cardRect.height), 0.34, 0.88);
+                const dx = clampNum((origin.rect.left + origin.rect.width / 2) - (cardRect.left + cardRect.width / 2), -260, 260);
+                const dy = clampNum((origin.rect.top + origin.rect.height / 2) - (cardRect.top + cardRect.height / 2), -220, 220);
+                const sUniform = clampNum(Math.max(origin.rect.width / cardRect.width, origin.rect.height / cardRect.height), 0.72, 0.95);
 
                 window.gsap.fromTo(
                     card,
-                    { x: dx, y: dy, scale: sUniform, opacity: 0.18, force3D: true },
+                    { x: dx, y: dy, scale: sUniform, opacity: 0, force3D: true },
                     {
                         x: 0,
                         y: 0,
                         scale: 1,
                         opacity: 1,
-                        duration: 0.32,
-                        ease: 'expo.out',
+                        duration: 0.34,
+                        ease: 'power3.out',
                         force3D: true,
                         clearProps: 'transform,opacity,willChange'
                     }
@@ -2558,15 +2361,14 @@
             } else {
                 window.gsap.fromTo(
                     card,
-                    { scale: 0.88, opacity: 0, force3D: true },
-                    { scale: 1, opacity: 1, duration: 0.26, ease: 'expo.out', force3D: true, clearProps: 'transform,opacity,willChange' }
+                    { y: 18, scale: 0.94, opacity: 0, force3D: true },
+                    { y: 0, scale: 1, opacity: 1, duration: 0.30, ease: 'power3.out', force3D: true, clearProps: 'transform,opacity,willChange' }
                 );
             }
         }
 
         function closeModalToOrigin(overlay, card, afterHide = null) {
             if (!overlay) return;
-            markMotionBusy(240);
             const origin = overlay._lastOrigin;
             if (typeof window.gsap === 'undefined' || !card) {
                 overlay.classList.add('hidden');
@@ -2576,19 +2378,19 @@
 
             window.gsap.killTweensOf([overlay, card]);
             card.style.willChange = 'transform, opacity';
-            let animProps = { scale: 0.86, opacity: 0, duration: 0.18, ease: 'power3.in', force3D: true };
+            let animProps = { y: 14, scale: 0.94, opacity: 0, duration: 0.20, ease: 'power2.in', force3D: true };
 
             if (origin && origin.rect) {
                 const cardRect = card.getBoundingClientRect();
                 if (cardRect.width > 0 && cardRect.height > 0) {
-                    const dx = (origin.rect.left + origin.rect.width / 2) - (cardRect.left + cardRect.width / 2);
-                    const dy = (origin.rect.top + origin.rect.height / 2) - (cardRect.top + cardRect.height / 2);
-                    const sUniform = clampNum(Math.max(origin.rect.width / cardRect.width, origin.rect.height / cardRect.height), 0.32, 0.88);
-                    animProps = { x: dx, y: dy, scale: sUniform, opacity: 0, duration: 0.20, ease: 'power3.in', force3D: true };
+                    const dx = clampNum((origin.rect.left + origin.rect.width / 2) - (cardRect.left + cardRect.width / 2), -220, 220);
+                    const dy = clampNum((origin.rect.top + origin.rect.height / 2) - (cardRect.top + cardRect.height / 2), -180, 180);
+                    const sUniform = clampNum(Math.max(origin.rect.width / cardRect.width, origin.rect.height / cardRect.height), 0.76, 0.95);
+                    animProps = { x: dx, y: dy, scale: sUniform, opacity: 0, duration: 0.22, ease: 'power2.in', force3D: true };
                 }
             }
 
-            window.gsap.to(overlay, { opacity: 0, duration: 0.18, ease: 'power2.in', force3D: true });
+            window.gsap.to(overlay, { opacity: 0, duration: 0.20, ease: 'power2.in', force3D: true });
             window.gsap.to(card, {
                 ...animProps,
                 onComplete: () => {
@@ -2601,64 +2403,57 @@
         window.openModalFromOrigin = openModalFromOrigin;
         window.closeModalToOrigin = closeModalToOrigin;
 
+        /**
+         * PowerPoint Slide Morph:
+         * Directional slide-morph transition + staggered card depth settle on the first 5 cards.
+         */
         function revealTabPanel(panel, triggerEl = null, forceOrigin = null) {
-            if (!panel) return;
+            if (!panel || typeof window.gsap === 'undefined') return;
             const origin = forceOrigin || getRecentOrigin(triggerEl, 1200);
-            if (!origin) return; // Keep initial silent page load instant with zero flash
-            revealFromOrigin(panel, origin.el, {
-                origin,
-                ghost: true,
-                duration: 0.30,
-                targetRadius: '14px',
-                startScale: 0.93,
-                startOpacity: 0.20
-            });
-        }
-        window.revealTabPanel = revealTabPanel;
+            if (!origin) return;
 
-        // Delegated cursor spotlight across cards + ambient pointer aura (1x rAF throttled per frame)
-        function initMouseInteractions() {
-            const aura = document.getElementById('mouse-cursor-aura');
-            let pendingEvt = null;
-            let rafScheduled = false;
+            const tabName = (panel.id || '').replace('tab-', '');
+            const nextIdx = Array.isArray(window.MAIN_TAB_IDS) ? window.MAIN_TAB_IDS.indexOf(tabName) : 0;
+            const prevIdx = typeof window._lastMorphTabIndex === 'number' ? window._lastMorphTabIndex : 0;
+            const dir = nextIdx >= prevIdx ? 1 : -1;
+            window._lastMorphTabIndex = nextIdx >= 0 ? nextIdx : prevIdx;
 
-            const flushPointer = () => {
-                rafScheduled = false;
-                const e = pendingEvt;
-                if (!e) return;
-                if (e.pointerType === 'touch') {
-                    if (aura) aura.style.opacity = '0';
-                    return;
+            window.gsap.killTweensOf(panel);
+            panel.style.willChange = 'transform, opacity';
+            window.gsap.fromTo(
+                panel,
+                { x: dir * 24, scale: 0.988, opacity: 0, force3D: true },
+                {
+                    x: 0,
+                    scale: 1,
+                    opacity: 1,
+                    duration: 0.34,
+                    ease: 'power3.out',
+                    force3D: true,
+                    clearProps: 'transform,opacity,willChange'
                 }
-                if (aura) {
-                    aura.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
-                    aura.style.opacity = '1';
-                }
-                const card = e.target && e.target.closest ? e.target.closest('.tech-box, .clean-card') : null;
-                if (card) {
-                    const rect = card.getBoundingClientRect();
-                    card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
-                    card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
-                }
-            };
+            );
 
-            const handleMove = (e) => {
-                pendingEvt = e;
-                if (!rafScheduled) {
-                    rafScheduled = true;
-                    requestAnimationFrame(flushPointer);
-                }
-            };
-
-            document.addEventListener('pointermove', handleMove, { passive: true });
-
-            if (aura) {
-                document.addEventListener('mouseleave', () => {
-                    pendingEvt = null;
-                    aura.style.opacity = '0';
-                }, { passive: true });
+            const morphCards = Array.from(panel.querySelectorAll('.tech-box, .clean-card, .levra-kpi-amber, .levra-kpi-green, .levra-kpi-blue, .levra-kpi-brown')).slice(0, 5);
+            if (morphCards.length > 0) {
+                window.gsap.killTweensOf(morphCards);
+                window.gsap.fromTo(
+                    morphCards,
+                    { y: 16, scale: 0.985, opacity: 0.65, force3D: true },
+                    {
+                        y: 0,
+                        scale: 1,
+                        opacity: 1,
+                        duration: 0.36,
+                        stagger: 0.035,
+                        ease: 'power3.out',
+                        force3D: true,
+                        clearProps: 'transform,opacity'
+                    }
+                );
             }
         }
+        window.revealTabPanel = revealTabPanel;
 
         /* ==========================================================================
            SYNCHRONIZED EASE-OUT NUMBER COUNT-UP ENGINE (UNIFORM SPEED & CURVE)
@@ -2891,11 +2686,11 @@
             const container = document.getElementById('algo-bars-container');
             if (!container) return;
             container.innerHTML = barHeights.map((h, i) => {
-                let color = "bg-gradient-to-t from-[#2563EB]/65 to-[#60A5FA] border-t border-[#93C5FD] rounded-t";
+                let color = "bg-[#2563EB] border-t border-[#60A5FA] rounded-t";
                 if (isAllSorted || (sortedUpto >= 0 && i <= sortedUpto)) {
-                    color = "bg-gradient-to-t from-emerald-600/80 to-emerald-400 border-t border-emerald-300 rounded-t shadow-[0_0_8px_rgba(34,197,94,0.35)]";
+                    color = "bg-emerald-500 border-t border-emerald-300 rounded-t";
                 } else if (i === activeIdx) {
-                    color = "bg-[#E0F2FE] border-t border-white rounded-t shadow-[0_0_12px_rgba(56,189,248,0.85)]";
+                    color = "bg-[#E0F2FE] border-t border-white rounded-t";
                 }
                 return `<div class="flex-1 ${color} transition-all duration-100" style="height: ${h}%"></div>`;
             }).join('');
@@ -3050,8 +2845,7 @@
                                 <div class="p-1.5 rounded-xl bg-[#05070B] border border-white/[0.08] group hover:border-[#3B82F6]/50 transition-all">
                                     <div class="overflow-hidden h-28 sm:h-36 bg-black relative rounded-lg">
                                         <img src="${img.src}" alt="${img.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.parentElement.parentElement.style.display='none'">
-                                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent"></div>
-                                        <div class="absolute bottom-1.5 left-2 right-2 font-mono text-[10px] text-white font-semibold truncate">${img.title}</div>
+                                        <div class="absolute bottom-2 left-2 right-2 px-2 py-1 rounded-md bg-[#05070B] border border-white/[0.12] font-mono text-[10px] text-white font-semibold truncate">${img.title}</div>
                                     </div>
                                     <div class="text-[10px] text-[#94A3B8] font-mono px-1.5 py-1.5 truncate">${img.caption}</div>
                                 </div>
@@ -3082,13 +2876,13 @@
 
             const dot = toast.querySelector('span:first-child');
             if (type === 'join') {
-                toast.className = "fixed bottom-5 right-5 z-50 rounded-xl bg-[#0B101C]/[0.97] border border-emerald-500/40 px-4 py-3 shadow-2xl font-sans text-xs text-[#F1F5F9] max-w-sm";
+                toast.className = "fixed bottom-5 right-5 z-50 rounded-xl bg-[#0B101C] border border-emerald-500/45 px-4 py-3 shadow-2xl font-sans text-xs text-[#F1F5F9] max-w-sm";
                 if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping shrink-0";
             } else if (type === 'leave') {
-                toast.className = "fixed bottom-5 right-5 z-50 rounded-xl bg-[#0B101C]/[0.97] border border-rose-500/40 px-4 py-3 shadow-2xl font-sans text-xs text-[#F1F5F9] max-w-sm";
+                toast.className = "fixed bottom-5 right-5 z-50 rounded-xl bg-[#0B101C] border border-rose-500/45 px-4 py-3 shadow-2xl font-sans text-xs text-[#F1F5F9] max-w-sm";
                 if (dot) dot.className = "w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0";
             } else {
-                toast.className = "fixed bottom-5 right-5 z-50 rounded-xl bg-[#0B101C]/[0.97] border border-[#3B82F6]/45 px-4 py-3 shadow-2xl font-sans text-xs text-[#F1F5F9] max-w-sm";
+                toast.className = "fixed bottom-5 right-5 z-50 rounded-xl bg-[#0B101C] border border-[#3B82F6]/50 px-4 py-3 shadow-2xl font-sans text-xs text-[#F1F5F9] max-w-sm";
                 if (dot) dot.className = "w-2 h-2 rounded-full bg-[#38BDF8] shrink-0";
             }
 
@@ -3098,8 +2892,8 @@
                 window.gsap.killTweensOf(toast);
                 window.gsap.fromTo(
                     toast,
-                    { opacity: 0, scale: 0.84, y: 12, force3D: true },
-                    { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: 'back.out(1.4)', force3D: true, clearProps: 'transform,opacity' }
+                    { opacity: 0, scale: 0.94, y: 12, force3D: true },
+                    { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: 'power3.out', force3D: true, clearProps: 'transform,opacity' }
                 );
             }
 
@@ -3164,6 +2958,16 @@
         // Hỗ trợ mở Lightbox bằng Photo ID (Triệt tiêu 100% hiện tượng đơ/lag vì không nhét chuỗi Base64 vào DOM)
         window._archivePhotoRegistry = new Map();
 
+        function stripBirthYearTags(val) {
+            return String(val || '')
+                .replace(/\s*\(\s*2[kK]\d+\s*\)/g, '')
+                .replace(/\s*\/\/\s*2[kK]\d+/g, '')
+                .replace(/\b2[kK]\d+\b/g, '')
+                .replace(/\s{2,}/g, ' ')
+                .trim();
+        }
+        window.stripBirthYearTags = stripBirthYearTags;
+
         window.openLightboxById = function(photoId) {
             const item = window._archivePhotoRegistry ? window._archivePhotoRegistry.get(photoId) : null;
             if (!item) return;
@@ -3173,9 +2977,9 @@
             const card = document.getElementById('lightbox-card');
             const lightboxImg = document.getElementById('lightbox-img');
             lightboxImg.src = item.imageUrl || '';
-            document.getElementById('lightbox-title').textContent = item.title || '';
-            document.getElementById('lightbox-desc').textContent = item.desc || '';
-            document.getElementById('lightbox-author').textContent = `ĐĂNG BỞI: ${item.author || 'Ẩn danh'}`;
+            document.getElementById('lightbox-title').textContent = stripBirthYearTags(item.title || '');
+            document.getElementById('lightbox-desc').textContent = stripBirthYearTags(item.desc || '');
+            document.getElementById('lightbox-author').textContent = `ĐĂNG BỞI: ${stripBirthYearTags(item.author || 'Ẩn danh')}`;
             document.getElementById('lightbox-meta').textContent = `ARCHIVE // ${(item.category || '').toUpperCase()}`;
 
             const dimEl = document.getElementById('lightbox-dimensions');
@@ -3581,10 +3385,10 @@
             });
         }
 
-        /* --------------------------------------------------------------------------
-           11. NỀN DÃY SỐ NHỊ PHÂN XANH DƯƠNG NỔI BẬT + TƯƠNG TÁC CHUỘT (BINARY STREAM & MOUSE PHYSICS)
-           -------------------------------------------------------------------------- */
-        function initBinaryRain() {
+        /* ==========================================================================
+           AMBIENT BINARY STREAM (LIGHTWEIGHT 24FPS — ZERO MOUSE INTERACTION)
+           ========================================================================== */
+        function initAmbientBinaryRain() {
             const canvas = document.getElementById('binary-rain-canvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
@@ -3593,49 +3397,11 @@
             let width = 0;
             let height = 0;
             let columns = [];
-            let ripples = [];
-            let clickBits = [];
             let isRunning = true;
             let lastFrameTime = 0;
-            const fpsInterval = 1000 / 30; // 30 FPS tiết kiệm GPU, ưu tiên tuyệt đối popup mượt
-
-            const pointer = { x: -9999, y: -9999, active: false };
+            const fpsInterval = 1000 / 24;
             const tokens = ['0', '1', '0', '1', '1', '0', '0', '1', 'C++', '0x17', 'NQD'];
             const trailBits = ['0', '1', '1', '0', '1', '0', '0', '1', '1', '0'];
-
-            function spawnClickBurst(px, py) {
-                ripples.push({ x: px, y: py, r: 8, maxR: 210, alpha: 0.72 });
-                for (let k = 0; k < 14; k++) {
-                    const angle = (Math.PI * 2 * k) / 14 + (Math.random() - 0.5) * 0.35;
-                    const spd = 2.0 + Math.random() * 3.4;
-                    clickBits.push({
-                        x: px,
-                        y: py,
-                        vx: Math.cos(angle) * spd,
-                        vy: Math.sin(angle) * spd - 0.6,
-                        char: Math.random() > 0.5 ? '1' : '0',
-                        alpha: 0.95,
-                        life: 1.0
-                    });
-                }
-            }
-
-            window.addEventListener('pointermove', (e) => {
-                pointer.x = e.clientX;
-                pointer.y = e.clientY;
-                pointer.active = true;
-            }, { passive: true });
-
-            window.addEventListener('pointerleave', () => {
-                pointer.active = false;
-            }, { passive: true });
-
-            window.addEventListener('pointerdown', (e) => {
-                pointer.x = e.clientX;
-                pointer.y = e.clientY;
-                pointer.active = true;
-                spawnClickBurst(e.clientX, e.clientY);
-            }, { passive: true });
 
             function resize() {
                 width = window.innerWidth;
@@ -3644,18 +3410,17 @@
                 canvas.height = height;
 
                 const isMobile = width < 768;
-                const colSpacing = isMobile ? 34 : 26;
+                const colSpacing = isMobile ? 36 : 28;
                 const colCount = Math.floor(width / colSpacing);
                 columns = [];
 
                 for (let i = 0; i < colCount; i++) {
                     columns.push({
                         x: i * colSpacing + (isMobile ? 10 : 12),
-                        offsetX: 0,
                         y: Math.random() * height,
-                        speed: 0.85 + Math.random() * 1.35,
+                        speed: 0.9 + Math.random() * 1.4,
                         char: tokens[Math.floor(Math.random() * tokens.length)],
-                        baseAlpha: 0.56 + Math.random() * 0.34, // Nổi bật rực xanh nhưng vẫn cân bằng độ đọc
+                        baseAlpha: 0.52 + Math.random() * 0.34,
                         leadBright: Math.random() > 0.35
                     });
                 }
@@ -3665,140 +3430,43 @@
                 if (!isRunning) return;
                 requestAnimationFrame(draw);
 
-                const activeInterval = (window._motionBusyUntil && now < window._motionBusyUntil)
-                    ? (1000 / 16)
-                    : fpsInterval;
                 const elapsed = now - lastFrameTime;
-                if (elapsed < activeInterval) return;
-                lastFrameTime = now - (elapsed % activeInterval);
+                if (elapsed < fpsInterval) return;
+                lastFrameTime = now - (elapsed % fpsInterval);
 
                 ctx.clearRect(0, 0, width, height);
 
-                // Vầng hào quang xanh dịu đi theo chuột trên canvas nền
-                if (pointer.active && pointer.x > -500) {
-                    const grad = ctx.createRadialGradient(pointer.x, pointer.y, 4, pointer.x, pointer.y, 175);
-                    grad.addColorStop(0, 'rgba(56, 189, 248, 0.16)');
-                    grad.addColorStop(0.45, 'rgba(37, 99, 235, 0.08)');
-                    grad.addColorStop(1, 'rgba(5, 7, 11, 0)');
-                    ctx.fillStyle = grad;
-                    ctx.beginPath();
-                    ctx.arc(pointer.x, pointer.y, 175, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-
                 const isMobile = width < 768;
-                const trailLen = isMobile ? 9 : 14;
+                const trailLen = isMobile ? 9 : 13;
                 const stepY = 18;
-                const interactR = 155;
-                const interactRSq = interactR * interactR;
-                const trailProxR = 140;
-                const trailProxRSq = trailProxR * trailProxR;
 
                 for (let i = 0; i < columns.length; i++) {
                     const col = columns[i];
                     col.y += col.speed;
 
-                    if (col.y > height + 260) {
+                    if (col.y > height + 240) {
                         col.y = -30;
                         col.char = Math.random() > 0.15 ? (Math.random() > 0.5 ? '1' : '0') : tokens[Math.floor(Math.random() * tokens.length)];
-                        col.speed = 0.85 + Math.random() * 1.35;
+                        col.speed = 0.9 + Math.random() * 1.4;
                     }
 
-                    // Tính tương tác từ trường đẩy nhẹ & làm rực chữ quanh vị trí chuột (culling trước bằng bình phương khoảng cách)
-                    let targetOffsetX = 0;
-                    let proximity = 0;
-                    if (pointer.active) {
-                        const dx = col.x - pointer.x;
-                        if (dx > -interactR && dx < interactR) {
-                            const dyScaled = (col.y - pointer.y) * 0.45;
-                            const distSq = dx * dx + dyScaled * dyScaled;
-                            if (distSq < interactRSq) {
-                                proximity = 1 - (Math.sqrt(distSq) / interactR);
-                                const dir = dx >= 0 ? 1 : -1;
-                                targetOffsetX = dir * proximity * 16;
-                            }
-                        }
-                    }
-                    col.offsetX += (targetOffsetX - col.offsetX) * 0.22;
-                    const drawX = col.x + col.offsetX;
-                    const nearPointerX = pointer.active && (drawX - pointer.x) > -trailProxR && (drawX - pointer.x) < trailProxR;
-
-                    // Đầu dòng nhị phân rực xanh dương / cyan
                     ctx.font = '600 13px "JetBrains Mono", monospace';
-                    const headBoost = Math.min(1, col.baseAlpha + proximity * 0.42);
-                    if (proximity > 0.35 || col.leadBright) {
-                        ctx.fillStyle = proximity > 0.3
-                            ? `rgba(186, 230, 253, ${headBoost})`
-                            : `rgba(125, 211, 252, ${headBoost})`;
-                    } else {
-                        ctx.fillStyle = `rgba(96, 165, 250, ${headBoost * 0.9})`;
-                    }
-                    const headChar = (proximity > 0.55 && Math.random() > 0.65) ? (Math.random() > 0.5 ? '1' : '0') : col.char;
-                    ctx.fillText(headChar, drawX, col.y);
+                    ctx.fillStyle = col.leadBright
+                        ? `rgba(125, 211, 252, ${col.baseAlpha})`
+                        : `rgba(96, 165, 250, ${col.baseAlpha * 0.9})`;
+                    ctx.fillText(col.char, col.x, col.y);
 
-                    // Đuôi vệt nhị phân xanh cobalt tỏa sáng nổi bật
                     ctx.font = '500 13px "JetBrains Mono", monospace';
                     for (let t = 1; t <= trailLen; t++) {
                         const trailY = col.y - t * stepY;
                         if (trailY < -20 || trailY > height + 20) continue;
-
-                        let localProx = 0;
-                        if (nearPointerX) {
-                            const ddx = drawX - pointer.x;
-                            const ddy = trailY - pointer.y;
-                            if (ddy > -trailProxR && ddy < trailProxR) {
-                                const dSq = ddx * ddx + ddy * ddy;
-                                if (dSq < trailProxRSq) localProx = 1 - Math.sqrt(dSq) / trailProxR;
-                            }
-                        }
-
-                        const decay = 1 - (t / trailLen);
-                        const alpha = Math.min(0.95, col.baseAlpha * decay * 0.88 + localProx * 0.48);
+                        const alpha = col.baseAlpha * (1 - t / trailLen) * 0.82;
                         if (alpha < 0.05) continue;
-
-                        if (localProx > 0.25) {
-                            ctx.fillStyle = `rgba(147, 197, 253, ${alpha})`;
-                        } else {
-                            ctx.fillStyle = t % 2 === 0
-                                ? `rgba(59, 130, 246, ${alpha})`
-                                : `rgba(56, 189, 248, ${alpha * 0.85})`;
-                        }
-
-                        const bit = trailBits[(i + t + (localProx > 0.5 && Math.random() > 0.7 ? 1 : 0)) % trailBits.length];
-                        ctx.fillText(bit, drawX, trailY);
+                        ctx.fillStyle = t % 2 === 0
+                            ? `rgba(59, 130, 246, ${alpha})`
+                            : `rgba(56, 189, 248, ${alpha * 0.85})`;
+                        ctx.fillText(trailBits[(i + t) % trailBits.length], col.x, trailY);
                     }
-                }
-
-                // Sóng lan khi click chuột
-                for (let r = ripples.length - 1; r >= 0; r--) {
-                    const rp = ripples[r];
-                    rp.r += 7.5;
-                    rp.alpha *= 0.91;
-                    if (rp.alpha <= 0.03 || rp.r > rp.maxR) {
-                        ripples.splice(r, 1);
-                        continue;
-                    }
-                    ctx.strokeStyle = `rgba(56, 189, 248, ${rp.alpha})`;
-                    ctx.lineWidth = 1.6;
-                    ctx.beginPath();
-                    ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-                    ctx.stroke();
-                }
-
-                // Hạt nhị phân bắn ra khi click chuột
-                ctx.font = '700 12px "JetBrains Mono", monospace';
-                for (let b = clickBits.length - 1; b >= 0; b--) {
-                    const bitObj = clickBits[b];
-                    bitObj.x += bitObj.vx;
-                    bitObj.y += bitObj.vy;
-                    bitObj.vy += 0.08;
-                    bitObj.life -= 0.035;
-                    if (bitObj.life <= 0) {
-                        clickBits.splice(b, 1);
-                        continue;
-                    }
-                    ctx.fillStyle = `rgba(191, 219, 254, ${bitObj.life})`;
-                    ctx.fillText(bitObj.char, bitObj.x, bitObj.y);
                 }
             }
 
@@ -3822,12 +3490,8 @@
             });
         }
 
-        /* --------------------------------------------------------------------------
-           SCROLLSPY MENU HIGHLIGHTING
-           -------------------------------------------------------------------------- */
-        
         /* ==========================================================================
-           TAB NAVIGATION ENGINE (CHUYỂN TAB + POPUP LAN RỘNG TỪ ĐIỂM ẤN)
+           TAB NAVIGATION ENGINE (CHUYỂN TAB + POWERPOINT MORPH)
            ========================================================================== */
         const MAIN_TAB_IDS = ['trang-chu', 'thong-tin', 'lich-su', 'truyen-thong', 'trai-xuan', 'kho-luu-tru', 'lien-he', 'ban-do'];
         const MAIN_TAB_LABELS = {
@@ -4060,8 +3724,8 @@
                     window.toggleMobileMenu();
                 };
             }
-            initBinaryRain();
-            if (typeof initMouseInteractions === 'function') initMouseInteractions();
+            if (typeof applyRoundedFavicon === 'function') applyRoundedFavicon();
+            if (typeof initAmbientBinaryRain === 'function') initAmbientBinaryRain();
             mountAllThk17Dinos();
             renderAlgoBars();
             switchCampTab(0, false);
@@ -4813,11 +4477,13 @@
             '👍': {
                 name: 'LIKE',
                 label: 'Thích (Like)',
-                color: 'text-nqd-cyanGlow',
-                activeColor: 'text-cyan-300',
+                color: 'text-sky-400',
+                activeColor: 'text-sky-300',
+                badgeClass: 'bg-sky-500/15 border-sky-500/30 text-sky-400',
                 svg: (cls = 'w-4 h-4') => `
-                    <svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+                    <svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 10v12"/>
+                        <path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/>
                     </svg>
                 `
             },
@@ -4825,10 +4491,11 @@
                 name: 'LOVE',
                 label: 'Yêu thích (Love)',
                 color: 'text-rose-400',
-                activeColor: 'text-rose-400',
+                activeColor: 'text-rose-300',
+                badgeClass: 'bg-rose-500/15 border-rose-500/30 text-rose-400',
                 svg: (cls = 'w-4 h-4') => `
-                    <svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    <svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
                     </svg>
                 `
             },
@@ -4836,45 +4503,47 @@
                 name: 'HAHA',
                 label: 'Cười (Haha)',
                 color: 'text-amber-400',
-                activeColor: 'text-amber-400',
+                activeColor: 'text-amber-300',
+                badgeClass: 'bg-amber-500/15 border-amber-500/30 text-amber-400',
                 svg: (cls = 'w-4 h-4') => `
-                    <svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="10"/>
-                        <path d="M8 9.5l1.5-1.5L11 9.5"/>
-                        <path d="M13 9.5l1.5-1.5L16 9.5"/>
-                        <path d="M7.5 13.5c1 2.5 8 2.5 9 0H7.5z"/>
+                        <path d="M18 13a6 6 0 0 1-6 5 6 6 0 0 1-6-5h12Z"/>
+                        <path d="m8 9.5 1.5-1 1.5 1"/>
+                        <path d="m13 9.5 1.5-1 1.5 1"/>
                     </svg>
                 `
             },
             '😭': {
                 name: 'SAD',
                 label: 'Khóc / Buồn (Cry)',
-                color: 'text-sky-400',
-                activeColor: 'text-sky-400',
+                color: 'text-blue-400',
+                activeColor: 'text-blue-300',
+                badgeClass: 'bg-blue-500/15 border-blue-500/30 text-blue-400',
                 svg: (cls = 'w-4 h-4') => `
-                    <svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="10"/>
-                        <path d="M9 10h.01"/>
-                        <path d="M15 10h.01"/>
-                        <path d="M9.5 16.5c1.5-1 3.5-1 5 0"/>
-                        <path d="M9 12v3"/>
-                        <path d="M15 12v3"/>
+                        <path d="M16 16.2c-.8-1.2-2.2-1.9-4-1.9s-3.2.7-4 1.9"/>
+                        <line x1="9" y1="9.5" x2="9.01" y2="9.5"/>
+                        <line x1="15" y1="9.5" x2="15.01" y2="9.5"/>
+                        <path d="M16.4 13.3a1.2 1.2 0 0 1-2.4 0c0-.7 1.2-2.1 1.2-2.1s1.2 1.4 1.2 2.1Z"/>
                     </svg>
                 `
             },
             '😡': {
                 name: 'ANGRY',
                 label: 'Phẫn nộ (Angry)',
-                color: 'text-orange-500',
-                activeColor: 'text-orange-500',
+                color: 'text-orange-400',
+                activeColor: 'text-orange-300',
+                badgeClass: 'bg-orange-500/15 border-orange-500/30 text-orange-400',
                 svg: (cls = 'w-4 h-4') => `
-                    <svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="10"/>
-                        <path d="M7.5 9l3.5 2"/>
-                        <path d="M16.5 9l-3.5 2"/>
-                        <path d="M9 16c1.5-1 4.5-1 6 0"/>
-                        <circle cx="9.5" cy="12.5" r="0.8" fill="currentColor"/>
-                        <circle cx="14.5" cy="12.5" r="0.8" fill="currentColor"/>
+                        <path d="M16 16s-1.5-2-4-2-4 2-4 2"/>
+                        <path d="M7.5 8 10 9.5"/>
+                        <path d="M16.5 8 14 9.5"/>
+                        <line x1="9" y1="11.5" x2="9.01" y2="11.5"/>
+                        <line x1="15" y1="11.5" x2="15.01" y2="11.5"/>
                     </svg>
                 `
             }
@@ -4885,7 +4554,7 @@
             if (meta && typeof meta.svg === 'function') {
                 return meta.svg(className);
             }
-            return `<svg class="${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`;
+            return `<svg class="${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`;
         }
 
         // Quản lý Reaction Cảm Xúc (FB Style: 👍 ❤️ 🤣 😭 😡)
@@ -5566,10 +5235,11 @@
                 const photoDateStr = photoDate.toLocaleDateString('vi-VN');
                 const photoFullTime = `${photoTimeStr} • ${photoDateStr}`;
 
+                const cleanText = typeof window.stripBirthYearTags === 'function' ? window.stripBirthYearTags : (v => String(v || ''));
                 const safeId = escapeHtml(String(item.id));
-                const safeTitle = escapeHtml(item.title || '');
-                const safeDesc = escapeHtml(item.desc || '');
-                const safeAuthor = escapeHtml(item.author || 'Ẩn danh');
+                const safeTitle = escapeHtml(cleanText(item.title || ''));
+                const safeDesc = escapeHtml(cleanText(item.desc || ''));
+                const safeAuthor = escapeHtml(cleanText(item.author || 'Ẩn danh'));
                 const safeCat = escapeHtml(item.category || '');
                 const isCloudFlag = item.isCloud ? 'true' : 'false';
                 const origW = item.originalWidth || 0;
@@ -5584,7 +5254,7 @@
                 const isDrawerOpen = openCommentDrawers.has(item.id);
 
                 const dimBadge = (origW && origH) 
-                    ? `<span class="px-2.5 py-0.5 rounded-full bg-[#05070B]/92 border border-emerald-500/30 font-mono text-[9px] text-emerald-400 font-semibold tabular-nums"><span data-countup="${origW}" data-locale="false" data-countup-key="dimw-${safeId}">${origW}</span>×<span data-countup="${origH}" data-locale="false" data-countup-key="dimh-${safeId}">${origH}</span> GỐC</span>` 
+                    ? `<span class="px-2.5 py-0.5 rounded-full bg-[#05070B] border border-emerald-500/70 font-mono text-[9px] text-emerald-300 font-semibold shadow-md tabular-nums"><span data-countup="${origW}" data-locale="false" data-countup-key="dimw-${safeId}">${origW}</span>×<span data-countup="${origH}" data-locale="false" data-countup-key="dimh-${safeId}">${origH}</span> GỐC</span>` 
                     : '';
 
                 const reactionBtnClass = userReaction
@@ -5605,18 +5275,18 @@
                                 <img src="${displaySrc}" alt="${safeTitle}" loading="lazy" onerror="this.src='https://placehold.co/800x500/0B101C/60A5FA?text=CHUYEN+TIN+NQD'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                                 
                                 <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 flex-wrap z-10">
-                                    <span class="px-2.5 py-0.5 rounded-full bg-[#05070B]/92 border border-[#3B82F6]/40 font-sans text-[10px] text-[#60A5FA] font-semibold">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-[#070E1F] border border-[#3B82F6]/70 font-sans text-[10px] text-[#93C5FD] font-semibold shadow-md">
                                         ${safeCat}
                                     </span>
                                     ${dimBadge}
                                 </div>
 
-                                <!-- Nút Xóa ảnh đưa lên góc phải trên bức ảnh -->
-                                <button type="button" onclick="event.stopPropagation(); requestDeleteArchivePhoto('${safeId}', '${safeTitle}', ${isCloudFlag})" title="Xóa ảnh này khỏi kho lưu trữ" class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-[#05070B]/92 hover:bg-rose-600 border border-rose-500/40 hover:border-rose-400 text-rose-400 hover:text-white font-mono text-[10px] font-semibold transition-all shadow-md z-10 flex items-center gap-1 cursor-pointer">
+                                <!-- Nút Xóa ảnh đưa lên góc phải trên bức ảnh (Nền đặc rõ chữ) -->
+                                <button type="button" onclick="event.stopPropagation(); requestDeleteArchivePhoto('${safeId}', '${safeTitle}', ${isCloudFlag})" title="Xóa ảnh này khỏi kho lưu trữ" class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-[#240B14] hover:bg-rose-600 border border-rose-500/75 hover:border-rose-400 text-rose-200 hover:text-white font-mono text-[10px] font-semibold transition-colors shadow-md z-10 flex items-center gap-1 cursor-pointer">
                                     ✕ Xóa
                                 </button>
 
-                                <div class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-[#05070B]/92 border border-white/[0.12] font-mono text-[10px] text-[#D4D4D8]">
+                                <div class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-[#05070B] border border-white/30 font-mono text-[10px] text-[#F4F4F5] font-medium shadow-md">
                                     Phóng to ↗
                                 </div>
                             </div>
@@ -5639,32 +5309,34 @@
                         <div class="px-4 py-3 bg-[#080C15] border-t border-white/[0.06] rounded-b-[13px] flex items-center justify-between gap-2 font-sans text-[11px] overflow-visible">
                             <div class="relative reaction-container shrink-0">
                                 <!-- Popover Reaction Bar -->
-                                <div id="reaction-picker-${safeId}" class="reaction-picker hidden absolute bottom-full left-0 mb-2 z-40 rounded-xl bg-[#0B101C]/[0.98] border border-white/[0.14] shadow-[0_14px_34px_rgba(0,0,0,0.82)] p-2.5 space-y-2 min-w-[220px]">
+                                <div id="reaction-picker-${safeId}" class="reaction-picker hidden absolute bottom-full left-0 mb-2 z-40 rounded-xl bg-[#0B101C] border border-white/[0.14] shadow-[0_14px_34px_rgba(0,0,0,0.85)] p-2.5 space-y-2 min-w-[220px]">
                                     <div class="absolute -bottom-1.5 left-4 w-3 h-3 bg-[#0B101C] border-r border-b border-white/[0.14] rotate-45 pointer-events-none"></div>
                                     
-                                    <!-- Hàng trên: 5 biểu tượng vector outline chọn cảm xúc -->
-                                    <div class="flex items-center justify-between gap-1.5 px-0.5">
+                                    <!-- Hàng trên: 5 ô icon cảm xúc đồng bộ style badge KPI -->
+                                    <div class="flex items-center justify-between gap-2 px-0.5">
                                         ${['👍', '❤️', '🤣', '😭', '😡'].map(emoji => {
                                             const isActive = userReaction === emoji;
-                                            const meta = REACTION_META[emoji] || { label: 'Cảm xúc', color: 'text-[#D4D4D8]' };
+                                            const meta = REACTION_META[emoji] || { label: 'Cảm xúc', color: 'text-[#D4D4D8]', badgeClass: 'bg-white/10 border-white/20 text-[#D4D4D8]' };
                                             const activeClass = isActive 
-                                                ? 'bg-[#3B82F6]/25 ring-1 ring-[#60A5FA] scale-110' 
-                                                : 'text-[#9CA3AF] hover:text-white hover:bg-white/10 hover:scale-110';
-                                            return `<button type="button" title="${meta.label}" onclick="selectArchiveReaction('${safeId}', '${emoji}', ${likesCount}, ${isCloudFlag}, event)" class="reaction-emoji-btn p-1.5 transition-all duration-150 cursor-pointer focus:outline-none rounded-lg flex items-center justify-center ${activeClass}">
-                                                ${renderReactionOutlineSvg(emoji, `w-5 h-5 sm:w-6 sm:h-6 ${meta.color}`)}
+                                                ? 'ring-2 ring-[#60A5FA] scale-105 shadow-md' 
+                                                : 'opacity-90 hover:opacity-100 hover:scale-105';
+                                            return `<button type="button" title="${meta.label}" onclick="selectArchiveReaction('${safeId}', '${emoji}', ${likesCount}, ${isCloudFlag}, event)" class="reaction-emoji-btn w-9 h-9 rounded-lg border flex items-center justify-center transition-transform duration-150 cursor-pointer focus:outline-none ${meta.badgeClass} ${activeClass}">
+                                                ${renderReactionOutlineSvg(emoji, 'w-4 h-4')}
                                             </button>`;
                                         }).join('')}
                                     </div>
 
-                                    <!-- Hàng dưới: số lượng những biểu tượng người ta đã thả -->
+                                    <!-- Hàng dưới: số lượng từng loại cảm xúc -->
                                     ${activeReactions.length > 0 ? `
-                                        <div class="pt-1.5 border-t border-white/[0.08] flex items-center gap-1.5 flex-wrap font-mono text-[11px]">
+                                        <div class="pt-2 border-t border-white/[0.08] flex items-center gap-1.5 flex-wrap font-mono text-[11px]">
                                             ${activeReactions.map(emoji => {
                                                 const count = (item.reactions && item.reactions[emoji]) || 1;
-                                                const meta = REACTION_META[emoji] || { label: 'Lượt', color: 'text-[#60A5FA]' };
+                                                const meta = REACTION_META[emoji] || { label: 'Lượt', color: 'text-[#60A5FA]', badgeClass: 'bg-[#3B82F6]/15 border-[#3B82F6]/30 text-[#60A5FA]' };
                                                 return `
-                                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 bg-[#05070B] border border-white/[0.08] rounded-full text-[#D4D4D8]" title="${meta.label}: ${count} lượt">
-                                                        ${renderReactionOutlineSvg(emoji, `w-3.5 h-3.5 shrink-0 ${meta.color}`)}
+                                                    <span class="inline-flex items-center gap-1.5 pr-2 pl-0.5 py-0.5 bg-[#05070B] border border-white/[0.08] rounded-lg text-[#D4D4D8]" title="${meta.label}: ${count} lượt">
+                                                        <span class="w-5 h-5 rounded-md border flex items-center justify-center ${meta.badgeClass}">
+                                                            ${renderReactionOutlineSvg(emoji, 'w-3 h-3 shrink-0')}
+                                                        </span>
                                                         <span class="font-semibold text-[#F4F4F5] text-[10px] leading-none tabular-nums" data-countup="${count}" data-countup-key="card-rx-${safeId}-${meta.name}">${count}</span>
                                                     </span>
                                                 `;
@@ -5703,7 +5375,7 @@
                                             </span>
                                             <span class="font-semibold text-white text-xs ml-0.5 tabular-nums" data-countup="${likesCount}" data-countup-key="card-likes-${safeId}">${likesCount}</span>
                                         `
-                                        : `<span class="inline-flex items-center gap-1.5 text-[#9CA3AF] hover:text-white"><svg class="w-3.5 h-3.5 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>Cảm xúc</span></span>`
+                                        : `<span class="inline-flex items-center gap-1.5 text-[#9CA3AF] hover:text-white"><svg class="w-3.5 h-3.5 fill-none stroke-current" stroke-width="1.75" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span>Cảm xúc</span></span>`
                                     }
                                 </button>
                             </div>
@@ -5714,8 +5386,8 @@
                                     ↓ Tải<span class="hidden sm:inline"> gốc</span>
                                 </button>
                                 <button type="button" onclick="togglePhotoCommentSection('${safeId}', event)" title="Bình luận bức ảnh" class="px-3 py-1.5 rounded-full ${isDrawerOpen ? 'bg-[#3B82F6]/20 border-[#3B82F6] text-[#60A5FA]' : 'bg-[#0B101C] hover:bg-[#131C31] border border-white/[0.1] hover:border-white/25 text-[#9CA3AF] hover:text-white'} font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer">
-                                    <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24">
-                                        <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/>
+                                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
                                     </svg>
                                     ${comments.length > 0 ? `<span class="font-bold text-[#60A5FA] text-[10px] tabular-nums" data-countup="${comments.length}" data-countup-key="card-cmt-${safeId}">${comments.length}</span>` : ''}
                                 </button>
@@ -6424,7 +6096,7 @@
                     const el = document.getElementById(id);
                     if (el) {
                         if (id === 'box-online-visitors') {
-                            el.className = "font-display font-bold text-3xl sm:text-4xl text-[#F4F4F5] tabular-nums bg-[#05070B]/70 px-4 py-2 rounded-xl border border-emerald-500/25 flex items-center justify-center min-h-[52px]";
+                            el.className = "font-display font-bold text-3xl sm:text-4xl text-[#F4F4F5] tabular-nums bg-[#05070B] px-4 py-2 rounded-xl border border-emerald-500/35 flex items-center justify-center min-h-[52px]";
                         }
                         if (typeof window.animateNumberValue === 'function') {
                             window.animateNumberValue(el, validOnline, {
@@ -6447,7 +6119,7 @@
                     const el = document.getElementById(id);
                     if (el) {
                         if (id === 'box-total-visits') {
-                            el.className = "font-display font-bold text-3xl sm:text-4xl text-[#60A5FA] tabular-nums bg-[#05070B]/75 px-4 py-2 rounded-xl border border-[#3B82F6]/30 flex items-center justify-center min-h-[52px]";
+                            el.className = "font-display font-bold text-3xl sm:text-4xl text-[#60A5FA] tabular-nums bg-[#05070B] px-4 py-2 rounded-xl border border-[#3B82F6]/35 flex items-center justify-center min-h-[52px]";
                         }
                         if (typeof window.animateNumberValue === 'function') {
                             window.animateNumberValue(el, validTotal, {
