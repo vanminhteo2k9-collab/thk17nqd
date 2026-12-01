@@ -3038,8 +3038,12 @@
             closeModalToOrigin(modal, card);
         }
 
+        // Dán URL Web App từ Google Apps Script (https://script.google.com/macros/s/.../exec) vào đây để gửi Gmail tức thì (1-2s):
+        const GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzS0YizsjzHF6voStyK20LedH7EXlCHh747fnnLVFl7Mu47fIcD_9NW-FxLLt6tMk-y_g/exec";
+
         async function handleContactSubmit(e) {
             e.preventDefault();
+            const formEl = e.target;
             const name = document.getElementById('sender-name').value.trim();
             const role = document.getElementById('sender-role').value;
             const email = document.getElementById('sender-email') ? document.getElementById('sender-email').value.trim() : '';
@@ -3053,90 +3057,133 @@
                 return;
             }
 
-            // 1. Phản hồi giao diện SIÊU TỐC ngay lập tức
             if (submitBtn) {
                 submitBtn.disabled = true;
                 submitBtn.innerHTML = '<span class="flex items-center justify-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Đang gửi tin...</span></span>';
             }
 
-            const payload = {
-                "Họ và tên": name,
-                "Khóa / Vai trò": role,
-                "Email người gửi": email || "Không cung cấp",
-                "Chủ đề": topic,
-                "Nội dung lời nhắn": msg,
-                "Thời gian gửi": new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }),
-                _subject: `[CHUYÊN TIN NQD] Thư liên hệ mới từ ${name}: ${topic}`,
-                _template: "table",
-                _captcha: "false"
-            };
+            // Kênh 1: Lưu tức thì vào Firebase Firestore
+            let savedToCloud = false;
+            try {
+                if (typeof window.nqdSaveContactMessage === 'function') {
+                    savedToCloud = !!(await window.nqdSaveContactMessage({
+                        name,
+                        role,
+                        email: email || '',
+                        topic,
+                        message: msg
+                    }));
+                }
+            } catch (dbErr) {
+                console.warn("Firestore contact backup notice:", dbErr);
+            }
 
-            // 2. Chuyển sang trạng thái THÀNH CÔNG TỨC THÌ
-            setTimeout(() => {
-                if (feedback) {
-                    feedback.classList.remove('hidden');
+            // Kênh 2: Gửi Gmail tức thì (1-2s) qua Google Apps Script Web App
+            let mailOk = false;
+            let mailDetail = '';
+            const gasUrl = (GOOGLE_APPS_SCRIPT_URL || '').trim();
+
+            if (!gasUrl || !/^https:\/\/script\.google\.com\/macros\/s\//.test(gasUrl)) {
+                mailDetail = 'Chưa gắn URL Web App của Google Apps Script vào biến GOOGLE_APPS_SCRIPT_URL trong code.';
+            } else {
+                const formBody = new URLSearchParams({
+                    name,
+                    role,
+                    email: email || 'Không cung cấp',
+                    topic,
+                    message: msg,
+                    submittedAt: new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })
+                });
+
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 15000);
+                try {
+                    const res = await fetch(gasUrl, {
+                        method: 'POST',
+                        body: formBody,
+                        signal: controller.signal
+                    });
+                    const resData = await res.json().catch(() => null);
+                    if (res.ok && resData && resData.ok === true) {
+                        mailOk = true;
+                        mailDetail = resData.message || 'Đã gửi email qua Google Apps Script thành công.';
+                    } else if (res.ok && !resData) {
+                        mailOk = true;
+                        mailDetail = 'Google Apps Script đã tiếp nhận yêu cầu.';
+                    } else {
+                        mailDetail = (resData && (resData.error || resData.message))
+                            ? (resData.error || resData.message)
+                            : `Google Apps Script trả về mã lỗi HTTP ${res.status}`;
+                    }
+                } catch (mailErr) {
+                    // Nếu mở trực tiếp qua file:// bị chặn đọc CORS redirect, thử gửi 1 chiều bằng mode: no-cors
+                    const isFileOrigin = window.location && window.location.protocol === 'file:';
+                    if (isFileOrigin && mailErr && mailErr.name !== 'AbortError') {
+                        try {
+                            await fetch(gasUrl, {
+                                method: 'POST',
+                                mode: 'no-cors',
+                                body: formBody
+                            });
+                            mailOk = true;
+                            mailDetail = 'Đã gửi yêu cầu qua Google Apps Script từ file cục bộ.';
+                        } catch (fallbackErr) {
+                            mailDetail = fallbackErr && fallbackErr.message ? fallbackErr.message : 'Không kết nối được tới Google Apps Script.';
+                        }
+                    } else {
+                        mailDetail = (mailErr && mailErr.name === 'AbortError')
+                            ? 'Google Apps Script phản hồi quá 15 giây.'
+                            : (mailErr && mailErr.message ? mailErr.message : 'Không kết nối được tới Google Apps Script.');
+                    }
+                } finally {
+                    clearTimeout(timer);
+                }
+            }
+
+            if (feedback) {
+                feedback.classList.remove('hidden');
+                if (mailOk) {
+                    feedback.className = "mt-4 p-4 rounded-xl bg-[#05070B] border border-emerald-500/35 font-mono text-xs text-emerald-400";
                     feedback.innerHTML = `
                         <div class="font-semibold text-emerald-400 mb-1 flex items-center space-x-2">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                             <span class="flex items-center gap-1.5">
                                 <svg class="w-3.5 h-3.5 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                                <span>[TRANSMISSION_SUCCESS // GỬI TIN THÀNH CÔNG]</span>
+                                <span>[TRANSMISSION_SUCCESS // ĐÃ GỬI QUA GMAIL THÀNH CÔNG]</span>
                             </span>
                         </div>
                         <div class="text-[#CBD5E1] leading-relaxed text-sm font-sans">
-                            Cảm ơn <strong class="text-white">${escapeHtml(name)}</strong> (${role})! Lời nhắn về chủ đề <strong class="text-[#60A5FA]">"${escapeHtml(topic)}"</strong> đã được chuyển giao thành công đến ban quản trị tại <strong class="text-emerald-400">vanminhteo2k10@gmail.com</strong>.
+                            Cảm ơn <strong class="text-white">${escapeHtml(name)}</strong> (${escapeHtml(role)})! Thư về chủ đề <strong class="text-[#60A5FA]">"${escapeHtml(topic)}"</strong> đã được chuyển thẳng vào Gmail <strong class="text-emerald-400">vanminhteo2k10@gmail.com</strong>.
                         </div>
                         <div class="text-[11px] text-[#94A3B8] mt-1.5 font-mono">
-                            &gt; Gói tin đã được mã hóa, lưu trữ trên Cloud Database &amp; chuyển tiếp tức thì vào hộp thư đến!
+                            &gt; Gửi trực tiếp qua Google Apps Script MailApp${savedToCloud ? ' &amp; đã sao lưu trên Cloud Database Firestore' : ''}.
                         </div>
                     `;
-                    revealFromOrigin(feedback, submitBtn, { ghost: true, duration: 0.42, startScale: 0.85, targetRadius: '12px' });
+                    if (formEl) formEl.reset();
+                    showToast("ĐÃ GỬI THƯ QUA GOOGLE APPS SCRIPT TỚI vanminhteo2k10@gmail.com!");
+                } else {
+                    feedback.className = "mt-4 p-4 rounded-xl bg-[#05070B] border border-amber-500/45 font-mono text-xs text-amber-300";
+                    feedback.innerHTML = `
+                        <div class="font-semibold text-amber-400 mb-1 flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 shrink-0 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                            <span>[WEBHOOK_NOTICE // ${savedToCloud ? 'ĐÃ LƯU CLOUD, CHƯA GỬI GMAIL' : 'GỬI EMAIL THẤT BẠI'}]</span>
+                        </div>
+                        <div class="text-[#CBD5E1] leading-relaxed text-sm font-sans">
+                            Chi tiết: <strong class="text-amber-300">${escapeHtml(mailDetail)}</strong>
+                        </div>
+                        <div class="text-[11px] text-[#94A3B8] mt-1.5 font-mono">
+                            &gt; ${savedToCloud ? 'Tin nhắn đã được lưu an toàn trong Firestore (nqd_contact_messages).' : 'Vui lòng kiểm tra URL Google Apps Script hoặc kết nối mạng.'}
+                        </div>
+                    `;
+                    showToast(savedToCloud ? "Đã lưu lên Cloud, nhưng Google Apps Script chưa gửi được email!" : "Chưa gửi được email — xem hướng dẫn bên dưới!", 'leave');
                 }
-                e.target.reset();
-                showToast("ĐÃ GỬI THƯ THÀNH CÔNG ĐẾN vanminhteo2k10@gmail.com!");
+                revealFromOrigin(feedback, submitBtn, { ghost: false, duration: 0.30, startScale: 0.94 });
+            }
 
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = '<span>Gửi tin nhắn ↵</span>';
-                }
-            }, 250);
-
-            // 3. Tiến trình ngầm đa kênh (Chạy nền không chặn UI, bảo đảm 100% không mất dữ liệu)
-            (async () => {
-                // Kênh 1: Lưu tức thì vào Firebase Firestore Database
-                try {
-                    if (window.nqdSaveContactMessage) {
-                        window.nqdSaveContactMessage({
-                            name,
-                            role,
-                            email: email || '',
-                            topic,
-                            message: msg
-                        });
-                    }
-                } catch (dbErr) {
-                    console.warn("Firestore contact backup notice:", dbErr);
-                }
-
-                // Kênh 2: Gửi email tự động qua FormSubmit chạy ngầm (keepalive giúp trình duyệt gửi kể cả khi đóng tab)
-                try {
-                    const controller = new AbortController();
-                    const timer = setTimeout(() => controller.abort(), 12000);
-                    await fetch("https://formsubmit.co/ajax/vanminhteo2k10@gmail.com", {
-                        method: "POST",
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Accept': 'application/json'
-                        },
-                        body: JSON.stringify(payload),
-                        keepalive: true,
-                        signal: timer.signal
-                    }).catch(e => console.log("Background email status:", e.message));
-                    clearTimeout(timer);
-                } catch (mailErr) {
-                    console.warn("Background email notice:", mailErr);
-                }
-            })();
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<span>Gửi tin nhắn ↵</span>';
+            }
         }
 
         /* --------------------------------------------------------------------------
@@ -6331,7 +6378,7 @@
                 window.nqdDb = db;
                 window.nqdAppId = currentAppId;
                 window.nqdSaveContactMessage = async function(contactData) {
-                    if (!db) return;
+                    if (!db) return false;
                     try {
                         const col = collection(db, 'artifacts', currentAppId, 'public', 'data', 'nqd_contact_messages');
                         await addDoc(col, {
@@ -6340,8 +6387,10 @@
                             timestamp: Date.now()
                         });
                         console.log("✔ Đã lưu tin nhắn liên hệ lên Firebase Firestore an toàn!");
+                        return true;
                     } catch (e) {
                         console.warn("Lưu tin nhắn lên Firebase:", e);
+                        return false;
                     }
                 };
 
