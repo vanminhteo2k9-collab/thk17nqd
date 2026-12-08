@@ -6323,11 +6323,17 @@
                     }
                 } else if (data.type === 'UPDATE_COMMENTS') {
                     const { photoId, comments } = data;
-                    const target = cloudArchiveItems.find(x => x.id === photoId) || localArchiveItems.find(x => x.id === photoId);
-                    if (target) {
-                        target.comments = comments;
-                        window.renderArchiveGallery();
-                    }
+                    const pidStr = String(photoId);
+                    const nextCmts = Array.isArray(comments) ? comments : [];
+                    const cTarget = cloudArchiveItems.find(x => String(x.id) === pidStr);
+                    const lTarget = localArchiveItems.find(x => String(x.id) === pidStr);
+                    if (cTarget) cTarget.comments = nextCmts;
+                    if (lTarget) lTarget.comments = nextCmts;
+                    const map = getPhotoCommentsMap();
+                    if (nextCmts.length > 0) map[pidStr] = nextCmts;
+                    else delete map[pidStr];
+                    savePhotoCommentsMap(map);
+                    window.renderArchiveGallery();
                 } else if (data.type === 'UPDATE_PHOTO') {
                     const { photoId, updates } = data;
                     const cTarget = cloudArchiveItems.find(x => String(x.id) === String(photoId));
@@ -6669,7 +6675,9 @@
             const itemRef = (isCloudReady && cloudTarget) ? cloudTarget : (cloudTarget || target);
             if (!itemRef) return;
 
-            if (!itemRef.comments) itemRef.comments = [...getPhotoComments(photoId)];
+            if (!Array.isArray(itemRef.comments)) {
+                itemRef.comments = (isCloudReady || isCloud) ? [] : [...getPhotoComments(photoId)];
+            }
 
             const newCmt = {
                 id: 'cmt-' + Date.now() + '-' + Math.random().toString(36).substring(2, 6),
@@ -6694,8 +6702,17 @@
 
             if (isCloud && db) {
                 try {
-                    const docRef = doc(db, 'artifacts', currentAppId, 'public', 'data', 'nqd_photo_archive', photoId);
-                    await updateDoc(docRef, { comments: itemRef.comments });
+                    const docRef = doc(db, 'artifacts', currentAppId, 'public', 'data', 'nqd_photo_archive', String(photoId));
+                    const snap = await getDoc(docRef);
+                    if (snap.exists()) {
+                        const serverComments = Array.isArray(snap.data().comments) ? snap.data().comments : [];
+                        if (!serverComments.some(c => c && c.id === newCmt.id)) {
+                            serverComments.push(newCmt);
+                        }
+                        await updateDoc(docRef, { comments: serverComments });
+                    } else {
+                        await updateDoc(docRef, { comments: itemRef.comments });
+                    }
                 } catch(err) {
                     console.warn("Cloud comment sync note:", err);
                 }
@@ -6744,23 +6761,42 @@
             if (cloudTarget && cloudTarget !== itemRef) cloudTarget.comments = itemRef.comments;
 
             const map = getPhotoCommentsMap();
-            map[photoId] = itemRef.comments;
+            if (itemRef.comments.length > 0) map[photoId] = itemRef.comments;
+            else delete map[photoId];
             savePhotoCommentsMap(map);
 
             openCommentDrawers.add(photoId);
 
+            window.renderArchiveGallery();
+
             if (isCloud && db) {
                 try {
-                    const docRef = doc(db, 'artifacts', currentAppId, 'public', 'data', 'nqd_photo_archive', photoId);
-                    await updateDoc(docRef, { comments: itemRef.comments });
+                    const docRef = doc(db, 'artifacts', currentAppId, 'public', 'data', 'nqd_photo_archive', String(photoId));
+                    const snap = await getDoc(docRef);
+                    if (snap.exists()) {
+                        const serverComments = Array.isArray(snap.data().comments) ? snap.data().comments : [];
+                        const targetServerCmt = cmt.id ? serverComments.find(c => c && c.id === cmt.id) : serverComments[cIdx];
+                        if (targetServerCmt) {
+                            targetServerCmt.likes = cmt.likes;
+                            await updateDoc(docRef, { comments: serverComments });
+                        } else {
+                            // Bình luận đã bị tác giả/Admin xóa trên máy chủ: đồng bộ xóa sạch trên máy này
+                            itemRef.comments = serverComments;
+                            if (target && target !== itemRef) target.comments = serverComments;
+                            if (cloudTarget && cloudTarget !== itemRef) cloudTarget.comments = serverComments;
+                            const nextMap = getPhotoCommentsMap();
+                            if (serverComments.length > 0) nextMap[photoId] = serverComments;
+                            else delete nextMap[photoId];
+                            savePhotoCommentsMap(nextMap);
+                            window.renderArchiveGallery();
+                        }
+                    }
                 } catch(e) {}
             }
 
             if (syncChannel) {
                 syncChannel.postMessage({ type: 'UPDATE_COMMENTS', photoId, comments: itemRef.comments });
             }
-
-            window.renderArchiveGallery();
         };
 
         window.deletePhotoComment = async function(photoId, cIdx, isCloud, event) {
@@ -6781,24 +6817,32 @@
             if (cloudTarget && cloudTarget !== itemRef) cloudTarget.comments = itemRef.comments;
 
             const map = getPhotoCommentsMap();
-            map[photoId] = itemRef.comments;
+            if (itemRef.comments.length > 0) map[photoId] = itemRef.comments;
+            else delete map[photoId];
             savePhotoCommentsMap(map);
 
             openCommentDrawers.add(photoId);
 
+            window.renderArchiveGallery();
+            showToast("ĐÃ XÓA BÌNH LUẬN");
+
             if (isCloud && db) {
                 try {
-                    const docRef = doc(db, 'artifacts', currentAppId, 'public', 'data', 'nqd_photo_archive', photoId);
-                    await updateDoc(docRef, { comments: itemRef.comments });
+                    const docRef = doc(db, 'artifacts', currentAppId, 'public', 'data', 'nqd_photo_archive', String(photoId));
+                    const snap = await getDoc(docRef);
+                    if (snap.exists()) {
+                        const serverComments = Array.isArray(snap.data().comments) ? snap.data().comments : [];
+                        const filteredServer = cmt.id
+                            ? serverComments.filter(c => c && c.id !== cmt.id)
+                            : serverComments.filter((_, idx) => idx !== cIdx);
+                        await updateDoc(docRef, { comments: filteredServer });
+                    }
                 } catch(e) {}
             }
 
             if (syncChannel) {
                 syncChannel.postMessage({ type: 'UPDATE_COMMENTS', photoId, comments: itemRef.comments });
             }
-
-            window.renderArchiveGallery();
-            showToast("ĐÃ XÓA BÌNH LUẬN");
         };
         function saveLikedPhotosSet(set) {
             const map = getUserReactionsMap();
@@ -7173,8 +7217,10 @@
                 const likesCount = Number(item.likes) || 0;
                 const hasReactions = activeReactions.length > 0 || likesCount > 0;
 
-                // Danh sách bình luận & trạng thái mở drawer
-                const comments = (item.comments && Array.isArray(item.comments) && item.comments.length > 0) ? item.comments : (getPhotoComments(item.id) || []);
+                // Danh sách bình luận & trạng thái mở drawer (Cloud là nguồn chuẩn xác kể cả khi rỗng [])
+                const comments = Array.isArray(item.comments)
+                    ? item.comments
+                    : (isCloudReady || item.isCloud ? [] : (getPhotoComments(item.id) || []));
                 const isDrawerOpen = openCommentDrawers.has(item.id);
 
                 const dimBadge = (origW && origH) 
@@ -8408,6 +8454,17 @@
                                     comments: data.comments
                                 };
                             });
+
+                        // Đồng bộ sạch bộ nhớ đệm bình luận theo dữ liệu chuẩn từ Cloud Firestore (tránh hiện lại bình luận đã xóa khi rỗng [])
+                        try {
+                            const syncedCommentsMap = {};
+                            cloudArchiveItems.forEach(ci => {
+                                if (Array.isArray(ci.comments) && ci.comments.length > 0) {
+                                    syncedCommentsMap[ci.id] = ci.comments;
+                                }
+                            });
+                            savePhotoCommentsMap(syncedCommentsMap);
+                        } catch(e) {}
 
                         // Đồng bộ làm sạch IndexedDB trên máy này để không bị giữ lại ảnh đã xóa từ máy khác
                         try {
