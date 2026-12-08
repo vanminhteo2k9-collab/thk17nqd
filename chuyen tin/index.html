@@ -210,6 +210,21 @@
             transform: scale(0.97);
         }
 
+        /* Admin Inline Text Edit Mode Highlight */
+        html.nqd-text-edit-active [data-cms-editable="1"]:hover,
+        html.nqd-text-edit-active [data-cms-key]:hover {
+            outline: 1.5px dashed #38BDF8 !important;
+            outline-offset: 3px;
+            background-color: rgba(56, 189, 248, 0.09) !important;
+            border-radius: 6px;
+            cursor: text !important;
+        }
+        #admin-cms-editor:empty:before {
+            content: attr(data-placeholder);
+            color: #64748B;
+            pointer-events: none;
+        }
+
         /* ==========================================================================
            4. RESPONSIVE AUTO-ADAPTATION & SEARCH HIGHLIGHT SYSTEM
            ========================================================================== */
@@ -370,7 +385,7 @@
                     <div class="flex items-center gap-2 lg:hidden">
                         <button 
                             id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" 
-                            class="h-9 px-3.5 rounded-full bg-[#0E1525] border border-[#3B82F6]/30 text-[#F1F5F9] hover:border-[#60A5FA]/60 font-sans text-xs font-medium flex items-center transition-all"
+                            class="h-9 px-3.5 rounded-full bg-[#0E1525] border border-[#3B82F6]/30 text-[#F1F5F9] hover:border-[#60A5FA]/60 font-sans text-xs font-medium flex items-center transition-all whitespace-nowrap shrink-0"
                         >
                             <span id="mobile-menu-label">Menu</span>
                         </button>
@@ -406,9 +421,9 @@
                     </button>
                 </nav>
 
-                <!-- Right: Pill Search Input (Clean Standalone Search) -->
+                <!-- Right: Pill Search Input + Unified Responsive Admin Login Button -->
                 <div class="flex items-center gap-1.5 xl:gap-2 w-full lg:w-auto justify-end min-w-0">
-                    <div class="relative flex items-center w-full lg:w-36 xl:w-48 2xl:w-56 shrink" id="site-search-container">
+                    <div class="relative flex items-center flex-1 lg:flex-initial lg:w-36 xl:w-48 2xl:w-56 min-w-0 shrink" id="site-search-container">
                         <div class="w-full flex items-center h-9 bg-[#0B101C] border border-[#3B82F6]/30 focus-within:border-[#3B82F6] rounded-full px-3 gap-2 transition-colors">
                             <svg class="w-3.5 h-3.5 text-[#94A3B8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                             <input 
@@ -436,6 +451,22 @@
                             </div>
                         </div>
                     </div>
+
+                    <button 
+                        id="admin-text-mode-btn" type="button" onclick="toggleAdminTextEditMode()" title="Bật/Tắt chế độ bấm vào văn bản để sửa"
+                        class="admin-cms-ui hidden items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-full bg-[#0B101C] border border-[#3B82F6]/35 hover:border-[#60A5FA]/70 text-[#93C5FD] hover:text-white font-sans text-xs font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        <span id="admin-text-mode-label">Sửa chữ</span>
+                    </button>
+
+                    <button 
+                        id="admin-login-btn-desktop" type="button" onclick="openAdminModal()" title="Đăng nhập Admin"
+                        class="admin-login-trigger inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[#0B101C] border border-[#3B82F6]/30 hover:border-[#60A5FA]/60 hover:bg-[#131C31] text-[#94A3B8] hover:text-white font-sans text-xs font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        <span class="admin-btn-label">Admin</span>
+                    </button>
                 </div>
             </div>
 
@@ -1118,49 +1149,54 @@
 
                         <!-- Verdict Buttons Grid -->
                         <div class="grid grid-cols-2 gap-2.5 mb-5 font-mono text-xs">
-                            <button onclick="selectVerdict('AC')" id="verdict-btn-AC" class="p-3 rounded-xl text-left border border-emerald-500/40 bg-emerald-500/15 text-white transition-all">
+                            <button onclick="selectVerdict('AC')" id="verdict-btn-AC" class="p-3.5 rounded-xl text-left border border-emerald-500/40 bg-emerald-500/15 text-white transition-all cursor-pointer">
                                 <div class="font-bold text-emerald-400 text-xs sm:text-sm whitespace-nowrap">AC // ACCEPTED</div>
-                                <div class="text-[11px] text-[#D4D4D8] mt-0.5 whitespace-nowrap truncate font-sans">Xanh lá chân ái</div>
                             </button>
-                            <button onclick="selectVerdict('WA')" id="verdict-btn-WA" class="p-3 rounded-xl text-left border border-white/[0.08] bg-[#05070B] text-[#9CA3AF] hover:border-red-500/40 transition-all">
+                            <button onclick="selectVerdict('WA')" id="verdict-btn-WA" class="p-3.5 rounded-xl text-left border border-white/[0.08] bg-[#05070B] text-[#9CA3AF] hover:border-red-500/40 transition-all cursor-pointer">
                                 <div class="font-bold text-red-400 text-xs sm:text-sm whitespace-nowrap">WA // WRONG ANS</div>
-                                <div class="text-[11px] text-[#8B9098] mt-0.5 whitespace-nowrap truncate font-sans">Sai test ẩn hiểm hóc</div>
                             </button>
-                            <button onclick="selectVerdict('TLE')" id="verdict-btn-TLE" class="p-3 rounded-xl text-left border border-white/[0.08] bg-[#05070B] text-[#9CA3AF] hover:border-amber-500/40 transition-all">
+                            <button onclick="selectVerdict('TLE')" id="verdict-btn-TLE" class="p-3.5 rounded-xl text-left border border-white/[0.08] bg-[#05070B] text-[#9CA3AF] hover:border-amber-500/40 transition-all cursor-pointer">
                                 <div class="font-bold text-amber-400 text-xs sm:text-sm whitespace-nowrap">TLE // TIME LIMIT</div>
-                                <div class="text-[11px] text-[#8B9098] mt-0.5 whitespace-nowrap truncate font-sans">Quá thời gian <span class="whitespace-nowrap font-mono font-semibold text-amber-400">O(N²)</span></div>
                             </button>
-                            <button onclick="selectVerdict('MLE')" id="verdict-btn-MLE" class="p-3 rounded-xl text-left border border-white/[0.08] bg-[#05070B] text-[#9CA3AF] hover:border-purple-400/40 transition-all">
+                            <button onclick="selectVerdict('MLE')" id="verdict-btn-MLE" class="p-3.5 rounded-xl text-left border border-white/[0.08] bg-[#05070B] text-[#9CA3AF] hover:border-purple-400/40 transition-all cursor-pointer">
                                 <div class="font-bold text-purple-400 text-xs sm:text-sm whitespace-nowrap">MLE // MEM LIMIT</div>
-                                <div class="text-[11px] text-[#8B9098] mt-0.5 whitespace-nowrap truncate font-sans">Tràn bộ nhớ mảng</div>
                             </button>
                         </div>
 
                         <!-- Verdict Story Display Box -->
                         <div id="verdict-detail-box" class="p-4 rounded-xl bg-[#05070B] border border-emerald-500/35 space-y-3">
                             <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 font-mono text-xs">
-                                <span id="verdict-code-label" class="font-bold text-emerald-400 truncate leading-snug min-w-0">[STATUS: ACCEPTED - 100/100]</span>
-                                <span id="verdict-complexity" class="text-[#8B9098] whitespace-nowrap font-semibold shrink-0 ml-auto sm:ml-2">O(N log N)</span>
+                                <span id="verdict-code-label" data-cms-key="verdict-AC-code" class="font-bold text-emerald-400 truncate leading-snug min-w-0">[STATUS: ACCEPTED - 100/100]</span>
+                                <span id="verdict-complexity" data-cms-key="verdict-AC-comp" class="text-[#8B9098] whitespace-nowrap font-semibold shrink-0 ml-auto sm:ml-2">O(N log N)</span>
                             </div>
-                            <p id="verdict-story" class="text-sm text-[#D4D4D8] leading-relaxed">
+                            <p id="verdict-story" data-cms-key="verdict-AC-story" class="text-sm text-[#D4D4D8] leading-relaxed">
                                 Khoảnh khắc vỡ òa hạnh phúc khi toàn bộ test case chuyển sang màu xanh lá tuyệt đẹp sau hàng chục lần sửa bug. Mọi mệt mỏi tan biến, cả phòng đội tuyển cùng đập tay ăn mừng!
                             </p>
-                            <div class="p-3 rounded-lg bg-[#0B101C] border border-white/[0.07] font-mono text-[11px] text-[#60A5FA]" id="verdict-tip">
+                            <div class="p-3 rounded-lg bg-[#0B101C] border border-white/[0.07] font-mono text-[11px] text-[#60A5FA]" id="verdict-tip" data-cms-key="verdict-AC-tip">
                                 &gt; BÍ KÍP NQD: Kiểm tra kỹ kiểu dữ liệu `long long`, trường hợp biên `N = 1` và độ phức tạp thuật toán trước khi nộp bài!
                             </div>
                         </div>
                     </div>
 
-                    <!-- Mini Interactive Algorithm Visualizer (Levra Golden Chart Surface) -->
+                    <!-- Mini Interactive Algorithm Visualizer (Step-by-step Lomuto Quicksort) -->
                     <div class="mt-6 pt-5 border-t border-white/[0.07]">
                         <div class="flex flex-wrap items-center justify-between gap-2.5 text-xs mb-3">
                             <span class="text-[#D4D4D8] font-medium whitespace-nowrap">Mô phỏng sắp xếp &amp; tối ưu thuật toán</span>
-                            <button onclick="triggerQuickSortSim()" class="px-3.5 py-1.5 rounded-full bg-[#2563EB] hover:bg-[#3B82F6] text-white shadow-[0_0_16px_rgba(37,99,235,0.35)] font-semibold text-[11px] whitespace-nowrap shrink-0 transition-all shadow-sm cursor-pointer">
+                            <button id="quicksort-run-btn" type="button" onclick="triggerQuickSortSim()" class="px-3.5 py-1.5 rounded-full bg-[#2563EB] hover:bg-[#3B82F6] text-white shadow-[0_0_16px_rgba(37,99,235,0.35)] font-semibold text-[11px] whitespace-nowrap shrink-0 transition-all shadow-sm cursor-pointer">
                                 Chạy Quicksort <span class="font-mono whitespace-nowrap">O(N log N)</span>
                             </button>
                         </div>
-                        <div id="algo-bars-container" class="h-24 rounded-xl bg-[#05070B] border border-white/[0.07] p-2.5 flex items-end gap-1">
+                        <div id="algo-bars-container" class="relative h-24 rounded-xl bg-[#05070B] border border-white/[0.07] pt-3 pb-2.5 px-2.5 flex items-end gap-1 overflow-hidden">
                             <!-- Populated by JS -->
+                        </div>
+                        <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono">
+                            <span id="algo-step-trace" class="text-[#93C5FD] truncate min-w-0 flex-1">Sẵn sàng: pivot = a[high], phân hoạch [low..high] &amp; đệ quy</span>
+                            <div class="flex items-center gap-2.5 shrink-0 text-[#9CA3AF]">
+                                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-amber-400 inline-block"></span>Pivot</span>
+                                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-[#38BDF8] inline-block"></span>Xét j</span>
+                                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-rose-400 inline-block"></span>Swap</span>
+                                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-emerald-500 inline-block"></span>Cố định</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1849,7 +1885,10 @@
                     <button id="lightbox-download-btn" class="px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500 hover:text-[#05070B] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer">
                         ↓ Tải ảnh gốc
                     </button>
-                    <button id="lightbox-delete-btn" class="px-3.5 py-1.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-400 hover:bg-rose-500 hover:text-white font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer">
+                    <button id="lightbox-edit-btn" class="hidden px-3.5 py-1.5 rounded-full bg-[#3B82F6]/15 border border-[#3B82F6]/40 text-[#93C5FD] hover:bg-[#2563EB] hover:text-white font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer">
+                        ✎ Sửa ảnh
+                    </button>
+                    <button id="lightbox-delete-btn" class="hidden px-3.5 py-1.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-400 hover:bg-rose-500 hover:text-white font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer">
                         ✕ Xóa ảnh
                     </button>
                     <button onclick="closeLightbox()" class="px-3.5 py-1.5 rounded-full bg-[#131C31] border border-white/[0.1] text-[#D4D4D8] hover:bg-white hover:text-[#05070B] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer">
@@ -1896,6 +1935,287 @@
                     </button>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         MODAL 3: ĐĂNG NHẬP QUYỀN ADMIN (XÁC THỰC MÃ BẢO MẬT)
+         ========================================================================== -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden bg-[#03050A]/90 flex items-center justify-center p-4" onclick="if (event.target === this) closeAdminModal()">
+        <div id="admin-login-card" class="tech-box rounded-2xl max-w-md w-full bg-[#0B101C] border border-[#3B82F6]/35 overflow-hidden shadow-2xl">
+            <div class="bg-[#080C15] border-b border-white/[0.08] px-4 py-3 flex items-center justify-between font-mono text-xs">
+                <span class="text-[#60A5FA] font-semibold flex items-center gap-2">
+                    <svg class="w-4 h-4 shrink-0 text-[#60A5FA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <span>ADMIN_AUTH // QUẢN TRỊ VIÊN</span>
+                </span>
+                <button type="button" onclick="closeAdminModal()" class="text-[#9CA3AF] hover:text-white px-2 py-0.5 rounded-full hover:bg-white/10 cursor-pointer">✕</button>
+            </div>
+
+            <!-- Form đăng nhập Admin -->
+            <form id="admin-login-form" onsubmit="handleAdminLoginSubmit(event)" class="p-5 space-y-4">
+                <p class="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
+                    Nhập mã quản trị viên để mở khóa quyền <strong class="text-white">chỉnh sửa chuyên mục ảnh</strong> và <strong class="text-white">quản lý xóa ảnh / bình luận</strong> trên toàn hệ thống.
+                </p>
+
+                <div class="space-y-1.5">
+                    <label for="admin-passcode-input" class="block font-mono text-[11px] text-[#94A3B8] font-semibold">MÃ ADMIN *</label>
+                    <div class="relative flex items-center">
+                        <input
+                            type="password"
+                            id="admin-passcode-input"
+                            required
+                            autocomplete="off"
+                            placeholder="Nhập mã bảo mật Admin..."
+                            class="w-full pl-3.5 pr-11 py-2.5 rounded-lg bg-[#05070B] border border-white/[0.12] focus:border-[#3B82F6] focus:outline-none text-[#F4F4F5] font-mono text-xs"
+                        >
+                        <button
+                            type="button"
+                            id="admin-toggle-vis-btn"
+                            onclick="toggleAdminPassVisibility()"
+                            title="Hiện / Ẩn mã"
+                            class="absolute right-2 px-2 py-1 rounded-md text-[#8B9098] hover:text-white font-mono text-[10px] cursor-pointer"
+                        >
+                            Hiện
+                        </button>
+                    </div>
+                </div>
+
+                <div id="admin-login-error" class="hidden px-3 py-2 rounded-lg bg-rose-500/15 border border-rose-500/35 text-rose-300 font-sans text-xs">
+                    Mã Admin không chính xác. Vui lòng kiểm tra lại!
+                </div>
+
+                <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-white/[0.07] font-sans text-xs">
+                    <button type="button" onclick="closeAdminModal()" class="px-4 py-2 rounded-full bg-[#131C31] border border-white/[0.1] text-[#D4D4D8] hover:text-white whitespace-nowrap shrink-0 cursor-pointer">
+                        Hủy bỏ
+                    </button>
+                    <button type="submit" class="px-5 py-2 rounded-full bg-[#2563EB] hover:bg-[#3B82F6] text-white font-semibold whitespace-nowrap shrink-0 cursor-pointer">
+                        Xác nhận ↵
+                    </button>
+                </div>
+            </form>
+
+            <!-- Giao diện khi đã đăng nhập Admin -->
+            <div id="admin-logged-in-panel" class="hidden p-5 space-y-4">
+                <div class="px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center gap-2.5 text-emerald-300 font-mono text-xs font-semibold">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+                    <span>ĐÃ KÍCH HOẠT QUYỀN QUẢN TRỊ VIÊN</span>
+                </div>
+
+                <div class="space-y-2 text-xs text-[#CBD5E1] bg-[#05070B] p-3.5 rounded-xl border border-white/[0.08]">
+                    <div class="font-semibold text-white">Quyền hạn hiện đang bật:</div>
+                    <ul class="space-y-1.5 text-[#9CA3AF] list-disc list-inside">
+                        <li>Bật nút <strong class="text-[#93C5FD]">Sửa chữ</strong> ở thanh trên rồi bấm vào bất kỳ văn bản nào trên trang để sửa &amp; đồng bộ thời gian thực.</li>
+                        <li>Chỉnh sửa chuyên mục (mục lưu trữ), tiêu đề, khóa và mô tả của mọi ảnh đã đăng.</li>
+                        <li>Xóa bất kỳ bức ảnh hoặc bình luận vi phạm nào trong Kho lưu trữ.</li>
+                    </ul>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-white/[0.07] font-sans text-xs">
+                    <button type="button" onclick="closeAdminModal(); if (typeof toggleAdminTextEditMode === 'function') toggleAdminTextEditMode(true);" class="px-3.5 py-2 rounded-full bg-[#2563EB] hover:bg-[#3B82F6] text-white font-semibold whitespace-nowrap shrink-0 cursor-pointer">
+                        ✎ Bật sửa văn bản
+                    </button>
+                    <div class="flex items-center gap-2 ml-auto">
+                        <button type="button" onclick="closeAdminModal()" class="px-4 py-2 rounded-full bg-[#131C31] border border-white/[0.1] text-[#D4D4D8] hover:text-white whitespace-nowrap shrink-0 cursor-pointer">
+                            Đóng
+                        </button>
+                        <button type="button" onclick="logoutAdmin()" class="px-4 py-2 rounded-full bg-rose-500/20 hover:bg-rose-500 border border-rose-500/40 text-rose-300 hover:text-white font-semibold whitespace-nowrap shrink-0 cursor-pointer">
+                            Đăng xuất Admin
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         MODAL 4: ADMIN CHỈNH SỬA ẢNH & CHUYÊN MỤC ĐÃ ĐĂNG
+         ========================================================================== -->
+    <div id="admin-edit-photo-modal" class="fixed inset-0 z-50 hidden bg-[#03050A]/90 flex items-center justify-center p-4" onclick="if (event.target === this) closeAdminEditModal()">
+        <div id="admin-edit-photo-card" class="tech-box rounded-2xl max-w-lg w-full bg-[#0B101C] border border-[#3B82F6]/40 overflow-hidden shadow-2xl">
+            <div class="bg-[#080C15] border-b border-white/[0.08] px-4 py-3 flex items-center justify-between font-mono text-xs">
+                <span class="text-[#60A5FA] font-semibold flex items-center gap-2">
+                    <span>✎ ADMIN_EDIT // CHỈNH SỬA ẢNH ĐÃ ĐĂNG</span>
+                </span>
+                <button type="button" onclick="closeAdminEditModal()" class="text-[#9CA3AF] hover:text-white px-2 py-0.5 rounded-full hover:bg-white/10 cursor-pointer">✕</button>
+            </div>
+
+            <form id="admin-edit-photo-form" onsubmit="saveAdminPhotoEdit(event)" class="p-5 space-y-4">
+                <div class="flex items-center gap-3 p-2.5 rounded-xl bg-[#05070B] border border-white/[0.08]">
+                    <img id="admin-edit-thumb" src="" alt="Preview" class="w-16 h-12 rounded-lg object-cover bg-[#0B101C] border border-white/[0.08] shrink-0">
+                    <div class="min-w-0 flex-1">
+                        <div id="admin-edit-meta-title" class="text-xs font-semibold text-white truncate"></div>
+                        <div id="admin-edit-meta-info" class="font-mono text-[10px] text-[#8B9098] truncate mt-0.5"></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label for="admin-edit-category" class="block font-mono text-[11px] text-[#60A5FA] font-semibold mb-1.5">CHUYÊN MỤC HIỂN THỊ *</label>
+                        <select id="admin-edit-category" required class="w-full px-3 py-2 rounded-lg bg-[#05070B] border border-[#3B82F6]/45 focus:border-[#3B82F6] focus:outline-none text-[#F4F4F5] font-sans text-xs">
+                            <option value="Đội Tuyển & Truyền Thống">Đội Tuyển &amp; Truyền Thống</option>
+                            <option value="Trại Xuân Chuyên Tin">Trại Xuân Chuyên Tin</option>
+                            <option value="KHKT & Robotics">KHKT &amp; Robotics</option>
+                            <option value="Đời Thường Chuyên Tin">Đời Thường Chuyên Tin</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="admin-edit-cohort" class="block font-mono text-[11px] text-[#D4D4D8] font-semibold mb-1.5">KHÓA CHUYÊN TIN</label>
+                        <select id="admin-edit-cohort" class="w-full px-3 py-2 rounded-lg bg-[#05070B] border border-white/[0.1] focus:border-[#3B82F6] focus:outline-none text-[#F4F4F5] font-sans text-xs">
+                            <option value="Khóa 18">Khóa 18</option>
+                            <option value="Khóa 17">Khóa 17</option>
+                            <option value="Khóa 16">Khóa 16</option>
+                            <option value="Khóa 15">Khóa 15</option>
+                            <option value="Cựu học sinh (K1 - K14)">Cựu học sinh (K1 - K14)</option>
+                            <option value="Chung các khóa">Chung các khóa</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label for="admin-edit-title" class="block font-mono text-[11px] text-[#D4D4D8] font-semibold mb-1.5">TIÊU ĐỀ BỨC ẢNH *</label>
+                        <input type="text" id="admin-edit-title" required class="w-full px-3 py-2 rounded-lg bg-[#05070B] border border-white/[0.1] focus:border-[#3B82F6] focus:outline-none text-[#F4F4F5] font-sans text-xs">
+                    </div>
+                    <div>
+                        <label for="admin-edit-author" class="block font-mono text-[11px] text-[#D4D4D8] font-semibold mb-1.5">NGƯỜI ĐĂNG</label>
+                        <input type="text" id="admin-edit-author" class="w-full px-3 py-2 rounded-lg bg-[#05070B] border border-white/[0.1] focus:border-[#3B82F6] focus:outline-none text-[#F4F4F5] font-sans text-xs">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="admin-edit-desc" class="block font-mono text-[11px] text-[#D4D4D8] font-semibold mb-1.5">CÂU CHUYỆN / MÔ TẢ</label>
+                    <textarea id="admin-edit-desc" rows="3" class="w-full px-3 py-2 rounded-lg bg-[#05070B] border border-white/[0.1] focus:border-[#3B82F6] focus:outline-none text-[#F4F4F5] font-sans text-xs"></textarea>
+                </div>
+
+                <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-white/[0.07] font-sans text-xs">
+                    <button type="button" onclick="closeAdminEditModal()" class="px-4 py-2 rounded-full bg-[#131C31] border border-white/[0.1] text-[#D4D4D8] hover:text-white whitespace-nowrap shrink-0 cursor-pointer">
+                        Hủy bỏ
+                    </button>
+                    <button type="submit" id="admin-edit-save-btn" class="px-5 py-2 rounded-full bg-[#2563EB] hover:bg-[#3B82F6] text-white font-semibold whitespace-nowrap shrink-0 cursor-pointer">
+                        Lưu thay đổi ↵
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         MODAL 5: ADMIN CHỈNH SỬA KHỐI VĂN BẢN (KIỂU WORD + ĐỒNG BỘ CLOUD)
+         ========================================================================== -->
+    <div id="admin-edit-text-modal" class="admin-cms-ui fixed inset-0 z-50 hidden bg-[#03050A]/90 flex items-center justify-center p-3 sm:p-4" onclick="if (event.target === this) closeAdminTextModal()">
+        <div id="admin-edit-text-card" class="tech-box rounded-2xl max-w-2xl w-full bg-[#0B101C] border border-[#3B82F6]/45 overflow-hidden shadow-2xl">
+            <div class="bg-[#080C15] border-b border-white/[0.08] px-4 py-3 flex items-center justify-between font-mono text-xs">
+                <span class="text-[#60A5FA] font-semibold flex items-center gap-2">
+                    <span>✎ ADMIN_CMS // SOẠN THẢO KHỐI VĂN BẢN</span>
+                </span>
+                <button type="button" onclick="closeAdminTextModal()" class="text-[#9CA3AF] hover:text-white px-2 py-0.5 rounded-full hover:bg-white/10 cursor-pointer">✕</button>
+            </div>
+
+            <form id="admin-edit-text-form" onsubmit="saveAdminCmsText(event)" class="p-4 sm:p-5 space-y-3.5 max-h-[88vh] overflow-y-auto">
+                <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#05070B] border border-white/[0.08] font-mono text-[10px]">
+                    <span id="admin-cms-target-label" class="text-[#93C5FD] truncate">Khối văn bản</span>
+                    <span id="admin-cms-sync-badge" class="px-2 py-0.5 rounded-full bg-[#3B82F6]/15 text-[#60A5FA] shrink-0">REALTIME SYNC</span>
+                </div>
+
+                <!-- Word-style Rich Formatting Toolbar -->
+                <div class="rounded-xl bg-[#080C15] border border-white/[0.1] p-2.5 space-y-2 text-xs">
+                    <!-- Hàng 1: Đậm, Nghiêng, Gạch chân, Màu chữ & Xóa định dạng -->
+                    <div class="flex flex-wrap items-center gap-1.5 pb-2 border-b border-white/[0.07]">
+                        <button type="button" onmousedown="event.preventDefault()" onclick="toggleCmsFormat('bold')" title="Tô đậm phần đã chọn (Ctrl+B)" class="w-8 h-7 rounded-md bg-[#0B101C] hover:bg-[#1E293B] border border-white/[0.12] text-white font-bold flex items-center justify-center cursor-pointer">
+                            B
+                        </button>
+                        <button type="button" onmousedown="event.preventDefault()" onclick="toggleCmsFormat('italic')" title="In nghiêng phần đã chọn (Ctrl+I)" class="w-8 h-7 rounded-md bg-[#0B101C] hover:bg-[#1E293B] border border-white/[0.12] text-white italic font-serif flex items-center justify-center cursor-pointer">
+                            I
+                        </button>
+                        <button type="button" onmousedown="event.preventDefault()" onclick="toggleCmsFormat('underline')" title="Gạch chân phần đã chọn (Ctrl+U)" class="w-8 h-7 rounded-md bg-[#0B101C] hover:bg-[#1E293B] border border-white/[0.12] text-white underline flex items-center justify-center cursor-pointer">
+                            U
+                        </button>
+
+                        <span class="h-4 w-px bg-white/[0.12] mx-1"></span>
+
+                        <span class="font-mono text-[10px] text-[#94A3B8]">Màu chữ:</span>
+                        <div class="flex items-center gap-1">
+                            <button type="button" onmousedown="event.preventDefault()" onclick="applyCmsTextColor('#F4F4F5')" title="Chữ trắng" class="w-5 h-5 rounded-full bg-[#F4F4F5] border border-white/40 cursor-pointer hover:scale-110 transition-transform"></button>
+                            <button type="button" onmousedown="event.preventDefault()" onclick="applyCmsTextColor('#60A5FA')" title="Xanh Chuyên Tin" class="w-5 h-5 rounded-full bg-[#60A5FA] border border-white/30 cursor-pointer hover:scale-110 transition-transform"></button>
+                            <button type="button" onmousedown="event.preventDefault()" onclick="applyCmsTextColor('#34D399')" title="Xanh lá" class="w-5 h-5 rounded-full bg-[#34D399] border border-white/30 cursor-pointer hover:scale-110 transition-transform"></button>
+                            <button type="button" onmousedown="event.preventDefault()" onclick="applyCmsTextColor('#FBBF24')" title="Vàng" class="w-5 h-5 rounded-full bg-[#FBBF24] border border-white/30 cursor-pointer hover:scale-110 transition-transform"></button>
+                            <button type="button" onmousedown="event.preventDefault()" onclick="applyCmsTextColor('#FB7185')" title="Hồng / Đỏ" class="w-5 h-5 rounded-full bg-[#FB7185] border border-white/30 cursor-pointer hover:scale-110 transition-transform"></button>
+                            <button type="button" onmousedown="event.preventDefault()" onclick="applyCmsTextColor('#C084FC')" title="Tím" class="w-5 h-5 rounded-full bg-[#C084FC] border border-white/30 cursor-pointer hover:scale-110 transition-transform"></button>
+                            <input type="color" id="cms-text-color-picker" value="#60A5FA" oninput="applyCmsTextColor(this.value)" title="Chọn màu chữ tùy ý" class="w-6 h-6 p-0 rounded bg-transparent border border-white/20 cursor-pointer">
+                        </div>
+
+                        <button type="button" onmousedown="event.preventDefault()" onclick="clearCmsSelectionFormatting()" title="Xóa định dạng vùng đang tô đen" class="ml-auto px-2.5 h-7 rounded-md bg-[#0B101C] hover:bg-rose-500/20 border border-white/[0.1] hover:border-rose-500/40 text-[#9CA3AF] hover:text-rose-300 font-mono text-[10px] cursor-pointer whitespace-nowrap">
+                            ✕ Bỏ định dạng
+                        </button>
+                    </div>
+
+                    <!-- Hàng 2: Làm khung giống ảnh + Đổi màu khung + Chọn loại khung -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-mono text-[10px] text-[#60A5FA] font-semibold">Khung:</span>
+                        <select id="cms-frame-type-select" onchange="updateCmsFramePreviewSelection()" title="Chọn kiểu khung" class="h-7 px-2 rounded-md bg-[#0B101C] border border-white/[0.15] focus:border-[#3B82F6] text-[#F4F4F5] font-sans text-[11px] outline-none cursor-pointer">
+                            <option value="badge">Bo góc (giống ảnh)</option>
+                            <option value="pill">Bo tròn (Pill)</option>
+                            <option value="dashed">Nét đứt (Code)</option>
+                            <option value="solid">Nền đậm (Nổi bật)</option>
+                            <option value="double">Viền kép</option>
+                        </select>
+
+                        <span class="font-mono text-[10px] text-[#94A3B8]">Màu khung:</span>
+                        <div class="flex items-center gap-1">
+                            <button type="button" onmousedown="event.preventDefault()" onclick="pickCmsFrameColor('#3B82F6')" title="Khung xanh dương" class="w-5 h-5 rounded-full bg-[#3B82F6] border border-white/40 cursor-pointer hover:scale-110 transition-transform"></button>
+                            <button type="button" onmousedown="event.preventDefault()" onclick="pickCmsFrameColor('#10B981')" title="Khung xanh lá" class="w-5 h-5 rounded-full bg-[#10B981] border border-white/30 cursor-pointer hover:scale-110 transition-transform"></button>
+                            <button type="button" onmousedown="event.preventDefault()" onclick="pickCmsFrameColor('#F59E0B')" title="Khung vàng cam" class="w-5 h-5 rounded-full bg-[#F59E0B] border border-white/30 cursor-pointer hover:scale-110 transition-transform"></button>
+                            <button type="button" onmousedown="event.preventDefault()" onclick="pickCmsFrameColor('#F43F5E')" title="Khung đỏ hồng" class="w-5 h-5 rounded-full bg-[#F43F5E] border border-white/30 cursor-pointer hover:scale-110 transition-transform"></button>
+                            <button type="button" onmousedown="event.preventDefault()" onclick="pickCmsFrameColor('#A855F7')" title="Khung tím" class="w-5 h-5 rounded-full bg-[#A855F7] border border-white/30 cursor-pointer hover:scale-110 transition-transform"></button>
+                            <button type="button" onmousedown="event.preventDefault()" onclick="pickCmsFrameColor('#94A3B8')" title="Khung xám bạc" class="w-5 h-5 rounded-full bg-[#94A3B8] border border-white/30 cursor-pointer hover:scale-110 transition-transform"></button>
+                            <input type="color" id="cms-frame-color-picker" value="#3B82F6" oninput="applyCmsFrameToSelection(true)" title="Chọn màu khung tùy ý" class="w-6 h-6 p-0 rounded bg-transparent border border-white/20 cursor-pointer">
+                        </div>
+
+                        <div class="flex items-center gap-1.5 ml-auto">
+                            <button type="button" id="cms-apply-frame-btn" onmousedown="event.preventDefault()" onclick="applyCmsFrameToSelection(false)" class="px-2.5 h-7 rounded-md bg-[#2563EB]/25 hover:bg-[#2563EB] border border-[#3B82F6]/60 text-[#93C5FD] hover:text-white font-semibold text-[11px] whitespace-nowrap cursor-pointer transition-colors">
+                                + Đóng khung
+                            </button>
+                            <button type="button" onmousedown="event.preventDefault()" onclick="removeCmsFrameFromSelection()" title="Gỡ khung quanh phần chữ đang chọn" class="px-2 h-7 rounded-md bg-[#0B101C] hover:bg-amber-500/20 border border-white/[0.12] hover:border-amber-500/50 text-[#9CA3AF] hover:text-amber-300 text-[11px] whitespace-nowrap cursor-pointer transition-colors">
+                                Bỏ khung
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="font-mono text-[11px] text-[#D4D4D8] font-semibold">NỘI DUNG KHỐI VĂN BẢN (TÔ ĐEN CHỮ ĐỂ ĐỊNH DẠNG) *</span>
+                    </div>
+                    <div
+                        id="admin-cms-editor"
+                        contenteditable="true"
+                        spellcheck="false"
+                        data-placeholder="Nhập hoặc tô đen chữ để chỉnh sửa, tô đậm, nghiêng, đổi màu hoặc đóng khung..."
+                        onkeydown="if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); document.getElementById('admin-cms-edit-submit-btn')?.click(); }"
+                        class="w-full min-h-[120px] max-h-[260px] overflow-y-auto px-3.5 py-3 rounded-xl bg-[#05070B] border border-[#3B82F6]/45 focus:border-[#3B82F6] focus:outline-none text-[#F4F4F5] font-sans text-sm leading-relaxed"
+                    ></div>
+                    <div class="mt-1 font-mono text-[10px] text-[#8B9098]">Mẹo: Tô đen (kéo chọn) đoạn chữ bất kỳ rồi bấm B, I, màu chữ hoặc chọn loại khung + Đóng khung • Nhấn Ctrl+Enter để lưu ngay.</div>
+                </div>
+
+                <div class="p-2.5 rounded-lg bg-[#05070B] border border-white/[0.06] text-[11px] text-[#8B9098]">
+                    <span class="font-mono text-[10px] text-[#60A5FA] block mb-0.5">MẶC ĐỊNH BAN ĐẦU:</span>
+                    <span id="admin-cms-default-preview" class="line-clamp-2 text-[#9CA3AF]"></span>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/[0.07] font-sans text-xs">
+                    <button type="button" id="admin-cms-reset-btn" onclick="resetAdminCmsText()" class="px-3.5 py-2 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-medium whitespace-nowrap shrink-0 cursor-pointer">
+                        ↺ Khôi phục mặc định
+                    </button>
+                    <div class="flex items-center gap-2 ml-auto">
+                        <button type="button" onclick="closeAdminTextModal()" class="px-4 py-2 rounded-full bg-[#131C31] border border-white/[0.1] text-[#D4D4D8] hover:text-white whitespace-nowrap shrink-0 cursor-pointer">
+                            Hủy bỏ
+                        </button>
+                        <button type="submit" id="admin-cms-edit-submit-btn" class="px-5 py-2 rounded-full bg-[#2563EB] hover:bg-[#3B82F6] text-white font-semibold whitespace-nowrap shrink-0 cursor-pointer">
+                            Lưu &amp; Đồng bộ ↵
+                        </button>
+                    </div>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -2576,9 +2896,11 @@
         }
         window.runCountUpsInContainer = runCountUpsInContainer;
 
-        function selectVerdict(key) {
+        function selectVerdict(key, skipReveal = false) {
             const info = verdictData[key];
             if (!info) return;
+            window._activeVerdictKey = key;
+            const getHtml = (cmsKey, fb) => (typeof window.getCmsRichOverride === 'function' ? window.getCmsRichOverride(cmsKey, fb) : fb);
 
             const colorMap = {
                 AC: { border: 'border-emerald-500/45', bg: 'bg-emerald-500/15', text: 'text-emerald-400' },
@@ -2594,9 +2916,9 @@
                     if (k === key) {
                         clickedBtn = btn;
                         const cur = colorMap[k] || colorMap.AC;
-                        btn.className = `p-3 rounded-xl text-left border ${cur.border} ${cur.bg} text-white transition-all shadow-sm`;
+                        btn.className = `p-3.5 rounded-xl text-left border ${cur.border} ${cur.bg} text-white transition-all shadow-sm cursor-pointer`;
                     } else {
-                        btn.className = "p-3 rounded-xl text-left border border-white/[0.08] bg-[#05070B] text-[#94A3B8] hover:border-[#3B82F6]/35 transition-all";
+                        btn.className = "p-3.5 rounded-xl text-left border border-white/[0.08] bg-[#05070B] text-[#94A3B8] hover:border-[#3B82F6]/35 transition-all cursor-pointer";
                     }
                 }
             });
@@ -2605,30 +2927,43 @@
             const compLabel = document.getElementById('verdict-complexity');
             const detailBox = document.getElementById('verdict-detail-box');
             if (codeLabel) {
-                codeLabel.textContent = info.code;
+                codeLabel.setAttribute('data-cms-key', `verdict-${key}-code`);
+                codeLabel.innerHTML = getHtml(`verdict-${key}-code`, info.code);
                 const cur = colorMap[key] || colorMap.AC;
                 codeLabel.className = `font-bold ${cur.text} truncate leading-snug min-w-0`;
             }
-            if (compLabel) compLabel.textContent = info.comp;
+            if (compLabel) {
+                compLabel.setAttribute('data-cms-key', `verdict-${key}-comp`);
+                compLabel.innerHTML = getHtml(`verdict-${key}-comp`, info.comp);
+            }
             if (detailBox) {
                 const cur = colorMap[key] || colorMap.AC;
                 detailBox.className = `p-4 rounded-xl bg-[#05070B] border ${cur.border} space-y-3`;
             }
             const storyEl = document.getElementById('verdict-story');
-            if (storyEl) storyEl.textContent = info.story;
+            if (storyEl) {
+                storyEl.setAttribute('data-cms-key', `verdict-${key}-story`);
+                storyEl.innerHTML = getHtml(`verdict-${key}-story`, info.story);
+            }
             const tipEl = document.getElementById('verdict-tip');
-            if (tipEl) tipEl.textContent = info.tip;
+            if (tipEl) {
+                tipEl.setAttribute('data-cms-key', `verdict-${key}-tip`);
+                tipEl.innerHTML = getHtml(`verdict-${key}-tip`, info.tip);
+            }
 
-            if (detailBox && clickedBtn) {
+            if (!skipReveal && detailBox && clickedBtn) {
                 revealFromOrigin(detailBox, clickedBtn, { ghost: true, duration: 0.40, startScale: 0.88, targetRadius: '12px' });
             }
         }
 
         /* --------------------------------------------------------------------------
-           2. SECTION 1: SORTING VISUALIZER WITH ASCENDING AUDIO (ÂM THANH THUẬT TOÁN TĂNG DẦN)
+           2. SECTION 1: REAL LOMUTO QUICKSORT VISUALIZER (CHẬM, TỪNG BƯỚC THEO CODE)
            -------------------------------------------------------------------------- */
-        let barHeights = [68, 25, 92, 40, 84, 18, 55, 98, 33, 75, 48, 89, 22, 62, 79, 44];
+        const INITIAL_ALGO_BARS = [68, 25, 92, 40, 84, 18, 55, 98, 33, 75, 48, 89, 22, 62, 79, 44];
+        let barHeights = [...INITIAL_ALGO_BARS];
         let isSortingRunning = false;
+        let sortRunToken = 0;
+        let activeSortTimer = null;
 
         function playAlgoStepSound(heightPercent, isSweep = false) {
             if (typeof sfxEnabled !== 'undefined' && !sfxEnabled) return;
@@ -2648,7 +2983,7 @@
                 osc.frequency.setValueAtTime(freq, now);
 
                 const dur = isSweep ? 0.055 : 0.048;
-                const vol = isSweep ? 0.08 : 0.07;
+                const vol = isSweep ? 0.075 : 0.065;
 
                 gain.gain.setValueAtTime(vol, now);
                 gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
@@ -2671,84 +3006,382 @@
                 [523.25, 659.25, 783.99, 1046.50].forEach((f, idx) => {
                     const osc = ctx.createOscillator();
                     const gain = ctx.createGain();
-                    const t = now + idx * 0.045;
+                    const t = now + idx * 0.055;
                     osc.type = 'sine';
                     osc.frequency.setValueAtTime(f, t);
                     gain.gain.setValueAtTime(0.065, t);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.30);
                     osc.connect(gain);
                     gain.connect(ctx.destination);
                     osc.start(t);
-                    osc.stop(t + 0.3);
+                    osc.stop(t + 0.32);
                 });
             } catch(e) {}
         }
 
-        function renderAlgoBars(activeIdx = -1, sortedUpto = -1, isAllSorted = false) {
-            const container = document.getElementById('algo-bars-container');
-            if (!container) return;
-            container.innerHTML = barHeights.map((h, i) => {
-                let color = "bg-[#2563EB] border-t border-[#60A5FA] rounded-t";
-                if (isAllSorted || (sortedUpto >= 0 && i <= sortedUpto)) {
-                    color = "bg-emerald-500 border-t border-emerald-300 rounded-t";
-                } else if (i === activeIdx) {
-                    color = "bg-[#E0F2FE] border-t border-white rounded-t";
-                }
-                return `<div class="flex-1 ${color} transition-all duration-100" style="height: ${h}%"></div>`;
-            }).join('');
+        function setQuickSortButtonState(running) {
+            const btn = document.getElementById('quicksort-run-btn');
+            if (!btn) return;
+            if (running) {
+                btn.className = "px-3.5 py-1.5 rounded-full bg-rose-500/20 hover:bg-rose-500/35 border border-rose-500/50 text-rose-300 hover:text-white font-semibold text-[11px] whitespace-nowrap shrink-0 transition-all cursor-pointer";
+                btn.textContent = "Dừng mô phỏng";
+            } else {
+                btn.className = "px-3.5 py-1.5 rounded-full bg-[#2563EB] hover:bg-[#3B82F6] text-white shadow-[0_0_16px_rgba(37,99,235,0.35)] font-semibold text-[11px] whitespace-nowrap shrink-0 transition-all shadow-sm cursor-pointer";
+                btn.innerHTML = 'Chạy Quicksort <span class="font-mono whitespace-nowrap">O(N log N)</span>';
+            }
         }
 
+        function updateAlgoTraceText(msg) {
+            const traceEl = document.getElementById('algo-step-trace');
+            if (traceEl && msg) traceEl.textContent = msg;
+        }
+
+        function renderAlgoBars(state = {}) {
+            const container = document.getElementById('algo-bars-container');
+            if (!container) return;
+
+            const {
+                type = 'idle',
+                low = -1,
+                high = -1,
+                pivotIdx = -1,
+                pivotVal = null,
+                i: boundaryI = -1,
+                j: scanJ = -1,
+                lockedIdx = -1,
+                swapPair = null,
+                sorted = null,
+                sweepUpto = -1,
+                isAllSorted = false
+            } = (typeof state === 'object' && state !== null) ? state : {};
+
+            let bars = container.querySelectorAll('.algo-bar-item');
+            if (bars.length !== barHeights.length) {
+                container.innerHTML =
+                    '<div id="algo-pivot-line" class="absolute inset-x-2 border-t border-dashed border-amber-400/60 pointer-events-none z-10 transition-[bottom,opacity] duration-300 opacity-0" style="bottom: 10px;"></div>' +
+                    barHeights.map(() => '<div class="algo-bar-item relative z-0 flex-1 rounded-t transition-colors duration-150"></div>').join('');
+                bars = container.querySelectorAll('.algo-bar-item');
+            }
+
+            const pivotLine = document.getElementById('algo-pivot-line');
+            if (pivotLine) {
+                if (pivotVal !== null && pivotVal > 0 && !isAllSorted) {
+                    pivotLine.style.bottom = `calc(${pivotVal}% * 0.78 + 10px)`;
+                    pivotLine.style.opacity = '1';
+                    pivotLine.title = `Ngưỡng Pivot = ${pivotVal}`;
+                } else {
+                    pivotLine.style.opacity = '0';
+                }
+            }
+
+            barHeights.forEach((h, idx) => {
+                const barEl = bars[idx];
+                if (!barEl) return;
+
+                const isSwapping = Array.isArray(swapPair) && (swapPair[0] === idx || swapPair[1] === idx);
+                const isSorted = isAllSorted || (sweepUpto >= 0 && idx <= sweepUpto) || (sorted && sorted.has(idx));
+                const inRange = (low >= 0 && high >= 0 && idx >= low && idx <= high);
+
+                let colorCls = "bg-[#1E293B] border-t border-[#475569]";
+                let zCls = "z-0";
+                if (isSorted) {
+                    colorCls = "bg-emerald-500 border-t border-emerald-300";
+                } else if (isSwapping) {
+                    colorCls = "bg-rose-400 border-t border-rose-200 ring-2 ring-rose-300/80 shadow-[0_0_12px_rgba(251,113,133,0.55)]";
+                    zCls = "z-20";
+                } else if (idx === pivotIdx) {
+                    colorCls = "bg-amber-400 border-t border-amber-200 shadow-[0_0_10px_rgba(251,191,36,0.45)]";
+                    zCls = "z-10";
+                } else if (idx === scanJ) {
+                    colorCls = "bg-[#38BDF8] border-t border-white shadow-[0_0_10px_rgba(56,189,248,0.45)]";
+                    zCls = "z-10";
+                } else if (idx === boundaryI && inRange) {
+                    colorCls = "bg-[#60A5FA] border-t border-white/80";
+                } else if (inRange || low < 0) {
+                    colorCls = "bg-[#2563EB] border-t border-[#60A5FA]";
+                }
+
+                barEl.className = `algo-bar-item relative ${zCls} flex-1 ${colorCls} rounded-t transition-colors duration-150`;
+                barEl.style.height = `${h}%`;
+                barEl.title = `a[${idx}] = ${h}`;
+            });
+
+            if (typeof window.gsap !== 'undefined') {
+                if ((type === 'swap' || type === 'pivotSwap') && Array.isArray(swapPair) && swapPair[0] !== swapPair[1]) {
+                    const barP = bars[swapPair[0]];
+                    const barQ = bars[swapPair[1]];
+                    if (barP && barQ) {
+                        const dx = barQ.offsetLeft - barP.offsetLeft;
+                        window.gsap.killTweensOf([barP, barQ]);
+                        window.gsap.fromTo(
+                            barP,
+                            { x: dx },
+                            { x: 0, duration: 0.42, ease: 'power2.inOut', force3D: true }
+                        );
+                        window.gsap.timeline()
+                            .to(barP, { y: -7, duration: 0.21, ease: 'power1.out', force3D: true })
+                            .to(barP, { y: 0, duration: 0.21, ease: 'power1.in', force3D: true, clearProps: 'transform' });
+
+                        window.gsap.fromTo(
+                            barQ,
+                            { x: -dx },
+                            { x: 0, duration: 0.42, ease: 'power2.inOut', force3D: true }
+                        );
+                        window.gsap.timeline()
+                            .to(barQ, { y: 3, duration: 0.21, ease: 'power1.out', force3D: true })
+                            .to(barQ, { y: 0, duration: 0.21, ease: 'power1.in', force3D: true, clearProps: 'transform' });
+                    }
+                } else if (type === 'compare' && scanJ >= 0 && bars[scanJ]) {
+                    window.gsap.killTweensOf(bars[scanJ]);
+                    window.gsap.fromTo(
+                        bars[scanJ],
+                        { scaleY: 1.07 },
+                        { scaleY: 1, duration: 0.16, transformOrigin: 'bottom center', force3D: true, clearProps: 'transform' }
+                    );
+                } else if (type === 'pivot' && pivotIdx >= 0 && bars[pivotIdx]) {
+                    window.gsap.killTweensOf(bars[pivotIdx]);
+                    window.gsap.fromTo(
+                        bars[pivotIdx],
+                        { y: -5, scaleY: 1.05 },
+                        { y: 0, scaleY: 1, duration: 0.30, transformOrigin: 'bottom center', ease: 'back.out(2)', force3D: true, clearProps: 'transform' }
+                    );
+                } else if ((type === 'locked' || type === 'base') && lockedIdx >= 0 && bars[lockedIdx]) {
+                    window.gsap.killTweensOf(bars[lockedIdx]);
+                    window.gsap.fromTo(
+                        bars[lockedIdx],
+                        { y: -6, scaleY: 1.08 },
+                        { y: 0, scaleY: 1, duration: 0.28, transformOrigin: 'bottom center', ease: 'back.out(2)', force3D: true, clearProps: 'transform' }
+                    );
+                } else if (sweepUpto >= 0 && bars[sweepUpto]) {
+                    window.gsap.killTweensOf(bars[sweepUpto]);
+                    window.gsap.fromTo(
+                        bars[sweepUpto],
+                        { y: -5 },
+                        { y: 0, duration: 0.18, ease: 'power2.out', force3D: true, clearProps: 'transform' }
+                    );
+                }
+            }
+        }
+
+        function buildQuickSortSteps(initialArr) {
+            const arr = [...initialArr];
+            const sorted = new Set();
+            const steps = [];
+
+            function pushStep(payload) {
+                steps.push({
+                    arr: [...arr],
+                    sorted: new Set(sorted),
+                    ...payload
+                });
+            }
+
+            function partition(low, high) {
+                const pivot = arr[high];
+                let i = low - 1;
+                pushStep({
+                    type: 'pivot',
+                    delay: 440,
+                    low,
+                    high,
+                    pivotIdx: high,
+                    pivotVal: pivot,
+                    i,
+                    j: -1,
+                    trace: `partition(${low}, ${high}): chọn pivot = a[${high}] (${pivot}), i = ${i}`
+                });
+
+                for (let j = low; j < high; j++) {
+                    const le = arr[j] <= pivot;
+                    pushStep({
+                        type: 'compare',
+                        delay: 230,
+                        low,
+                        high,
+                        pivotIdx: high,
+                        pivotVal: pivot,
+                        i,
+                        j,
+                        soundVal: arr[j],
+                        trace: `j=${j}: a[${j}]=${arr[j]} ${le ? '<=' : '>'} pivot=${pivot}${le ? ' → i++, đưa sang trái' : ' → giữ bên phải'}`
+                    });
+
+                    if (le) {
+                        i++;
+                        if (i !== j) {
+                            const tmp = arr[i];
+                            arr[i] = arr[j];
+                            arr[j] = tmp;
+                            pushStep({
+                                type: 'swap',
+                                delay: 540,
+                                low,
+                                high,
+                                pivotIdx: high,
+                                pivotVal: pivot,
+                                i,
+                                j,
+                                swapPair: [i, j],
+                                soundVal: arr[i],
+                                trace: `i=${i}: swap(a[${i}], a[${j}]) — đẩy <= pivot về trái`
+                            });
+                        }
+                    }
+                }
+
+                const pi = i + 1;
+                if (pi !== high) {
+                    const tmp = arr[pi];
+                    arr[pi] = arr[high];
+                    arr[high] = tmp;
+                    pushStep({
+                        type: 'pivotSwap',
+                        delay: 580,
+                        low,
+                        high,
+                        pivotIdx: pi,
+                        pivotVal: pivot,
+                        i,
+                        j: -1,
+                        swapPair: [pi, high],
+                        soundVal: arr[pi],
+                        trace: `Đặt pivot vào pi=${pi}: swap(a[${pi}], a[${high}])`
+                    });
+                }
+
+                sorted.add(pi);
+                pushStep({
+                    type: 'locked',
+                    delay: 420,
+                    low,
+                    high,
+                    pivotIdx: -1,
+                    pivotVal: null,
+                    i: -1,
+                    j: -1,
+                    lockedIdx: pi,
+                    soundVal: arr[pi],
+                    trace: `Cố định pivot a[${pi}]=${arr[pi]} • Chia [${low}..${Math.max(low, pi - 1)}] & [${Math.min(high, pi + 1)}..${high}]`
+                });
+
+                return pi;
+            }
+
+            function qs(low, high) {
+                if (low < high) {
+                    const pi = partition(low, high);
+                    qs(low, pi - 1);
+                    qs(pi + 1, high);
+                } else if (low === high && low >= 0 && low < arr.length) {
+                    sorted.add(low);
+                    pushStep({
+                        type: 'base',
+                        delay: 260,
+                        low,
+                        high,
+                        pivotIdx: -1,
+                        pivotVal: null,
+                        i: -1,
+                        j: -1,
+                        lockedIdx: low,
+                        soundVal: arr[low],
+                        trace: `Base case [${low}]: a[${low}]=${arr[low]} đúng vị trí`
+                    });
+                }
+            }
+
+            qs(0, arr.length - 1);
+            return steps;
+        }
+
+        window.resetQuickSortSim = function() {
+            sortRunToken++;
+            if (activeSortTimer) {
+                clearTimeout(activeSortTimer);
+                activeSortTimer = null;
+            }
+            if (typeof window.gsap !== 'undefined') {
+                window.gsap.killTweensOf('#algo-bars-container .algo-bar-item');
+                window.gsap.set('#algo-bars-container .algo-bar-item', { clearProps: 'transform' });
+            }
+            isSortingRunning = false;
+            barHeights = [...INITIAL_ALGO_BARS];
+            setQuickSortButtonState(false);
+            updateAlgoTraceText('Sẵn sàng: pivot = a[high], phân hoạch [low..high] & đệ quy');
+            renderAlgoBars();
+        };
+
         function triggerQuickSortSim() {
-            if (isSortingRunning) return;
+            if (isSortingRunning) {
+                sortRunToken++;
+                if (activeSortTimer) {
+                    clearTimeout(activeSortTimer);
+                    activeSortTimer = null;
+                }
+                if (typeof window.gsap !== 'undefined') {
+                    window.gsap.killTweensOf('#algo-bars-container .algo-bar-item');
+                    window.gsap.set('#algo-bars-container .algo-bar-item', { clearProps: 'transform' });
+                }
+                isSortingRunning = false;
+                setQuickSortButtonState(false);
+                updateAlgoTraceText('Đã dừng mô phỏng. Bấm "Chạy Quicksort" để chạy lại.');
+                return;
+            }
+
             isSortingRunning = true;
+            const myToken = ++sortRunToken;
+            setQuickSortButtonState(true);
 
             const barsContainer = document.getElementById('algo-bars-container');
             if (barsContainer) {
                 revealFromOrigin(barsContainer, getRecentOrigin()?.el, { ghost: false, duration: 0.36, startScale: 0.93, targetRadius: '12px' });
             }
 
-            // Xáo trộn ngẫu nhiên mảng
-            barHeights = barHeights.map(() => Math.floor(Math.random() * 80) + 18);
-            renderAlgoBars(-1, -1, false);
+            // Xáo trộn mảng ngẫu nhiên với các giá trị phân biệt rõ
+            barHeights = barHeights.map(() => Math.floor(Math.random() * 78) + 18);
+            renderAlgoBars();
+            updateAlgoTraceText('Khởi tạo mảng ngẫu nhiên — bắt đầu quickSort(0, ' + (barHeights.length - 1) + ')...');
 
-            let i = 0;
-            const sortTimer = setInterval(() => {
-                if (i < barHeights.length) {
-                    let minIdx = i;
-                    for (let j = i + 1; j < barHeights.length; j++) {
-                        if (barHeights[j] < barHeights[minIdx]) {
-                            minIdx = j;
-                        }
-                    }
-                    if (minIdx !== i) {
-                        const tmp = barHeights[i];
-                        barHeights[i] = barHeights[minIdx];
-                        barHeights[minIdx] = tmp;
-                    }
+            const steps = buildQuickSortSteps(barHeights);
+            let stepIdx = 0;
 
-                    // Phát âm thanh tăng dần theo chiều cao của cột đã đưa vào vị trí
-                    playAlgoStepSound(barHeights[i], false);
-                    renderAlgoBars(i, i - 1, false);
-                    i++;
+            function runNextStep() {
+                if (myToken !== sortRunToken) return;
+
+                if (stepIdx < steps.length) {
+                    const step = steps[stepIdx++];
+                    barHeights = [...step.arr];
+                    renderAlgoBars(step);
+                    updateAlgoTraceText(step.trace);
+                    if (step.soundVal !== undefined) {
+                        playAlgoStepSound(step.soundVal, step.type === 'locked' || step.type === 'base');
+                    }
+                    activeSortTimer = setTimeout(runNextStep, step.delay || 240);
                 } else {
-                    clearInterval(sortTimer);
-
-                    // Hiệu ứng quét xanh từ trái sang phải với âm thanh tăng dần
+                    // Quét xanh kiểm chứng lại mảng đã tăng dần hoàn chỉnh
                     let sweepIdx = 0;
-                    const sweepTimer = setInterval(() => {
+                    updateAlgoTraceText('Hoàn tất đệ quy! Kiểm chứng thứ tự tăng dần từ trái sang phải...');
+                    function runSweepStep() {
+                        if (myToken !== sortRunToken) return;
                         if (sweepIdx < barHeights.length) {
                             playAlgoStepSound(barHeights[sweepIdx], true);
-                            renderAlgoBars(-1, sweepIdx, false);
+                            renderAlgoBars({ sweepUpto: sweepIdx });
                             sweepIdx++;
+                            activeSortTimer = setTimeout(runSweepStep, 70);
                         } else {
-                            clearInterval(sweepTimer);
-                            renderAlgoBars(-1, -1, true);
+                            renderAlgoBars({ isAllSorted: true });
                             playAlgoCompleteChord();
+                            updateAlgoTraceText('✔ Accepted! Mảng đã sắp xếp xong theo Quicksort O(N log N).');
                             isSortingRunning = false;
+                            activeSortTimer = null;
+                            setQuickSortButtonState(false);
                         }
-                    }, 35);
+                    }
+                    activeSortTimer = setTimeout(runSweepStep, 220);
                 }
-            }, 60);
+            }
+
+            activeSortTimer = setTimeout(runNextStep, 450);
         }
 
         /* --------------------------------------------------------------------------
@@ -2805,7 +3438,8 @@
             }
         ];
 
-        function switchCampTab(idx, playSound = true) {
+        function switchCampTab(idx, playSound = true, skipReveal = false) {
+            window._activeCampTabIdx = idx;
             if (playSound && typeof window.playCyberSound === 'function') window.playCyberSound('tabSwitch', idx);
             for (let i = 0; i < 4; i++) {
                 const btn = document.getElementById(`camp-tab-${i}`);
@@ -2820,47 +3454,64 @@
             const campPill = document.getElementById('camp-slide-pill');
             const campBtn = document.getElementById(`camp-tab-${idx}`);
             if (campPill && campBtn && typeof window.slidePill === 'function') {
-                window.slidePill(campPill, campBtn, !playSound);
+                window.slidePill(campPill, campBtn, !playSound || skipReveal);
             }
 
             const item = campTabsData[idx];
             const box = document.getElementById('camp-content-box');
+            const getHtml = (cmsKey, fb) => (typeof window.getCmsRichOverride === 'function' ? window.getCmsRichOverride(cmsKey, fb) : fb);
+            const escAttr = (v) => String(v || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+            const badgeKey = `camp-${idx}-badge`;
+            const statusKey = `camp-box-verified`;
+            const titleKey = `camp-${idx}-title`;
+            const descKey = `camp-${idx}-desc`;
+            const locKey = `camp-box-loc`;
+            const tagKey = `camp-box-tag`;
+
             box.innerHTML = `
                 <div class="space-y-4">
                     <div class="flex items-center justify-between border-b border-white/[0.07] pb-3 font-mono text-xs gap-2">
-                        <span class="text-[#60A5FA] font-semibold min-w-0 truncate">${item.badge}</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/25 text-emerald-400 whitespace-nowrap shrink-0 ml-2 font-medium text-[10px]">SPRING_CAMP_VERIFIED</span>
+                        <span data-cms-key="${badgeKey}" class="text-[#60A5FA] font-semibold min-w-0 truncate">${getHtml(badgeKey, item.badge)}</span>
+                        <span data-cms-key="${statusKey}" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/25 text-emerald-400 whitespace-nowrap shrink-0 ml-2 font-medium text-[10px]">${getHtml(statusKey, 'SPRING_CAMP_VERIFIED')}</span>
                     </div>
-                    <h3 class="font-display font-bold text-xl sm:text-2xl text-[#F1F5F9]">${item.title}</h3>
-                    <p class="text-[#CBD5E1] text-base leading-relaxed">${item.desc}</p>
+                    <h3 data-cms-key="${titleKey}" class="font-display font-bold text-xl sm:text-2xl text-[#F1F5F9]">${getHtml(titleKey, item.title)}</h3>
+                    <p data-cms-key="${descKey}" class="text-[#CBD5E1] text-base leading-relaxed">${getHtml(descKey, item.desc)}</p>
                     <div class="space-y-2.5 pt-2">
-                        ${item.highlights.map(h => `
+                        ${item.highlights.map((h, hIdx) => {
+                            const hKey = `camp-${idx}-hl-${hIdx}`;
+                            return `
                             <div class="flex items-start space-x-2.5 text-sm text-[#CBD5E1]">
                                 <span class="font-mono text-[#60A5FA] font-bold mt-0.5">&gt;&gt;</span>
-                                <span>${h}</span>
+                                <span data-cms-key="${hKey}">${getHtml(hKey, h)}</span>
                             </div>
-                        `).join('')}
+                        `;
+                        }).join('')}
                     </div>
                     ${item.images && item.images.length ? `
                         <div class="grid grid-cols-2 gap-3 pt-4 border-t border-white/[0.07]">
-                            ${item.images.map(img => `
+                            ${item.images.map((img, imgIdx) => {
+                                const imgTitleKey = `camp-${idx}-img-${imgIdx}-title`;
+                                const imgCapKey = `camp-${idx}-img-${imgIdx}-cap`;
+                                return `
                                 <div class="p-1.5 rounded-xl bg-[#05070B] border border-white/[0.08] group hover:border-[#3B82F6]/50 transition-all">
                                     <div class="overflow-hidden h-28 sm:h-36 bg-black relative rounded-lg">
-                                        <img src="${img.src}" alt="${img.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.parentElement.parentElement.style.display='none'">
-                                        <div class="absolute bottom-2 left-2 right-2 px-2 py-1 rounded-md bg-[#05070B] border border-white/[0.12] font-mono text-[10px] text-white font-semibold truncate">${img.title}</div>
+                                        <img src="${img.src}" alt="${escAttr(img.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.parentElement.parentElement.style.display='none'">
+                                        <div data-cms-key="${imgTitleKey}" class="absolute bottom-2 left-2 right-2 px-2 py-1 rounded-md bg-[#05070B] border border-white/[0.12] font-mono text-[10px] text-white font-semibold truncate">${getHtml(imgTitleKey, img.title)}</div>
                                     </div>
-                                    <div class="text-[10px] text-[#94A3B8] font-mono px-1.5 py-1.5 truncate">${img.caption}</div>
+                                    <div data-cms-key="${imgCapKey}" class="text-[10px] text-[#94A3B8] font-mono px-1.5 py-1.5 truncate">${getHtml(imgCapKey, img.caption)}</div>
                                 </div>
-                            `).join('')}
+                            `;
+                            }).join('')}
                         </div>
                     ` : ''}
                 </div>
                 <div class="mt-6 pt-3 border-t border-white/[0.07] flex items-center justify-between font-mono text-[11px] text-[#94A3B8]">
-                    <span>LOCATION: THPT CHUYÊN NGUYỄN QUANG DIÊU · PHƯỜNG MỸ TRÀ</span>
-                    <span class="text-[#60A5FA]">#TraiXuanChuyenTinNQD</span>
+                    <span data-cms-key="${locKey}">${getHtml(locKey, 'LOCATION: THPT CHUYÊN NGUYỄN QUANG DIÊU · PHƯỜNG MỸ TRÀ')}</span>
+                    <span data-cms-key="${tagKey}" class="text-[#60A5FA]">${getHtml(tagKey, '#TraiXuanChuyenTinNQD')}</span>
                 </div>
             `;
-            if (playSound && box && campBtn) {
+            if (!skipReveal && playSound && box && campBtn) {
                 revealFromOrigin(box, campBtn, { ghost: true, duration: 0.44, startScale: 0.90, targetRadius: '14px' });
             }
         }
@@ -3003,8 +3654,24 @@
                 dlBtn.onclick = () => window.downloadArchivePhotoById(photoId);
             }
 
+            const editBtn = document.getElementById('lightbox-edit-btn');
+            if (editBtn) {
+                const allowEdit = typeof window.isAdminLoggedIn === 'function' && window.isAdminLoggedIn();
+                editBtn.classList.toggle('hidden', !allowEdit);
+                editBtn.onclick = () => {
+                    closeLightbox();
+                    if (typeof window.openAdminEditPhotoModal === 'function') {
+                        window.openAdminEditPhotoModal(photoId);
+                    }
+                };
+            }
+
             const delBtn = document.getElementById('lightbox-delete-btn');
             if (delBtn) {
+                const allowDel = typeof window.canDeleteArchivePhoto === 'function'
+                    ? window.canDeleteArchivePhoto(item)
+                    : (typeof window.isAdminLoggedIn === 'function' && window.isAdminLoggedIn());
+                delBtn.classList.toggle('hidden', !allowDel);
                 delBtn.onclick = () => {
                     closeLightbox();
                     window.requestDeleteArchivePhoto(photoId, item.title, item.isCloud);
@@ -3030,6 +3697,10 @@
             if (dlBtn) {
                 dlBtn.onclick = () => window.downloadArchivePhoto(imgSrc, title, originalFileName);
             }
+            const editBtn = document.getElementById('lightbox-edit-btn');
+            if (editBtn) editBtn.classList.add('hidden');
+            const delBtn = document.getElementById('lightbox-delete-btn');
+            if (delBtn) delBtn.classList.add('hidden');
             openModalFromOrigin(modal, card);
         }
 
@@ -3277,6 +3948,7 @@
                 });
             }
 
+            window.rebuildSiteSearchIndex = buildIndex;
             buildIndex();
 
             function runSearch(query, isMobile = false) {
@@ -4353,6 +5025,10 @@
             if (e.key === 'Escape') {
                 if (typeof closeAuthModal === 'function') closeAuthModal();
                 if (typeof closeLightbox === 'function') closeLightbox();
+                if (typeof closeDeleteModal === 'function') closeDeleteModal();
+                if (typeof closeAdminModal === 'function') closeAdminModal();
+                if (typeof closeAdminEditModal === 'function') closeAdminEditModal();
+                if (typeof closeAdminTextModal === 'function') closeAdminTextModal();
                 clearSearch();
                 return;
             }
@@ -4442,6 +5118,1171 @@
         const myTabId = getOrCreateTabId();
         const visitorSessionId = myDeviceId;
 
+        // ==========================================================================
+        // QUẢN TRỊ VIÊN (ADMIN AUTH - SHA-256) & PHÂN QUYỀN SỞ HỮU ẢNH / BÌNH LUẬN
+        // ==========================================================================
+        const ADMIN_SALT = 'NQD_TIN_ADMIN_SALT_V1::';
+        const ADMIN_PASS_DIGEST = '1923058412858a522acd0b6cb03570f60c88994527c60d09e16a2d84b63096e1';
+        const ADMIN_SESSION_KEY = 'NQD_ADMIN_SESSION_HASH';
+        const MY_PHOTOS_STORAGE_KEY = 'NQD_MY_UPLOADED_PHOTOS';
+        const MY_COMMENTS_STORAGE_KEY = 'NQD_MY_COMMENTS_SET';
+
+        function nqdSha256Hex(input) {
+            const str = unescape(encodeURIComponent(String(input || '')));
+            const K = [
+                0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+                0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+                0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+                0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+                0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+                0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+                0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+                0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+            ];
+            const H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+            const words = [];
+            const bitLen = str.length * 8;
+            for (let i = 0; i < str.length; i++) {
+                words[i >> 2] |= (str.charCodeAt(i) & 0xff) << (24 - (i % 4) * 8);
+            }
+            words[bitLen >> 5] |= 0x80 << (24 - (bitLen % 32));
+            words[(((bitLen + 64) >> 9) << 4) + 15] = bitLen;
+
+            const w = new Array(64);
+            for (let i = 0; i < words.length; i += 16) {
+                let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+                for (let j = 0; j < 64; j++) {
+                    if (j < 16) {
+                        w[j] = words[i + j] | 0;
+                    } else {
+                        const s0 = ((w[j - 15] >>> 7) | (w[j - 15] << 25)) ^ ((w[j - 15] >>> 18) | (w[j - 15] << 14)) ^ (w[j - 15] >>> 3);
+                        const s1 = ((w[j - 2] >>> 17) | (w[j - 2] << 15)) ^ ((w[j - 2] >>> 19) | (w[j - 2] << 13)) ^ (w[j - 2] >>> 10);
+                        w[j] = (w[j - 16] + s0 + w[j - 7] + s1) | 0;
+                    }
+                    const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+                    const ch = (e & f) ^ ((~e) & g);
+                    const temp1 = (h + S1 + ch + K[j] + w[j]) | 0;
+                    const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+                    const maj = (a & b) ^ (a & c) ^ (b & c);
+                    const temp2 = (S0 + maj) | 0;
+                    h = g; g = f; f = e; e = (d + temp1) | 0;
+                    d = c; c = b; b = a; a = (temp1 + temp2) | 0;
+                }
+                H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+                H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+            }
+            return H.map(x => (x >>> 0).toString(16).padStart(8, '0')).join('');
+        }
+
+        window.isAdminLoggedIn = function() {
+            try {
+                return sessionStorage.getItem(ADMIN_SESSION_KEY) === ADMIN_PASS_DIGEST;
+            } catch (e) {
+                return !!window._nqdAdminActive;
+            }
+        };
+
+        function readLocalIdSet(key) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (!raw) return new Set();
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? new Set(parsed.map(String)) : new Set();
+            } catch (e) {
+                return new Set();
+            }
+        }
+
+        function addIdToLocalSet(key, id) {
+            if (!id) return;
+            try {
+                const s = readLocalIdSet(key);
+                s.add(String(id));
+                localStorage.setItem(key, JSON.stringify(Array.from(s)));
+            } catch (e) {}
+        }
+
+        function isPhotoOwner(item) {
+            if (!item) return false;
+            if (myDeviceId && item.uploaderDeviceId && item.uploaderDeviceId === myDeviceId) return true;
+            if (currentUser && currentUser.uid && item.uploaderUid && item.uploaderUid !== 'anonymous' && item.uploaderUid === currentUser.uid) return true;
+            return readLocalIdSet(MY_PHOTOS_STORAGE_KEY).has(String(item.id));
+        }
+
+        window.canDeleteArchivePhoto = function(item) {
+            if (!item) return false;
+            return window.isAdminLoggedIn() || isPhotoOwner(item);
+        };
+
+        function isCommentOwner(cmt) {
+            if (!cmt) return false;
+            if (myDeviceId && cmt.authorDeviceId && cmt.authorDeviceId === myDeviceId) return true;
+            if (currentUser && currentUser.uid && cmt.authorUid && cmt.authorUid !== 'anonymous' && cmt.authorUid === currentUser.uid) return true;
+            return !!(cmt.id && readLocalIdSet(MY_COMMENTS_STORAGE_KEY).has(String(cmt.id)));
+        }
+
+        window.canDeletePhotoComment = function(cmt) {
+            if (!cmt) return false;
+            return window.isAdminLoggedIn() || isCommentOwner(cmt);
+        };
+
+        function findArchivePhotoById(photoId) {
+            const pid = String(photoId);
+            return (window._archivePhotoRegistry && window._archivePhotoRegistry.get(photoId))
+                || cloudArchiveItems.find(x => String(x.id) === pid)
+                || localArchiveItems.find(x => String(x.id) === pid)
+                || null;
+        }
+
+        let isAdminTextEditMode = false;
+        const CMS_COLLECTION = 'nqd_site_cms_texts';
+        const CMS_CACHE_KEY = 'NQD_CMS_TEXT_CACHE_V2';
+        let cmsOverrides = {};
+        const cmsStaticRegistry = new Map();
+        const cmsDynamicDefaults = new Map();
+        let pendingCmsEditTarget = null;
+        let savedEditorRange = null;
+
+        try {
+            const cachedCms = localStorage.getItem(CMS_CACHE_KEY);
+            if (cachedCms) {
+                const parsed = JSON.parse(cachedCms);
+                if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+                    cmsOverrides = parsed;
+                }
+            }
+        } catch (e) {}
+
+        function saveCmsCache(overridesObj) {
+            try {
+                localStorage.setItem(CMS_CACHE_KEY, JSON.stringify(overridesObj || {}));
+            } catch (e) {}
+        }
+
+        function escapeCmsTextAsHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/\r?\n/g, '<br>');
+        }
+
+        const SAFE_INLINE_TAGS = new Set(['STRONG', 'B', 'EM', 'I', 'U', 'S', 'SPAN', 'CODE', 'MARK', 'BR', 'A']);
+        const SAFE_CSS_PROPS = new Set([
+            'color', 'background-color', 'background', 'border', 'border-color', 'border-style',
+            'border-width', 'border-radius', 'padding', 'margin', 'display', 'font-weight',
+            'font-style', 'text-decoration', 'white-space', 'font-family'
+        ]);
+
+        function sanitizeStyleString(rawStyle) {
+            if (!rawStyle) return '';
+            const cleanParts = [];
+            String(rawStyle).split(';').forEach(decl => {
+                const colonIdx = decl.indexOf(':');
+                if (colonIdx <= 0) return;
+                const prop = decl.slice(0, colonIdx).trim().toLowerCase();
+                const val = decl.slice(colonIdx + 1).trim();
+                if (!SAFE_CSS_PROPS.has(prop) || !val) return;
+                if (/url\s*\(|expression\s*\(|javascript:|<|>|@import/i.test(val)) return;
+                cleanParts.push(`${prop}: ${val}`);
+            });
+            return cleanParts.join('; ');
+        }
+
+        function sanitizeCmsRichHtml(dirtyHtml) {
+            if (dirtyHtml === null || dirtyHtml === undefined) return '';
+            const tpl = document.createElement('template');
+            tpl.innerHTML = String(dirtyHtml);
+
+            function cleanNode(node) {
+                if (node.nodeType === 3) {
+                    return document.createTextNode(node.nodeValue);
+                }
+                if (node.nodeType !== 1) return null;
+
+                const tag = node.tagName.toUpperCase();
+                if (['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'SVG', 'LINK', 'META', 'FORM', 'INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) {
+                    return null;
+                }
+
+                // Contenteditable Enter tạo DIV/P bên trong: chuyển thành <br> + nội dung inline để không lồng block sai HTML
+                if (tag === 'DIV' || tag === 'P') {
+                    const frag = document.createDocumentFragment();
+                    if (node.previousSibling) frag.appendChild(document.createElement('br'));
+                    Array.from(node.childNodes).forEach(ch => {
+                        const cleaned = cleanNode(ch);
+                        if (cleaned) frag.appendChild(cleaned);
+                    });
+                    return frag;
+                }
+
+                if (!SAFE_INLINE_TAGS.has(tag)) {
+                    const frag = document.createDocumentFragment();
+                    Array.from(node.childNodes).forEach(ch => {
+                        const cleaned = cleanNode(ch);
+                        if (cleaned) frag.appendChild(cleaned);
+                    });
+                    return frag;
+                }
+
+                if (tag === 'BR') return document.createElement('br');
+
+                const el = document.createElement(tag.toLowerCase());
+                const cls = node.getAttribute('class');
+                if (cls && /^[a-zA-Z0-9_\-:\/\[\]#.\s()]+$/.test(cls)) {
+                    el.setAttribute('class', cls.trim());
+                }
+                if (node.getAttribute('data-cms-frame') === '1') {
+                    el.setAttribute('data-cms-frame', '1');
+                }
+                const cleanStyle = sanitizeStyleString(node.getAttribute('style'));
+                if (cleanStyle) {
+                    el.setAttribute('style', cleanStyle);
+                }
+                if (tag === 'A') {
+                    const href = (node.getAttribute('href') || '').trim();
+                    if (/^(https?:|mailto:|#|\/|javascript:void\(0\))/i.test(href)) {
+                        el.setAttribute('href', href);
+                    }
+                }
+                Array.from(node.childNodes).forEach(ch => {
+                    const cleaned = cleanNode(ch);
+                    if (cleaned) el.appendChild(cleaned);
+                });
+                return el;
+            }
+
+            const out = document.createElement('div');
+            Array.from(tpl.content.childNodes).forEach(ch => {
+                const cleaned = cleanNode(ch);
+                if (cleaned) out.appendChild(cleaned);
+            });
+            return out.innerHTML;
+        }
+
+        window.getCmsRichOverride = function(key, defaultHtml) {
+            if (key && defaultHtml !== undefined && !cmsDynamicDefaults.has(key)) {
+                cmsDynamicDefaults.set(key, String(defaultHtml));
+            }
+            if (key && Object.prototype.hasOwnProperty.call(cmsOverrides, key)) {
+                const rec = cmsOverrides[key];
+                if (rec && typeof rec === 'object') {
+                    return rec.html ? sanitizeCmsRichHtml(rec.html) : escapeCmsTextAsHtml(rec.text || '');
+                }
+                return escapeCmsTextAsHtml(String(rec || ''));
+            }
+            return defaultHtml;
+        };
+
+        window.getCmsTextOverride = window.getCmsRichOverride;
+
+        function scanAndRegisterStaticCmsNodes() {
+            const roots = ['header', 'main', 'footer']
+                .map(tag => document.querySelector(tag))
+                .filter(Boolean);
+
+            const skipSelector = [
+                'script', 'style', 'svg', 'noscript', 'template',
+                'input', 'textarea', 'select', 'option', 'kbd',
+                '#archive-gallery-grid', '#search-results-list', '#algo-bars-container', '#algo-step-trace',
+                '#camp-content-box', '#verdict-detail-box',
+                '#live-clock', '#header-date', '#firebase-status-badge',
+                '#box-online-visitors', '#box-total-visits', '#top-online-count', '#top-total-count',
+                '#footer-online-count', '#footer-total-count', '#footer-uptime',
+                '#header-tab-path', '#header-tab-badge', '#header-tab-meta',
+                '[data-countup]', '.admin-cms-ui', '.admin-login-trigger', '.thk17-dino-slot',
+                '#nav-slide-pill', '#archive-slide-pill', '#camp-slide-pill',
+                '#archive-lightbox', '#delete-confirm-modal', '#admin-login-modal',
+                '#admin-edit-photo-modal', '#admin-edit-text-modal', '#cyber-toast'
+            ].join(', ');
+
+            const structuralSelector = 'div, section, article, header, footer, nav, aside, main, ul, ol, li, p, h1, h2, h3, h4, h5, h6, blockquote, form, table, thead, tbody, tr, td, th, button';
+            const atomicSelector = 'svg, .thk17-dino-slot, [data-countup], #live-clock, #header-date, #footer-uptime, #box-online-visitors, #box-total-visits, #top-online-count, #top-total-count, #footer-online-count, #footer-total-count';
+            const anchorCounters = Object.create(null);
+
+            function registerWholeBlock(el, rootTagName) {
+                const rawHtml = el.innerHTML;
+                const rawText = (el.textContent || '').trim();
+                if (!rawText) return;
+
+                const anchoredAncestor = el.closest('[id]');
+                const rawAnchor = (anchoredAncestor && anchoredAncestor.id) ? anchoredAncestor.id : rootTagName;
+                const safeAnchor = rawAnchor.replace(/[^a-zA-Z0-9_-]/g, '_');
+                const idx = anchorCounters[safeAnchor] || 0;
+                anchorCounters[safeAnchor] = idx + 1;
+                const key = `${safeAnchor}__b${idx}`;
+
+                cmsStaticRegistry.set(key, {
+                    key,
+                    el,
+                    defaultHtml: rawHtml,
+                    defaultText: rawText
+                });
+                el.__cmsBlockKey = key;
+                el.setAttribute('data-cms-editable', '1');
+            }
+
+            function visitCandidate(el, rootTagName) {
+                if (!el || el.nodeType !== 1) return;
+                if (el.matches(skipSelector)) return;
+                if (!el.textContent || !el.textContent.trim()) return;
+
+                const hasStructuralInside = !!el.querySelector(structuralSelector);
+                const hasAtomicInside = !!el.querySelector(atomicSelector);
+
+                if (!hasStructuralInside && !hasAtomicInside) {
+                    registerWholeBlock(el, rootTagName);
+                    return;
+                }
+
+                // Nếu phần tử lá chứa icon SVG bên cạnh chữ trần không có tag bọc -> bọc chữ trần thành span riêng để vẫn sửa trọn khối chữ mà giữ nguyên icon SVG
+                if (!hasStructuralInside && hasAtomicInside) {
+                    Array.from(el.childNodes).forEach(ch => {
+                        if (ch.nodeType === 3 && ch.nodeValue && ch.nodeValue.trim()) {
+                            const sp = document.createElement('span');
+                            sp.textContent = ch.nodeValue;
+                            el.replaceChild(sp, ch);
+                        }
+                    });
+                }
+
+                Array.from(el.children).forEach(child => visitCandidate(child, rootTagName));
+            }
+
+            roots.forEach(root => {
+                const rTag = root.tagName.toLowerCase();
+                Array.from(root.children).forEach(child => visitCandidate(child, rTag));
+            });
+        }
+
+        function applyAllCmsOverrides(nextOverrides) {
+            if (nextOverrides && typeof nextOverrides === 'object') {
+                cmsOverrides = { ...nextOverrides };
+            }
+
+            cmsStaticRegistry.forEach((entry, key) => {
+                const hasOverride = Object.prototype.hasOwnProperty.call(cmsOverrides, key);
+                let targetHtml = entry.defaultHtml;
+                if (hasOverride) {
+                    const rec = cmsOverrides[key];
+                    targetHtml = (rec && typeof rec === 'object')
+                        ? (rec.html ? sanitizeCmsRichHtml(rec.html) : escapeCmsTextAsHtml(rec.text || ''))
+                        : escapeCmsTextAsHtml(String(rec || ''));
+                }
+                if (entry.el && entry.el.innerHTML !== targetHtml) {
+                    entry.el.innerHTML = targetHtml;
+                }
+            });
+
+            if (typeof window.selectVerdict === 'function') {
+                window.selectVerdict(window._activeVerdictKey || 'AC', true);
+            }
+            if (typeof window.switchCampTab === 'function') {
+                window.switchCampTab(typeof window._activeCampTabIdx === 'number' ? window._activeCampTabIdx : 0, false, true);
+            }
+            if (typeof window.rebuildSiteSearchIndex === 'function') {
+                window.rebuildSiteSearchIndex();
+            }
+        }
+
+        function updateAdminUI() {
+            const active = window.isAdminLoggedIn();
+            if (!active) {
+                isAdminTextEditMode = false;
+            }
+            document.documentElement.classList.toggle('nqd-text-edit-active', active && isAdminTextEditMode);
+
+            document.querySelectorAll('.admin-login-trigger').forEach(btn => {
+                const labelEl = btn.querySelector('.admin-btn-label');
+                if (active) {
+                    btn.className = 'admin-login-trigger inline-flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-full bg-emerald-500/15 border border-emerald-500/50 hover:bg-emerald-500/25 text-emerald-300 font-sans text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer';
+                    btn.title = 'Đang đăng nhập Admin (bấm để xem / đăng xuất)';
+                    if (labelEl) labelEl.textContent = 'Admin · ON';
+                } else {
+                    btn.className = 'admin-login-trigger inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-[#0B101C] border border-[#3B82F6]/30 hover:border-[#60A5FA]/60 hover:bg-[#131C31] text-[#94A3B8] hover:text-white font-sans text-xs font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer';
+                    btn.title = 'Đăng nhập Admin';
+                    if (labelEl) labelEl.textContent = 'Admin';
+                }
+            });
+
+            const textBtn = document.getElementById('admin-text-mode-btn');
+            const textLabel = document.getElementById('admin-text-mode-label');
+            if (textBtn) {
+                if (!active) {
+                    textBtn.className = 'admin-cms-ui hidden items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-full bg-[#0B101C] border border-[#3B82F6]/35 text-[#93C5FD] font-sans text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer';
+                } else if (isAdminTextEditMode) {
+                    textBtn.className = 'admin-cms-ui inline-flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-full bg-[#2563EB] border border-[#60A5FA] text-white shadow-[0_0_16px_rgba(37,99,235,0.45)] font-sans text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer';
+                    if (textLabel) textLabel.textContent = 'Đang sửa chữ';
+                } else {
+                    textBtn.className = 'admin-cms-ui inline-flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-full bg-[#0B101C] border border-[#3B82F6]/35 hover:border-[#60A5FA]/70 text-[#93C5FD] hover:text-white font-sans text-xs font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer';
+                    if (textLabel) textLabel.textContent = 'Sửa chữ';
+                }
+            }
+        }
+        window.updateAdminUI = updateAdminUI;
+
+        window.toggleAdminTextEditMode = function(forceState) {
+            if (!window.isAdminLoggedIn()) {
+                showToast('VUI LÒNG ĐĂNG NHẬP ADMIN ĐỂ SỬA VĂN BẢN!');
+                window.openAdminModal();
+                return;
+            }
+            isAdminTextEditMode = typeof forceState === 'boolean' ? forceState : !isAdminTextEditMode;
+            updateAdminUI();
+            if (isAdminTextEditMode) {
+                showToast('✎ ĐÃ BẬT SỬA CHỮ — BẤM VÀO KHỐI VĂN BẢN BẤT KỲ ĐỂ CHỈNH SỬA!');
+            } else {
+                showToast('ĐÃ TẮT CHẾ ĐỘ SỬA CHỮ');
+            }
+        };
+
+        // ---- QUẢN LÝ SELECTION & THANH CÔNG CỤ WORD-STYLE TRONG MODAL SOẠN THẢO ----
+        function saveCmsEditorSelection() {
+            const editor = document.getElementById('admin-cms-editor');
+            if (!editor) return;
+            const sel = window.getSelection();
+            if (!sel || sel.rangeCount === 0) return;
+            const range = sel.getRangeAt(0);
+            if (editor.contains(range.commonAncestorContainer)) {
+                savedEditorRange = range.cloneRange();
+            }
+        }
+
+        function restoreCmsEditorSelection() {
+            const editor = document.getElementById('admin-cms-editor');
+            if (!editor) return null;
+            editor.focus();
+            const sel = window.getSelection();
+            if (savedEditorRange && editor.contains(savedEditorRange.commonAncestorContainer)) {
+                sel.removeAllRanges();
+                sel.addRange(savedEditorRange);
+                return savedEditorRange;
+            }
+            if (sel && sel.rangeCount > 0) {
+                const cur = sel.getRangeAt(0);
+                if (editor.contains(cur.commonAncestorContainer)) return cur;
+            }
+            return null;
+        }
+
+        function hexToRgbTuple(hex) {
+            const cleaned = String(hex || '#3B82F6').replace('#', '').trim();
+            const full = cleaned.length === 3 ? cleaned.split('').map(c => c + c).join('') : cleaned;
+            const num = parseInt(full, 16);
+            if (Number.isNaN(num)) return [59, 130, 246];
+            return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+        }
+
+        function mixHexWithWhite(hex, ratio = 0.42) {
+            const [r, g, b] = hexToRgbTuple(hex);
+            const mr = Math.min(255, Math.round(r + (255 - r) * ratio));
+            const mg = Math.min(255, Math.round(g + (255 - g) * ratio));
+            const mb = Math.min(255, Math.round(b + (255 - b) * ratio));
+            return `rgb(${mr}, ${mg}, ${mb})`;
+        }
+
+        function buildFrameStyle(frameType, colorHex) {
+            const [r, g, b] = hexToRgbTuple(colorHex);
+            const tintText = mixHexWithWhite(colorHex, 0.42);
+            const base = 'display: inline-block; font-weight: 600; vertical-align: baseline; margin: 0 2px;';
+            if (frameType === 'pill') {
+                return `${base} padding: 1px 10px; border-radius: 9999px; border: 1px solid rgba(${r}, ${g}, ${b}, 0.50); background-color: rgba(${r}, ${g}, ${b}, 0.16); color: ${tintText};`;
+            }
+            if (frameType === 'dashed') {
+                return `${base} padding: 1px 8px; border-radius: 7px; border: 1px dashed rgba(${r}, ${g}, ${b}, 0.70); background-color: rgba(${r}, ${g}, ${b}, 0.12); color: ${tintText}; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;`;
+            }
+            if (frameType === 'solid') {
+                return `${base} padding: 1px 10px; border-radius: 9999px; border: 1px solid rgb(${r}, ${g}, ${b}); background-color: rgb(${r}, ${g}, ${b}); color: #ffffff;`;
+            }
+            if (frameType === 'double') {
+                return `${base} padding: 1px 9px; border-radius: 8px; border: 3px double rgba(${r}, ${g}, ${b}, 0.75); background-color: rgba(${r}, ${g}, ${b}, 0.14); color: ${tintText};`;
+            }
+            // 'badge' mặc định — giống hệt nút khung "biết tuốt"
+            return `${base} padding: 1px 8px; border-radius: 7px; border: 1px solid rgba(${r}, ${g}, ${b}, 0.42); background-color: rgba(${r}, ${g}, ${b}, 0.16); color: ${tintText}; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;`;
+        }
+
+        function findEnclosingFrameNode(range, editorEl) {
+            if (!range || !editorEl) return null;
+            let cur = range.commonAncestorContainer;
+            if (cur.nodeType === 3) cur = cur.parentElement;
+            while (cur && cur !== editorEl) {
+                if (cur.nodeType === 1 && (cur.getAttribute('data-cms-frame') === '1' || (cur.tagName === 'SPAN' && /\bborder\b/.test(cur.className || '') && /\brounded/.test(cur.className || '')))) {
+                    return cur;
+                }
+                cur = cur.parentElement;
+            }
+            return null;
+        }
+
+        window.toggleCmsFormat = function(cmd) {
+            const range = restoreCmsEditorSelection();
+            if (!range || range.collapsed) {
+                showToast('HÃY TÔ ĐEN PHẦN CHỮ CẦN SỬA TRƯỚC KHI BẤM!');
+                return;
+            }
+            try {
+                document.execCommand('styleWithCSS', false, false);
+                document.execCommand(cmd, false, null);
+                saveCmsEditorSelection();
+            } catch (err) {}
+        };
+
+        window.applyCmsTextColor = function(colorHex) {
+            const picker = document.getElementById('cms-text-color-picker');
+            if (picker && /^#[0-9a-f]{6}$/i.test(colorHex)) picker.value = colorHex;
+
+            const editor = document.getElementById('admin-cms-editor');
+            const range = restoreCmsEditorSelection();
+            if (!editor || !range || range.collapsed) {
+                showToast('HÃY TÔ ĐEN PHẦN CHỮ CẦN ĐỔI MÀU!');
+                return;
+            }
+
+            const contents = range.extractContents();
+            contents.querySelectorAll('[style]').forEach(el => {
+                el.style.color = '';
+            });
+            contents.querySelectorAll('[class]').forEach(el => {
+                el.className = (el.className || '').replace(/\btext-\S+/g, '').trim();
+            });
+
+            const span = document.createElement('span');
+            span.style.color = colorHex;
+            span.appendChild(contents);
+            range.insertNode(span);
+
+            const nextRange = document.createRange();
+            nextRange.selectNodeContents(span);
+            const sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(nextRange);
+            saveCmsEditorSelection();
+        };
+
+        window.pickCmsFrameColor = function(colorHex) {
+            const picker = document.getElementById('cms-frame-color-picker');
+            if (picker) picker.value = colorHex;
+            window.applyCmsFrameToSelection(true);
+        };
+
+        window.updateCmsFramePreviewSelection = function() {
+            window.applyCmsFrameToSelection(true);
+        };
+
+        window.applyCmsFrameToSelection = function(silentIfEmpty = false) {
+            const editor = document.getElementById('admin-cms-editor');
+            const typeEl = document.getElementById('cms-frame-type-select');
+            const colorEl = document.getElementById('cms-frame-color-picker');
+            if (!editor || !typeEl || !colorEl) return;
+
+            const frameType = typeEl.value || 'badge';
+            const colorHex = colorEl.value || '#3B82F6';
+            const frameCss = buildFrameStyle(frameType, colorHex);
+            const range = restoreCmsEditorSelection();
+            if (!range) {
+                if (!silentIfEmpty) showToast('HÃY TÔ ĐEN PHẦN CHỮ MUỐN ĐÓNG KHUNG!');
+                return;
+            }
+
+            const existingFrame = findEnclosingFrameNode(range, editor);
+            if (existingFrame && (range.collapsed || existingFrame.textContent.trim() === range.toString().trim())) {
+                existingFrame.setAttribute('data-cms-frame', '1');
+                existingFrame.className = '';
+                existingFrame.setAttribute('style', frameCss);
+                const nr = document.createRange();
+                nr.selectNodeContents(existingFrame);
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(nr);
+                saveCmsEditorSelection();
+                return;
+            }
+
+            if (range.collapsed) {
+                if (!silentIfEmpty) showToast('HÃY TÔ ĐEN PHẦN CHỮ MUỐN ĐÓNG KHUNG!');
+                return;
+            }
+
+            const contents = range.extractContents();
+            // Gỡ khung cũ bên trong vùng chọn nếu có
+            contents.querySelectorAll('[data-cms-frame="1"]').forEach(inner => {
+                while (inner.firstChild) inner.parentNode.insertBefore(inner.firstChild, inner);
+                inner.remove();
+            });
+            contents.querySelectorAll('[style]').forEach(el => {
+                el.style.color = '';
+            });
+            contents.querySelectorAll('[class]').forEach(el => {
+                el.className = (el.className || '').replace(/\btext-\S+/g, '').trim();
+            });
+
+            const span = document.createElement('span');
+            span.setAttribute('data-cms-frame', '1');
+            span.setAttribute('style', frameCss);
+            span.appendChild(contents);
+            range.insertNode(span);
+
+            const nextRange = document.createRange();
+            nextRange.selectNodeContents(span);
+            const sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(nextRange);
+            saveCmsEditorSelection();
+        };
+
+        window.removeCmsFrameFromSelection = function() {
+            const editor = document.getElementById('admin-cms-editor');
+            const range = restoreCmsEditorSelection();
+            if (!editor || !range) {
+                showToast('CHỌN PHẦN CHỮ ĐANG CÓ KHUNG ĐỂ BỎ KHUNG!');
+                return;
+            }
+
+            const enclosing = findEnclosingFrameNode(range, editor);
+            if (enclosing) {
+                const parent = enclosing.parentNode;
+                const first = enclosing.firstChild;
+                const last = enclosing.lastChild;
+                while (enclosing.firstChild) {
+                    parent.insertBefore(enclosing.firstChild, enclosing);
+                }
+                enclosing.remove();
+                if (first && last) {
+                    const nr = document.createRange();
+                    nr.setStartBefore(first);
+                    nr.setEndAfter(last);
+                    const sel = window.getSelection();
+                    sel.removeAllRanges();
+                    sel.addRange(nr);
+                    saveCmsEditorSelection();
+                }
+                return;
+            }
+
+            if (range.collapsed) {
+                showToast('CHỌN PHẦN CHỮ ĐANG CÓ KHUNG ĐỂ BỎ KHUNG!');
+                return;
+            }
+
+            const contents = range.extractContents();
+            contents.querySelectorAll('[data-cms-frame="1"], span').forEach(sp => {
+                const isPillClass = /\bborder\b/.test(sp.className || '') && /\brounded/.test(sp.className || '');
+                if (sp.getAttribute('data-cms-frame') === '1' || isPillClass) {
+                    while (sp.firstChild) sp.parentNode.insertBefore(sp.firstChild, sp);
+                    sp.remove();
+                }
+            });
+            const fragMarker = document.createTextNode('');
+            range.insertNode(fragMarker);
+            fragMarker.parentNode.insertBefore(contents, fragMarker);
+            fragMarker.remove();
+            saveCmsEditorSelection();
+        };
+
+        window.clearCmsSelectionFormatting = function() {
+            const editor = document.getElementById('admin-cms-editor');
+            const range = restoreCmsEditorSelection();
+            if (!editor || !range || range.collapsed) {
+                showToast('HÃY TÔ ĐEN ĐOẠN CHỮ CẦN XÓA ĐỊNH DẠNG!');
+                return;
+            }
+            const plain = range.toString();
+            range.deleteContents();
+            const txtNode = document.createTextNode(plain);
+            range.insertNode(txtNode);
+
+            const nr = document.createRange();
+            nr.selectNodeContents(txtNode);
+            const sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(nr);
+            saveCmsEditorSelection();
+        };
+
+        const cmsEditorNode = document.getElementById('admin-cms-editor');
+        if (cmsEditorNode && !window._cmsSelectionListenerAttached) {
+            window._cmsSelectionListenerAttached = true;
+            ['keyup', 'mouseup', 'touchend', 'input'].forEach(evName => {
+                cmsEditorNode.addEventListener(evName, saveCmsEditorSelection);
+            });
+            document.addEventListener('selectionchange', () => {
+                const modal = document.getElementById('admin-edit-text-modal');
+                if (modal && !modal.classList.contains('hidden')) {
+                    saveCmsEditorSelection();
+                }
+            });
+        }
+
+        window.openAdminTextModal = function(cmsKey, targetEl = null) {
+            if (!window.isAdminLoggedIn()) {
+                showToast('CHỈ ADMIN MỚI CÓ QUYỀN CHỈNH SỬA VĂN BẢN!');
+                return;
+            }
+            if (!cmsKey) return;
+
+            const staticEntry = cmsStaticRegistry.get(cmsKey);
+            const defaultHtml = staticEntry
+                ? staticEntry.defaultHtml
+                : (cmsDynamicDefaults.has(cmsKey) ? cmsDynamicDefaults.get(cmsKey) : escapeCmsTextAsHtml(targetEl ? targetEl.textContent.trim() : ''));
+            const defaultText = staticEntry
+                ? staticEntry.defaultText
+                : (() => {
+                    const tmp = document.createElement('div');
+                    tmp.innerHTML = defaultHtml;
+                    return (tmp.textContent || '').trim();
+                })();
+
+            let currentHtml = defaultHtml;
+            if (Object.prototype.hasOwnProperty.call(cmsOverrides, cmsKey)) {
+                const rec = cmsOverrides[cmsKey];
+                currentHtml = (rec && typeof rec === 'object')
+                    ? (rec.html ? sanitizeCmsRichHtml(rec.html) : escapeCmsTextAsHtml(rec.text || ''))
+                    : escapeCmsTextAsHtml(String(rec || ''));
+            }
+
+            pendingCmsEditTarget = {
+                key: cmsKey,
+                defaultHtml,
+                defaultText,
+                el: staticEntry ? staticEntry.el : targetEl
+            };
+            savedEditorRange = null;
+
+            const labelEl = document.getElementById('admin-cms-target-label');
+            const badgeEl = document.getElementById('admin-cms-sync-badge');
+            const editorEl = document.getElementById('admin-cms-editor');
+            const defaultPreviewEl = document.getElementById('admin-cms-default-preview');
+            const resetBtn = document.getElementById('admin-cms-reset-btn');
+
+            const hostEl = pendingCmsEditTarget.el;
+            const panel = hostEl ? hostEl.closest('.main-tab-panel') : null;
+            const panelLabel = panel ? (panel.dataset.tabName || panel.id) : 'GIAO DIỆN CHUNG';
+            const tagLabel = hostEl ? `<${hostEl.tagName.toLowerCase()}>` : '';
+            if (labelEl) labelEl.textContent = `${panelLabel} • ${tagLabel} [${cmsKey}]`;
+
+            const isOverridden = Object.prototype.hasOwnProperty.call(cmsOverrides, cmsKey);
+            if (badgeEl) {
+                badgeEl.textContent = isOverridden ? 'ĐÃ SỬA · CLOUD SYNC' : 'MẶC ĐỊNH · CLOUD SYNC';
+                badgeEl.className = isOverridden
+                    ? 'px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 shrink-0'
+                    : 'px-2 py-0.5 rounded-full bg-[#3B82F6]/15 text-[#60A5FA] shrink-0';
+            }
+            if (resetBtn) {
+                resetBtn.classList.toggle('hidden', !isOverridden);
+            }
+            if (defaultPreviewEl) defaultPreviewEl.textContent = defaultText;
+            if (editorEl) {
+                editorEl.innerHTML = sanitizeCmsRichHtml(currentHtml);
+            }
+
+            const modal = document.getElementById('admin-edit-text-modal');
+            const card = document.getElementById('admin-edit-text-card');
+            if (modal) {
+                if (typeof window.openModalFromOrigin === 'function') {
+                    window.openModalFromOrigin(modal, card);
+                } else {
+                    modal.classList.remove('hidden');
+                }
+            }
+            if (editorEl) {
+                setTimeout(() => {
+                    editorEl.focus();
+                }, 60);
+            }
+        };
+
+        window.closeAdminTextModal = function() {
+            pendingCmsEditTarget = null;
+            savedEditorRange = null;
+            const modal = document.getElementById('admin-edit-text-modal');
+            const card = document.getElementById('admin-edit-text-card');
+            if (!modal || modal.classList.contains('hidden')) return;
+            if (typeof window.closeModalToOrigin === 'function') {
+                window.closeModalToOrigin(modal, card);
+            } else {
+                modal.classList.add('hidden');
+            }
+        };
+
+        window.saveAdminCmsText = async function(e) {
+            e.preventDefault();
+            if (!window.isAdminLoggedIn()) {
+                showToast('CHỈ ADMIN MỚI CÓ QUYỀN LƯU CHỈNH SỬA!');
+                window.closeAdminTextModal();
+                return;
+            }
+            if (!pendingCmsEditTarget) return;
+
+            const { key } = pendingCmsEditTarget;
+            const editorEl = document.getElementById('admin-cms-editor');
+            const saveBtn = document.getElementById('admin-cms-edit-submit-btn');
+            const nextHtml = sanitizeCmsRichHtml(editorEl ? editorEl.innerHTML : '');
+            const plainText = (editorEl ? editorEl.textContent : '').trim();
+
+            if (!plainText) {
+                showToast('KHỐI VĂN BẢN KHÔNG ĐƯỢC ĐỂ TRỐNG!');
+                return;
+            }
+
+            if (saveBtn) {
+                saveBtn.disabled = true;
+                saveBtn.textContent = 'ĐANG ĐỒNG BỘ...';
+            }
+
+            try {
+                const payload = { cmsKey: key, html: nextHtml, text: plainText, updatedAt: Date.now() };
+                cmsOverrides[key] = payload;
+                saveCmsCache(cmsOverrides);
+                applyAllCmsOverrides(cmsOverrides);
+
+                if (syncChannel) {
+                    syncChannel.postMessage({ type: 'CMS_TEXT_SYNC', overrides: cmsOverrides });
+                }
+
+                if (db) {
+                    const docRef = doc(db, 'artifacts', currentAppId, 'public', 'data', CMS_COLLECTION, key);
+                    await setDoc(docRef, payload, { merge: true });
+                }
+
+                window.closeAdminTextModal();
+                showToast('✔ ĐÃ LƯU ĐỊNH DẠNG & ĐỒNG BỘ LÊN CLOUD!');
+            } catch (err) {
+                console.warn('CMS text save error:', err);
+                showToast('ĐÃ CẬP NHẬT TRÊN MÁY — LỖI ĐỒNG BỘ CLOUD!');
+            } finally {
+                if (saveBtn) {
+                    saveBtn.disabled = false;
+                    saveBtn.textContent = 'Lưu & Đồng bộ ↵';
+                }
+            }
+        };
+
+        window.resetAdminCmsText = async function() {
+            if (!window.isAdminLoggedIn() || !pendingCmsEditTarget) return;
+            const { key } = pendingCmsEditTarget;
+            const resetBtn = document.getElementById('admin-cms-reset-btn');
+            if (resetBtn) resetBtn.disabled = true;
+
+            try {
+                delete cmsOverrides[key];
+                saveCmsCache(cmsOverrides);
+                applyAllCmsOverrides(cmsOverrides);
+
+                if (syncChannel) {
+                    syncChannel.postMessage({ type: 'CMS_TEXT_SYNC', overrides: cmsOverrides });
+                }
+
+                if (db) {
+                    const docRef = doc(db, 'artifacts', currentAppId, 'public', 'data', CMS_COLLECTION, key);
+                    await deleteDoc(docRef);
+                }
+
+                window.closeAdminTextModal();
+                showToast('↺ ĐÃ KHÔI PHỤC KHỐI VĂN BẢN MẶC ĐỊNH & ĐỒNG BỘ!');
+            } catch (err) {
+                console.warn('CMS text reset error:', err);
+                showToast('KHÔI PHỤC THẤT BẠI, VUI LÒNG THỬ LẠI!');
+            } finally {
+                if (resetBtn) resetBtn.disabled = false;
+            }
+        };
+
+        if (!window._cmsClickCaptureAttached) {
+            window._cmsClickCaptureAttached = true;
+            document.addEventListener('click', (e) => {
+                if (!window.isAdminLoggedIn() || !isAdminTextEditMode) return;
+                const target = e.target;
+                if (!target || typeof target.closest !== 'function') return;
+
+                if (target.closest('#admin-edit-text-modal, #admin-login-modal, #admin-edit-photo-modal, #archive-lightbox, #delete-confirm-modal, #cyber-toast, .admin-cms-ui, .admin-login-trigger, #mobile-menu-btn, input, textarea, select, option')) {
+                    return;
+                }
+
+                const galleryCard = target.closest('#archive-gallery-grid article[data-photo-id]');
+                if (galleryCard && !target.closest('button')) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    window.openAdminEditPhotoModal(galleryCard.getAttribute('data-photo-id'));
+                    return;
+                }
+
+                const dynEl = target.closest('[data-cms-key]');
+                if (dynEl) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    window.openAdminTextModal(dynEl.getAttribute('data-cms-key'), dynEl);
+                    return;
+                }
+
+                const blockEl = target.closest('[data-cms-editable="1"]');
+                if (blockEl && blockEl.__cmsBlockKey) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    window.openAdminTextModal(blockEl.__cmsBlockKey, blockEl);
+                }
+            }, true);
+        }
+
+        window.openAdminModal = function() {
+            const modal = document.getElementById('admin-login-modal');
+            const card = document.getElementById('admin-login-card');
+            const loginForm = document.getElementById('admin-login-form');
+            const loggedInPanel = document.getElementById('admin-logged-in-panel');
+            const errBox = document.getElementById('admin-login-error');
+            const passInput = document.getElementById('admin-passcode-input');
+            const visBtn = document.getElementById('admin-toggle-vis-btn');
+
+            if (errBox) errBox.classList.add('hidden');
+            if (passInput) {
+                passInput.value = '';
+                passInput.type = 'password';
+            }
+            if (visBtn) visBtn.textContent = 'Hiện';
+
+            const active = window.isAdminLoggedIn();
+            if (loginForm) loginForm.classList.toggle('hidden', active);
+            if (loggedInPanel) loggedInPanel.classList.toggle('hidden', !active);
+
+            if (modal) {
+                if (typeof window.openModalFromOrigin === 'function') {
+                    window.openModalFromOrigin(modal, card);
+                } else {
+                    modal.classList.remove('hidden');
+                }
+            }
+            if (!active && passInput) {
+                setTimeout(() => passInput.focus(), 60);
+            }
+        };
+
+        window.closeAdminModal = function() {
+            const modal = document.getElementById('admin-login-modal');
+            const card = document.getElementById('admin-login-card');
+            if (!modal || modal.classList.contains('hidden')) return;
+            if (typeof window.closeModalToOrigin === 'function') {
+                window.closeModalToOrigin(modal, card);
+            } else {
+                modal.classList.add('hidden');
+            }
+        };
+
+        window.toggleAdminPassVisibility = function() {
+            const input = document.getElementById('admin-passcode-input');
+            const btn = document.getElementById('admin-toggle-vis-btn');
+            if (!input || !btn) return;
+            const willShow = input.type === 'password';
+            input.type = willShow ? 'text' : 'password';
+            btn.textContent = willShow ? 'Ẩn' : 'Hiện';
+            input.focus();
+        };
+
+        window.handleAdminLoginSubmit = function(e) {
+            e.preventDefault();
+            const input = document.getElementById('admin-passcode-input');
+            const errBox = document.getElementById('admin-login-error');
+            if (!input) return;
+
+            const candidate = input.value.trim();
+            const digest = nqdSha256Hex(ADMIN_SALT + candidate);
+
+            if (digest === ADMIN_PASS_DIGEST) {
+                window._nqdAdminActive = true;
+                try {
+                    sessionStorage.setItem(ADMIN_SESSION_KEY, ADMIN_PASS_DIGEST);
+                } catch (err) {}
+                input.value = '';
+                if (errBox) errBox.classList.add('hidden');
+                updateAdminUI();
+                window.closeAdminModal();
+                window.renderArchiveGallery();
+                if (typeof window.playCyberSound === 'function') window.playCyberSound('button');
+                showToast('✔ ĐĂNG NHẬP ADMIN THÀNH CÔNG — ĐÃ MỞ QUYỀN CHỈNH SỬA & QUẢN LÝ!');
+            } else {
+                if (errBox) errBox.classList.remove('hidden');
+                input.select();
+                showToast('MÃ ADMIN KHÔNG CHÍNH XÁC!');
+            }
+        };
+
+        window.logoutAdmin = function() {
+            window._nqdAdminActive = false;
+            isAdminTextEditMode = false;
+            try {
+                sessionStorage.removeItem(ADMIN_SESSION_KEY);
+            } catch (err) {}
+            updateAdminUI();
+            window.closeAdminModal();
+            window.closeAdminEditModal();
+            window.closeAdminTextModal();
+            window.renderArchiveGallery();
+            showToast('ĐÃ ĐĂNG XUẤT QUYỀN ADMIN');
+        };
+
+        let pendingEditPhotoId = null;
+
+        window.openAdminEditPhotoModal = function(photoId) {
+            if (!window.isAdminLoggedIn()) {
+                showToast('VUI LÒNG ĐĂNG NHẬP ADMIN ĐỂ CHỈNH SỬA ẢNH!');
+                window.openAdminModal();
+                return;
+            }
+            const item = findArchivePhotoById(photoId);
+            if (!item) return;
+
+            pendingEditPhotoId = item.id;
+            const cleanText = typeof window.stripBirthYearTags === 'function' ? window.stripBirthYearTags : (v => String(v || ''));
+
+            const thumbEl = document.getElementById('admin-edit-thumb');
+            const metaTitleEl = document.getElementById('admin-edit-meta-title');
+            const metaInfoEl = document.getElementById('admin-edit-meta-info');
+            const catEl = document.getElementById('admin-edit-category');
+            const cohortEl = document.getElementById('admin-edit-cohort');
+            const titleEl = document.getElementById('admin-edit-title');
+            const authorEl = document.getElementById('admin-edit-author');
+            const descEl = document.getElementById('admin-edit-desc');
+
+            if (thumbEl) thumbEl.src = item.thumbnailUrl || item.imageUrl || '';
+            if (metaTitleEl) metaTitleEl.textContent = cleanText(item.title || 'Không có tiêu đề');
+            if (metaInfoEl) metaInfoEl.textContent = `Hiện ở mục: ${item.category || 'Chưa phân loại'}`;
+            if (catEl && item.category) catEl.value = item.category;
+
+            const rawAuthor = cleanText(item.author || '');
+            const rawCohort = cleanText(item.cohort || '');
+            let pureAuthor = rawAuthor;
+            let sepCohort = '';
+            const sepMatch = rawAuthor.match(/^(.*?)\s*(?:-|·|•)\s*(.+)$/);
+            if (sepMatch) {
+                pureAuthor = sepMatch[1].trim();
+                sepCohort = sepMatch[2].trim();
+            } else if (rawCohort && rawAuthor.endsWith(rawCohort)) {
+                pureAuthor = rawAuthor.slice(0, -rawCohort.length).replace(/[\s\-·•]+$/, '').trim();
+            }
+
+            const normalizeCohort = (val) => {
+                const v = cleanText(val || '').trim();
+                if (!v) return '';
+                if (/^K(\d+)$/i.test(v)) return v.replace(/^K(\d+)$/i, 'Khóa $1');
+                const kMatch = v.match(/Khóa\s+(\d+)/i);
+                if (kMatch) return `Khóa ${kMatch[1]}`;
+                return v;
+            };
+
+            if (cohortEl) {
+                const optValues = Array.from(cohortEl.options).map(o => o.value);
+                const pickMatch = (val) => {
+                    const norm = normalizeCohort(val);
+                    return optValues.includes(norm) ? norm : '';
+                };
+                cohortEl.value = pickMatch(rawCohort) || pickMatch(sepCohort) || 'Chung các khóa';
+            }
+            if (titleEl) titleEl.value = cleanText(item.title || '');
+            if (authorEl) authorEl.value = pureAuthor;
+            if (descEl) descEl.value = cleanText(item.desc || '');
+
+            const modal = document.getElementById('admin-edit-photo-modal');
+            const card = document.getElementById('admin-edit-photo-card');
+            if (modal) {
+                if (typeof window.openModalFromOrigin === 'function') {
+                    window.openModalFromOrigin(modal, card);
+                } else {
+                    modal.classList.remove('hidden');
+                }
+            }
+        };
+
+        window.closeAdminEditModal = function() {
+            pendingEditPhotoId = null;
+            const modal = document.getElementById('admin-edit-photo-modal');
+            const card = document.getElementById('admin-edit-photo-card');
+            if (!modal || modal.classList.contains('hidden')) return;
+            if (typeof window.closeModalToOrigin === 'function') {
+                window.closeModalToOrigin(modal, card);
+            } else {
+                modal.classList.add('hidden');
+            }
+        };
+
+        window.saveAdminPhotoEdit = async function(e) {
+            e.preventDefault();
+            if (!window.isAdminLoggedIn()) {
+                showToast('CHỈ ADMIN MỚI CÓ QUYỀN LƯU CHỈNH SỬA!');
+                window.closeAdminEditModal();
+                return;
+            }
+            if (!pendingEditPhotoId) return;
+
+            const photoId = String(pendingEditPhotoId);
+            const saveBtn = document.getElementById('admin-edit-save-btn');
+            const nextCategory = document.getElementById('admin-edit-category')?.value || 'Đội Tuyển & Truyền Thống';
+            const nextCohort = document.getElementById('admin-edit-cohort')?.value || 'Chung các khóa';
+            const nextTitle = (document.getElementById('admin-edit-title')?.value || '').trim();
+            const rawAuthorName = (document.getElementById('admin-edit-author')?.value || '').trim() || 'Admin';
+            const cleanAuthorBase = rawAuthorName.replace(/\s*(?:-|·|•)\s*(Khóa\s+\d+|Cựu học sinh.*|Chung các khóa|K\d+)\s*$/i, '').trim() || rawAuthorName;
+            const nextAuthor = `${cleanAuthorBase} - ${nextCohort}`;
+            const nextDesc = (document.getElementById('admin-edit-desc')?.value || '').trim();
+
+            if (!nextTitle) {
+                showToast('TIÊU ĐỀ BỨC ẢNH KHÔNG ĐƯỢC ĐỂ TRỐNG!');
+                return;
+            }
+
+            if (saveBtn) {
+                saveBtn.disabled = true;
+                saveBtn.textContent = 'ĐANG LƯU...';
+            }
+
+            const updates = {
+                category: nextCategory,
+                cohort: nextCohort,
+                title: nextTitle,
+                author: nextAuthor,
+                desc: nextDesc,
+                editedAt: Date.now()
+            };
+
+            try {
+                const cloudItem = cloudArchiveItems.find(x => String(x.id) === photoId);
+                const localItem = localArchiveItems.find(x => String(x.id) === photoId);
+                if (cloudItem) Object.assign(cloudItem, updates);
+                if (localItem) Object.assign(localItem, updates);
+
+                try {
+                    openPhotoDB().then(idb => {
+                        if (!idb) return;
+                        const tx = idb.transaction(IDB_STORE, 'readwrite');
+                        const store = tx.objectStore(IDB_STORE);
+                        const req = store.get(photoId);
+                        req.onsuccess = () => {
+                            if (req.result) store.put({ ...req.result, ...updates });
+                        };
+                    }).catch(() => {});
+                } catch (err) {}
+
+                if (db) {
+                    const docRef = doc(db, 'artifacts', currentAppId, 'public', 'data', 'nqd_photo_archive', photoId);
+                    await updateDoc(docRef, updates);
+                }
+
+                if (syncChannel) {
+                    syncChannel.postMessage({ type: 'UPDATE_PHOTO', photoId, updates });
+                }
+
+                window.closeAdminEditModal();
+                window.renderArchiveGallery();
+                showToast(`✔ ĐÃ CẬP NHẬT ẢNH SANG MỤC "${nextCategory.toUpperCase()}"!`);
+            } catch (err) {
+                console.warn('Admin photo update error:', err);
+                showToast('LƯU CHỈNH SỬA THẤT BẠI, VUI LÒNG THỬ LẠI!');
+            } finally {
+                if (saveBtn) {
+                    saveBtn.disabled = false;
+                    saveBtn.textContent = 'Lưu thay đổi ↵';
+                }
+            }
+        };
+
+        updateAdminUI();
+
         let cloudArchiveItems = [];
         let localArchiveItems = [];
         let deletedSeedIds = new Set();
@@ -4487,6 +6328,16 @@
                         target.comments = comments;
                         window.renderArchiveGallery();
                     }
+                } else if (data.type === 'UPDATE_PHOTO') {
+                    const { photoId, updates } = data;
+                    const cTarget = cloudArchiveItems.find(x => String(x.id) === String(photoId));
+                    const lTarget = localArchiveItems.find(x => String(x.id) === String(photoId));
+                    if (cTarget && updates) Object.assign(cTarget, updates);
+                    if (lTarget && updates) Object.assign(lTarget, updates);
+                    window.renderArchiveGallery();
+                } else if (data.type === 'CMS_TEXT_SYNC') {
+                    saveCmsCache(data.overrides || {});
+                    applyAllCmsOverrides(data.overrides || {});
                 }
             };
         }
@@ -4825,8 +6676,11 @@
                 author,
                 text,
                 createdAt: Date.now(),
-                likes: 0
+                likes: 0,
+                authorDeviceId: myDeviceId,
+                authorUid: currentUser ? currentUser.uid : ''
             };
+            addIdToLocalSet(MY_COMMENTS_STORAGE_KEY, newCmt.id);
 
             itemRef.comments.push(newCmt);
             if (target && target !== itemRef) target.comments = itemRef.comments;
@@ -4915,6 +6769,12 @@
             const cloudTarget = cloudArchiveItems.find(x => String(x.id) === String(photoId));
             const itemRef = (isCloudReady && cloudTarget) ? cloudTarget : (cloudTarget || target);
             if (!itemRef || !itemRef.comments || !itemRef.comments[cIdx]) return;
+
+            const cmt = itemRef.comments[cIdx];
+            if (typeof window.canDeletePhotoComment === 'function' && !window.canDeletePhotoComment(cmt)) {
+                showToast("CHỈ NGƯỜI VIẾT HOẶC ADMIN MỚI CÓ QUYỀN XÓA BÌNH LUẬN NÀY!");
+                return;
+            }
 
             itemRef.comments.splice(cIdx, 1);
             if (target && target !== itemRef) target.comments = itemRef.comments;
@@ -5087,8 +6947,17 @@
             }
         };
 
-        // QUẢN LÝ XÓA ẢNH (HỖ TRỢ iOS SPATIAL MODAL MORPH)
+        // QUẢN LÝ XÓA ẢNH (HỖ TRỢ iOS SPATIAL MODAL MORPH + PHÂN QUYỀN ADMIN / CHỦ SỞ HỮU)
         window.requestDeleteArchivePhoto = function(photoId, photoTitle, isCloud) {
+            const item = findArchivePhotoById(photoId);
+            if (item && typeof window.canDeleteArchivePhoto === 'function' && !window.canDeleteArchivePhoto(item)) {
+                showToast("CHỈ NGƯỜI ĐĂNG HOẶC ADMIN MỚI CÓ QUYỀN XÓA ẢNH NÀY!");
+                return;
+            }
+            if (!item && !(typeof window.isAdminLoggedIn === 'function' && window.isAdminLoggedIn())) {
+                showToast("CHỈ NGƯỜI ĐĂNG HOẶC ADMIN MỚI CÓ QUYỀN XÓA ẢNH NÀY!");
+                return;
+            }
             pendingDeletePhoto = { photoId, photoTitle, isCloud };
             const modal = document.getElementById('delete-confirm-modal');
             const card = document.getElementById('delete-modal-card');
@@ -5119,6 +6988,12 @@
         async function executeDeleteArchivePhoto() {
             if (!pendingDeletePhoto) return;
             const { photoId } = pendingDeletePhoto;
+            const item = findArchivePhotoById(photoId);
+            if (item && typeof window.canDeleteArchivePhoto === 'function' && !window.canDeleteArchivePhoto(item)) {
+                showToast("CHỈ NGƯỜI ĐĂNG HOẶC ADMIN MỚI CÓ QUYỀN XÓA ẢNH NÀY!");
+                window.closeDeleteModal();
+                return;
+            }
             const confirmBtn = document.getElementById('confirm-delete-action-btn');
             if (confirmBtn) {
                 confirmBtn.textContent = "ĐANG XÓA...";
@@ -5317,23 +7192,41 @@
                 const displaySrc = item.thumbnailUrl || item.imageUrl || '';
 
                 return `
-                    <article class="tech-box flex flex-col justify-between overflow-visible group relative focus-within:z-30 hover:z-20">
+                    <article data-photo-id="${safeId}" class="tech-box flex flex-col justify-between overflow-visible group relative focus-within:z-30 hover:z-20">
                         <div>
                             <!-- Image Container -->
                             <div onclick="openLightboxById('${safeId}')" class="relative h-56 w-full bg-[#05070B] border-b border-white/[0.07] rounded-t-[13px] overflow-hidden cursor-pointer group/img">
                                 <img src="${displaySrc}" alt="${safeTitle}" loading="lazy" onerror="this.src='https://placehold.co/800x500/0B101C/60A5FA?text=CHUYEN+TIN+NQD'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                                 
-                                <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 flex-wrap z-10">
-                                    <span class="px-2.5 py-0.5 rounded-full bg-[#070E1F] border border-[#3B82F6]/70 font-sans text-[10px] text-[#93C5FD] font-semibold shadow-md">
-                                        ${safeCat}
-                                    </span>
-                                    ${dimBadge}
-                                </div>
-
-                                <!-- Nút Xóa ảnh đưa lên góc phải trên bức ảnh (Nền đặc rõ chữ) -->
-                                <button type="button" onclick="event.stopPropagation(); requestDeleteArchivePhoto('${safeId}', '${safeTitle}', ${isCloudFlag})" title="Xóa ảnh này khỏi kho lưu trữ" class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-[#240B14] hover:bg-rose-600 border border-rose-500/75 hover:border-rose-400 text-rose-200 hover:text-white font-mono text-[10px] font-semibold transition-colors shadow-md z-10 flex items-center gap-1 cursor-pointer">
-                                    ✕ Xóa
-                                </button>
+                                <!-- Top Overlay Bar: Trái là Chuyên mục & Kích thước, Phải là Nút Sửa (Admin) & Xóa (Admin / Chủ sở hữu) -->
+                                ${(() => {
+                                    const isAdmin = typeof window.isAdminLoggedIn === 'function' && window.isAdminLoggedIn();
+                                    const canDelete = typeof window.canDeleteArchivePhoto === 'function' ? window.canDeleteArchivePhoto(item) : isAdmin;
+                                    return `
+                                        <div class="absolute top-2.5 inset-x-2.5 flex items-start justify-between gap-2 z-10 pointer-events-none">
+                                            <div class="flex items-center gap-1.5 flex-wrap min-w-0 pointer-events-auto">
+                                                <span class="px-2.5 py-0.5 rounded-full bg-[#070E1F] border border-[#3B82F6]/70 font-sans text-[10px] text-[#93C5FD] font-semibold shadow-md">
+                                                    ${safeCat}
+                                                </span>
+                                                ${dimBadge}
+                                            </div>
+                                            ${(isAdmin || canDelete) ? `
+                                                <div class="flex items-center gap-1.5 shrink-0 pointer-events-auto">
+                                                    ${isAdmin ? `
+                                                        <button type="button" onclick="event.stopPropagation(); openAdminEditPhotoModal('${safeId}')" title="Admin: Sửa chuyên mục &amp; thông tin ảnh" class="px-2.5 py-1 rounded-full bg-[#07152E] hover:bg-[#2563EB] border border-[#3B82F6]/80 hover:border-[#60A5FA] text-[#93C5FD] hover:text-white font-mono text-[10px] font-semibold transition-colors shadow-md flex items-center gap-1 cursor-pointer whitespace-nowrap">
+                                                            ✎ Sửa
+                                                        </button>
+                                                    ` : ''}
+                                                    ${canDelete ? `
+                                                        <button type="button" onclick="event.stopPropagation(); requestDeleteArchivePhoto('${safeId}', '${safeTitle}', ${isCloudFlag})" title="Xóa ảnh này khỏi kho lưu trữ" class="px-2.5 py-1 rounded-full bg-[#240B14] hover:bg-rose-600 border border-rose-500/75 hover:border-rose-400 text-rose-200 hover:text-white font-mono text-[10px] font-semibold transition-colors shadow-md flex items-center gap-1 cursor-pointer whitespace-nowrap">
+                                                            ✕ Xóa
+                                                        </button>
+                                                    ` : ''}
+                                                </div>
+                                            ` : ''}
+                                        </div>
+                                    `;
+                                })()}
 
                                 <div class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-[#05070B] border border-white/30 font-mono text-[10px] text-[#F4F4F5] font-medium shadow-md">
                                     Phóng to ↗
@@ -5469,9 +7362,11 @@
                                                 <svg class="w-3 h-3 shrink-0 ${(cmt.likes || 0) > 0 ? 'text-rose-500 fill-rose-500 stroke-rose-500' : 'text-[#8B9098] fill-none stroke-current'}" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                                                 <span>${(cmt.likes || 0) > 0 ? cmt.likes : 'Thích'}</span>
                                             </button>
-                                            <button type="button" onclick="deletePhotoComment('${safeId}', ${cIdx}, ${isCloudFlag}, event)" title="Xóa bình luận này" class="text-[#8B9098] hover:text-rose-400 text-[10px] cursor-pointer">
-                                                ✕
-                                            </button>
+                                            ${(typeof window.canDeletePhotoComment === 'function' ? window.canDeletePhotoComment(cmt) : (typeof window.isAdminLoggedIn === 'function' && window.isAdminLoggedIn())) ? `
+                                                <button type="button" onclick="deletePhotoComment('${safeId}', ${cIdx}, ${isCloudFlag}, event)" title="Xóa bình luận này" class="text-[#8B9098] hover:text-rose-400 text-[10px] cursor-pointer">
+                                                    ✕
+                                                </button>
+                                            ` : ''}
                                         </div>
                                     </div>
                                 `).join('')}
@@ -6035,7 +7930,8 @@
                     originalFileName: sf.name,
                     likes: 0,
                     createdAt: Date.now() - (stagedUploadFiles.length - idx) * 10,
-                    uploaderUid: currentUser ? currentUser.uid : 'anonymous'
+                    uploaderUid: currentUser ? currentUser.uid : 'anonymous',
+                    uploaderDeviceId: myDeviceId
                 }));
             } else if (directUrl) {
                 itemsToUpload = [{
@@ -6054,7 +7950,8 @@
                     originalFileName: title ? title.replace(/\s+/g, '_') + '.jpg' : 'chuyen-tin-nqd.jpg',
                     likes: 0,
                     createdAt: Date.now(),
-                    uploaderUid: currentUser ? currentUser.uid : 'anonymous'
+                    uploaderUid: currentUser ? currentUser.uid : 'anonymous',
+                    uploaderDeviceId: myDeviceId
                 }];
             } else {
                 showToast("VUI LÒNG CHỌN HOẶC KÉO THẢ ÍT NHẤT 1 ẢNH (TỐI ĐA 10 ẢNH)!");
@@ -6066,6 +7963,7 @@
 
             // A. CẬP NHẬT TỨC THÌ LÊN MÀN HÌNH TRONG 0.01 GIÂY (OPTIMISTIC UI - KHÔNG CẦN CHỜ HAY F5)
             for (const entry of itemsToUpload) {
+                addIdToLocalSet(MY_PHOTOS_STORAGE_KEY, entry.id);
                 // Đưa trực tiếp vào cloudArchiveItems và localArchiveItems
                 cloudArchiveItems.unshift({ ...entry, isCloud: true });
                 localArchiveItems.unshift(entry);
@@ -6118,7 +8016,8 @@
                                 originalFileName: entry.originalFileName,
                                 likes: entry.likes || 0,
                                 createdAt: entry.createdAt,
-                                uploaderUid: entry.uploaderUid
+                                uploaderUid: entry.uploaderUid,
+                                uploaderDeviceId: entry.uploaderDeviceId || myDeviceId
                             };
                             await setDoc(docRef, cloudPayload, { merge: true });
                             success++;
@@ -6411,6 +8310,33 @@
 
                 initRealtimeVisitorTelemetry(app);
 
+                const cmsCol = collection(db, 'artifacts', currentAppId, 'public', 'data', CMS_COLLECTION);
+                let isFirstCmsSnapshot = true;
+                onSnapshot(
+                    cmsCol,
+                    (cmsSnap) => {
+                        const cloudCms = {};
+                        cmsSnap.forEach(dSnap => {
+                            const d = dSnap.data() || {};
+                            if (typeof d.html === 'string' || typeof d.text === 'string') {
+                                cloudCms[dSnap.id] = {
+                                    html: typeof d.html === 'string' ? d.html : escapeCmsTextAsHtml(d.text),
+                                    text: typeof d.text === 'string' ? d.text : ''
+                                };
+                            }
+                        });
+                        const prevStr = JSON.stringify(cmsOverrides);
+                        const nextStr = JSON.stringify(cloudCms);
+                        saveCmsCache(cloudCms);
+                        applyAllCmsOverrides(cloudCms);
+                        if (!isFirstCmsSnapshot && prevStr !== nextStr) {
+                            showToast('✦ ĐÃ ĐỒNG BỘ NỘI DUNG VĂN BẢN MỚI NHẤT!');
+                        }
+                        isFirstCmsSnapshot = false;
+                    },
+                    (cmsErr) => console.warn("CMS Firestore snapshot note:", cmsErr)
+                );
+
                 // Dọn sạch hoàn toàn các bản ghi ẩn nqd_deleted_seeds trên Firestore nếu còn sót
                 try {
                     const deletedSeedsCol = collection(db, 'artifacts', currentAppId, 'public', 'data', 'nqd_deleted_seeds');
@@ -6588,6 +8514,8 @@
                 window.renderArchiveGallery();
             }
         });
+        scanAndRegisterStaticCmsNodes();
+        applyAllCmsOverrides(cmsOverrides);
         window.renderArchiveGallery();
         connectFirebaseArchive();
     </script>
